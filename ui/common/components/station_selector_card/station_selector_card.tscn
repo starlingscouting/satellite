@@ -1,14 +1,17 @@
 [gd_scene format=3 uid="uid://djpaoaa002j15"]
 
+[ext_resource type="Script" uid="uid://bdjnhmjacwyt1" path="res://ui/common/components/station_selector_card/station_selector_card.gd" id="1_ru47v"]
 [ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="1_rwpbw"]
 [ext_resource type="Texture2D" uid="uid://y7sgbftr18pm" path="res://ui/common/assets/icons/station.svg" id="2_7de2x"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_747pc"]
 
-[node name="StationSelectorCard" type="PanelContainer" unique_id=87320314]
-custom_minimum_size = Vector2(284, 40)
+[node name="StationSelectorCard" type="PanelContainer" unique_id=87320314 node_paths=PackedStringArray("station_label")]
+custom_minimum_size = Vector2(400, 40)
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_747pc")
+script = ExtResource("1_ru47v")
+station_label = NodePath("MarginContainer/HBoxContainer/VBoxContainer/StationName")
 
 [node name="Button" type="Button" parent="." unique_id=1834956699]
 layout_mode = 2
@@ -27,7 +30,7 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="TeamIcon" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1628883760]
+[node name="StationIcon" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1628883760]
 custom_minimum_size = Vector2(40, 40)
 custom_maximum_size = Vector2(40, 40)
 layout_mode = 2
@@ -44,7 +47,7 @@ size_flags_vertical = 4
 mouse_filter = 2
 theme_override_constants/separation = 0
 
-[node name="TeamName" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=736926777]
+[node name="StationName" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=736926777]
 layout_mode = 2
 text = "Station Name"
 

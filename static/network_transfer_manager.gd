@@ -44,6 +44,7 @@ func init_transfer(satellite_dict: Dictionary, scan_timeout: float = 2.0) -> voi
     for entry: Dictionary in found:
         discovered_cache[entry["station_id"]] = entry
         if is_locked() and entry["station_id"] == station_id:
+            print("Starting exchange...")
             await exchange(entry["host"], entry["port"])
             return
     

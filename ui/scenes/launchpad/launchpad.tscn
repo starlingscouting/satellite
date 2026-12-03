@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://jj8lmi73ikg3"]
 
 [ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="1_4yycw"]
+[ext_resource type="Script" uid="uid://dvrsps1nirh1n" path="res://ui/scenes/launchpad/launchpad.gd" id="1_vm3f4"]
 [ext_resource type="Texture2D" uid="uid://bxnocd8y11ffm" path="res://ui/common/assets/icons/qr_code.svg" id="2_23d14"]
 [ext_resource type="Texture2D" uid="uid://cq73eown3brxj" path="res://ui/common/assets/icons/bluetooth.svg" id="3_lo7wf"]
 [ext_resource type="Texture2D" uid="uid://dd3761e74f275" path="res://ui/common/assets/icons/internet.svg" id="4_646m6"]
@@ -8,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bxuo1a13uur10" path="res://ui/common/components/loading_spinner/loading_spinner.tscn" id="6_lo7wf"]
 [ext_resource type="Script" uid="uid://dt5gm1xyv24h1" path="res://ui/scenes/launchpad/pages/wifi_transfer_page.gd" id="6_vd7k8"]
 [ext_resource type="Script" uid="uid://byha5f6pvt0q4" path="res://ui/scenes/launchpad/pages/wifi_transfer/pages/station_selection_page.gd" id="7_jkp1p"]
+[ext_resource type="PackedScene" uid="uid://djpaoaa002j15" path="res://ui/common/components/station_selector_card/station_selector_card.tscn" id="8_jkp1p"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8f5nj"]
 bg_color = Color(0.09411765, 0.09411765, 0.09411765, 0.78431374)
@@ -23,13 +25,16 @@ corner_radius_top_right = 8
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4yycw"]
 
-[node name="Launchpad" type="Control" unique_id=361688225]
+[node name="Launchpad" type="Control" unique_id=361688225 node_paths=PackedStringArray("page_start", "page_wifi_transfer")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_vm3f4")
+page_start = NodePath("MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start")
+page_wifi_transfer = NodePath("MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer")
 
 [node name="BG" type="ColorRect" parent="." unique_id=301542003]
 layout_mode = 1
@@ -293,11 +298,14 @@ layout_mode = 2
 text = "File"
 horizontal_alignment = 1
 
-[node name="WifiTransfer" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=895013177]
+[node name="WifiTransfer" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=895013177 node_paths=PackedStringArray("page_station_selection", "page_waiting")]
+visible = false
 layout_mode = 2
 script = ExtResource("6_vd7k8")
+page_station_selection = NodePath("StationSelection")
+page_waiting = NodePath("Waiting")
 
-[node name="StationSelection" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer" unique_id=579509048]
+[node name="StationSelection" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer" unique_id=579509048 node_paths=PackedStringArray("station_selector_list", "page_waiting", "page_list")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -305,6 +313,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("7_jkp1p")
+station_selector_list = NodePath("List/CenterContainer/VBoxContainer")
+station_selector_card_scene = ExtResource("8_jkp1p")
+page_waiting = NodePath("Waiting")
+page_list = NodePath("List")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection" unique_id=2013534951]
 layout_mode = 1
@@ -317,10 +329,11 @@ grow_vertical = 2
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection/VBoxContainer" unique_id=390442369]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
-text = "Go to Transfer > Wi-Fi on the Station. Once it appears on this screen, press it to start the transfer."
+text = "Go to Transfer > Wi-Fi on the Station. Once it appears on this screen, select it to start the transfer."
 horizontal_alignment = 1
 
 [node name="Waiting" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection" unique_id=1755354697]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -340,6 +353,25 @@ grow_vertical = 2
 layout_mode = 2
 
 [node name="List" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection" unique_id=1887052671]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection/List" unique_id=1683404250]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection/List/CenterContainer" unique_id=1028606956]
+layout_mode = 2
+
+[node name="Waiting" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer" unique_id=1379358507]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -348,167 +380,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection/List" unique_id=240783260]
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/Waiting" unique_id=548518391]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-size_flags_vertical = 3
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection/List/CenterContainer" unique_id=941321062]
+[node name="LoadingSpinner" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/Waiting/CenterContainer" unique_id=244378221 instance=ExtResource("6_lo7wf")]
 layout_mode = 2
-theme_override_constants/separation = 16
 
-[node name="QRCode" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection/List/CenterContainer/HBoxContainer" unique_id=1031183602]
-custom_minimum_size = Vector2(200, 300)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_4yycw")
-
-[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection/List/CenterContainer/HBoxContainer/QRCode" unique_id=58339779]
-layout_mode = 2
-theme = ExtResource("1_4yycw")
-
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection/List/CenterContainer/HBoxContainer/QRCode" unique_id=182782841]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection/List/CenterContainer/HBoxContainer/QRCode/MarginContainer" unique_id=644333807]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 16
-alignment = 1
-
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection/List/CenterContainer/HBoxContainer/QRCode/MarginContainer/VBoxContainer" unique_id=1371275309]
-custom_minimum_size = Vector2(128, 128)
-custom_maximum_size = Vector2(128, 128)
-layout_mode = 2
-size_flags_horizontal = 4
-mouse_filter = 2
-texture = ExtResource("2_23d14")
-expand_mode = 4
-stretch_mode = 4
-
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection/List/CenterContainer/HBoxContainer/QRCode/MarginContainer/VBoxContainer" unique_id=1415530626]
-layout_mode = 2
-text = "QR Code"
-horizontal_alignment = 1
-
-[node name="Bluetooth" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection/List/CenterContainer/HBoxContainer" unique_id=1991264883]
-custom_minimum_size = Vector2(200, 300)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_4yycw")
-
-[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection/List/CenterContainer/HBoxContainer/Bluetooth" unique_id=1568822240]
-layout_mode = 2
-theme = ExtResource("1_4yycw")
-
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection/List/CenterContainer/HBoxContainer/Bluetooth" unique_id=1487119917]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection/List/CenterContainer/HBoxContainer/Bluetooth/MarginContainer" unique_id=346324763]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 16
-alignment = 1
-
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection/List/CenterContainer/HBoxContainer/Bluetooth/MarginContainer/VBoxContainer" unique_id=866901684]
-custom_minimum_size = Vector2(128, 128)
-custom_maximum_size = Vector2(128, 128)
-layout_mode = 2
-size_flags_horizontal = 4
-mouse_filter = 2
-texture = ExtResource("3_lo7wf")
-expand_mode = 4
-stretch_mode = 4
-
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection/List/CenterContainer/HBoxContainer/Bluetooth/MarginContainer/VBoxContainer" unique_id=617956811]
-layout_mode = 2
-text = "Bluetooth"
-horizontal_alignment = 1
-
-[node name="WiFi" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection/List/CenterContainer/HBoxContainer" unique_id=1135637988]
-custom_minimum_size = Vector2(200, 300)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_4yycw")
-
-[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection/List/CenterContainer/HBoxContainer/WiFi" unique_id=1165738497]
-layout_mode = 2
-theme = ExtResource("1_4yycw")
-
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection/List/CenterContainer/HBoxContainer/WiFi" unique_id=360930999]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection/List/CenterContainer/HBoxContainer/WiFi/MarginContainer" unique_id=746130906]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 16
-alignment = 1
-
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection/List/CenterContainer/HBoxContainer/WiFi/MarginContainer/VBoxContainer" unique_id=630274499]
-custom_minimum_size = Vector2(128, 128)
-custom_maximum_size = Vector2(128, 128)
-layout_mode = 2
-size_flags_horizontal = 4
-mouse_filter = 2
-texture = ExtResource("4_646m6")
-expand_mode = 4
-stretch_mode = 4
-
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection/List/CenterContainer/HBoxContainer/WiFi/MarginContainer/VBoxContainer" unique_id=1345486560]
-layout_mode = 2
-text = "Wi-Fi"
-horizontal_alignment = 1
-
-[node name="File" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection/List/CenterContainer/HBoxContainer" unique_id=1197854756]
-custom_minimum_size = Vector2(200, 300)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_4yycw")
-
-[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection/List/CenterContainer/HBoxContainer/File" unique_id=971873924]
-layout_mode = 2
-theme = ExtResource("1_4yycw")
-
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection/List/CenterContainer/HBoxContainer/File" unique_id=1880629468]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection/List/CenterContainer/HBoxContainer/File/MarginContainer" unique_id=2071450566]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 16
-alignment = 1
-
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection/List/CenterContainer/HBoxContainer/File/MarginContainer/VBoxContainer" unique_id=1658653837]
-custom_minimum_size = Vector2(128, 128)
-custom_maximum_size = Vector2(128, 128)
-layout_mode = 2
-size_flags_horizontal = 4
-mouse_filter = 2
-texture = ExtResource("5_vd7k8")
-expand_mode = 4
-stretch_mode = 4
-
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection/List/CenterContainer/HBoxContainer/File/MarginContainer/VBoxContainer" unique_id=1448366212]
-layout_mode = 2
-text = "File"
-horizontal_alignment = 1
+[connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/WiFi/Button" to="." method="_on_wifi_method_selected"]
