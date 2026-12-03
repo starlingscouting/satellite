@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 StarlingConstants="*uid://dsg4nlc4gl7vw"
 StarlingEnums="*uid://qp4bugoscdfp"
 StarlingSessionStorage="*uid://7rymtfluv7pt"
+StarlingNetworkTransferManager="*uid://cccvwx5epje3k"
 
 [display]
 

@@ -41,15 +41,11 @@ func init_transfer(satellite_dict: Dictionary, scan_timeout: float = 2.0) -> voi
         cleanup_to_offline()
         return
     
-    if is_locked() or found.size() == 1:
-        var target: Dictionary = found[0]
-        if not is_locked():
-            lock_station(target)
-        await exchange(target["host"], target["port"])
-        return
-    
     for entry: Dictionary in found:
         discovered_cache[entry["station_id"]] = entry
+        if is_locked() and entry["station_id"] == station_id:
+            await exchange(entry["host"], entry["port"])
+            return
     
     set_state(State.AWAITING_SELECTION)
     stations_found.emit(found)
