@@ -1,0 +1,290 @@
+[gd_scene format=3 uid="uid://jj8lmi73ikg3"]
+
+[ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="1_4yycw"]
+[ext_resource type="Texture2D" uid="uid://bxnocd8y11ffm" path="res://ui/common/assets/icons/qr_code.svg" id="2_23d14"]
+[ext_resource type="Texture2D" uid="uid://cq73eown3brxj" path="res://ui/common/assets/icons/bluetooth.svg" id="3_lo7wf"]
+[ext_resource type="Texture2D" uid="uid://dd3761e74f275" path="res://ui/common/assets/icons/internet.svg" id="4_646m6"]
+[ext_resource type="Texture2D" uid="uid://ctokc707tutas" path="res://ui/common/assets/icons/file.svg" id="5_vd7k8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8f5nj"]
+bg_color = Color(0.09411765, 0.09411765, 0.09411765, 0.78431374)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4yycw"]
+bg_color = Color(0.14117648, 0.14117648, 0.14117648, 0.78431374)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4yycw"]
+
+[node name="Launchpad" type="Control" unique_id=361688225]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BG" type="ColorRect" parent="." unique_id=301542003]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1693650228]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=93810972]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=344029062]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Title" unique_id=2085975966]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/Title/HBoxContainer" unique_id=1502592902]
+layout_mode = 2
+offset_transform_position = Vector2(8, 0)
+theme_override_font_sizes/font_size = 24
+text = "Starling Satellite"
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=1842128536]
+layout_mode = 2
+size_flags_vertical = 3
+offset_transform_enabled = true
+theme_override_styles/panel = SubResource("StyleBoxFlat_8f5nj")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer" unique_id=1937154717]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="PanelBar" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=1128380943]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4yycw")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/PanelBar" unique_id=2085181705]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/PanelBar/MarginContainer" unique_id=643503365]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 12
+text = "Launchpad"
+
+[node name="Content" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=1184930317]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Start" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=1931978244]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start" unique_id=1313655993]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/VBoxContainer" unique_id=88480458]
+layout_mode = 2
+text = "Initial transfer method?"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/VBoxContainer" unique_id=299713202]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "This Satellite requires an initial transfer from a Station to start.
+If you want to use the Wi-Fi option, use the event's provided access point, if it is available.
+FRC game rules strictly prohibit the hosting of any wireless hotspots."
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start" unique_id=1632418962]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer" unique_id=715266130]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="QRCode" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer" unique_id=1278416373]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_4yycw")
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/QRCode" unique_id=14253860]
+layout_mode = 2
+theme = ExtResource("1_4yycw")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/QRCode" unique_id=1940076509]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/QRCode/MarginContainer" unique_id=2147120421]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/QRCode/MarginContainer/VBoxContainer" unique_id=651751029]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("2_23d14")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/QRCode/MarginContainer/VBoxContainer" unique_id=2095396354]
+layout_mode = 2
+text = "QR Code"
+horizontal_alignment = 1
+
+[node name="Bluetooth" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer" unique_id=239591912]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_4yycw")
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/Bluetooth" unique_id=951523441]
+layout_mode = 2
+theme = ExtResource("1_4yycw")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/Bluetooth" unique_id=538475564]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/Bluetooth/MarginContainer" unique_id=1983835185]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/Bluetooth/MarginContainer/VBoxContainer" unique_id=1265184863]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("3_lo7wf")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/Bluetooth/MarginContainer/VBoxContainer" unique_id=1582961498]
+layout_mode = 2
+text = "Bluetooth"
+horizontal_alignment = 1
+
+[node name="WiFi" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer" unique_id=1568329168]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_4yycw")
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/WiFi" unique_id=2074977855]
+layout_mode = 2
+theme = ExtResource("1_4yycw")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/WiFi" unique_id=1734706543]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/WiFi/MarginContainer" unique_id=1170250086]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/WiFi/MarginContainer/VBoxContainer" unique_id=524431645]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("4_646m6")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/WiFi/MarginContainer/VBoxContainer" unique_id=509022796]
+layout_mode = 2
+text = "Wi-Fi"
+horizontal_alignment = 1
+
+[node name="File" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer" unique_id=749424414]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_4yycw")
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/File" unique_id=981783872]
+layout_mode = 2
+theme = ExtResource("1_4yycw")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/File" unique_id=1688745976]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/File/MarginContainer" unique_id=248854062]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/File/MarginContainer/VBoxContainer" unique_id=1427897500]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("5_vd7k8")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/File/MarginContainer/VBoxContainer" unique_id=770794130]
+layout_mode = 2
+text = "File"
+horizontal_alignment = 1
