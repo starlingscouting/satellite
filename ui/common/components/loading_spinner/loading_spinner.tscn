@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bxuo1a13uur10"]
+
+[ext_resource type="Script" uid="uid://fgenog73x86p" path="res://ui/common/components/loading_spinner/loading_spinner.gd" id="1_0ndvi"]
+
+[node name="LoadingSpinner" type="Control" unique_id=1514260520]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_0ndvi")
