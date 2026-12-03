@@ -153,3 +153,13 @@ class StarlingScoutingDataRebuiltTeleop:
             "scored_while_moving": scored_while_moving,
             "played_defense": played_defense,
         }
+
+
+func validate_rebuilt_scouting_data() -> bool:
+    if auton_data == null: return false
+    if teleop_data[1] == null: return false
+    if teleop_data[2] == null: return false
+    if teleop_data[3] == null: return false
+    if teleop_data[4] == null: return false
+    if teleop_data[5] == null: return false
+    return true

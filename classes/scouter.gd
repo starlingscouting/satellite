@@ -28,3 +28,9 @@ func to_transfer_dict() -> Dictionary:
 		"uuid": uuid,
 		"scouter_name": scouter_name,
 	}
+
+
+func validate_scouter() -> bool:
+	if uuid.is_empty(): return false
+	if scouter_name.is_empty(): scouter_name = "Unnamed Scouter"
+	return true

@@ -69,3 +69,26 @@ func contains_team(team: StarlingTeam) -> bool:
 		return true
 	return false
 
+
+func validate_match() -> bool:
+	if not red_alliance.validate_match_alliance(): return false
+	if not blue_alliance.validate_match_alliance(): return false
+
+	var invalid_scouting_records: Array[int] = []
+
+	for scouting_record_team_number: int in scouting_records.keys():
+		if scouting_record_team_number <= 0:
+			invalid_scouting_records.append(scouting_record_team_number)
+			continue
+		if not StarlingSessionStorage.teams.has(scouting_record_team_number):
+			invalid_scouting_records.append(scouting_record_team_number)
+			continue
+		var scouting_record: StarlingScoutingRecord = scouting_records.get(scouting_record_team_number)
+		if scouting_record == null or not scouting_record.validate_scouting_record():
+			invalid_scouting_records.append(scouting_record_team_number)
+			continue
+	
+	for invalid_scouting_record: int in invalid_scouting_records:
+		scouting_records.erase(invalid_scouting_record)
+
+	return true

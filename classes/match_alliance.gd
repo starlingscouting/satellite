@@ -30,3 +30,14 @@ func to_transfer_dict() -> Dictionary:
 		"score": score,
 		"team_numbers": team_numbers,
 	}
+
+
+func validate_match_alliance() -> bool:
+	teams = teams.filter(func(team_number: int) -> bool:
+		return (
+			team_number > 0
+			and StarlingSessionStorage.teams.has(team_number)
+		)
+	)
+
+	return true if teams.size() > 0 else false

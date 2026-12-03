@@ -6,8 +6,8 @@ const VERSION: int = 1
 ## The UUID of the scouter who created this record.
 var scouter: String
 
-## The UUID of the match that was scouted.
-var scouted_match: String
+## The identifier of the match that was scouted.
+var scouted_match: StarlingMatchIdentifier
 
 ## The number of the team that was scouted.
 var scouted_team: int
@@ -46,3 +46,17 @@ func to_transfer_dict() -> Dictionary:
         "scouting_data": scouting_data.to_transfer_dict(),
         "notes": notes,
     }
+
+
+func validate_scouting_record() -> bool:
+    if scouter.is_empty(): return false
+    if not StarlingSessionStorage.scouters.has(scouter): return false
+    if scouted_match == null: return false
+    if not scouted_match.validate_match_identifier(): return false
+    if not StarlingSessionStorage.matches.has(scouted_match): return false
+    if scouted_team <= 0: return false
+    if not StarlingSessionStorage.teams.has(scouted_team): return false
+    if scouting_data == null: return false
+    if scouting_data is StarlingScoutingDataRebuilt:
+        scouting_data.validate_rebuilt_scouting_data()
+    return true

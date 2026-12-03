@@ -53,3 +53,24 @@ func to_transfer_dict() -> Dictionary:
 
 static func _get_team_key(number: int) -> String:
 	return "frc" + str(number)
+
+
+func validate_team() -> bool:
+	if team_number <= 0:
+		push_warning("team number " + str(team_number) + " is invalid.")
+		return false
+	
+	if team_name.is_empty():
+		push_warning("team number " + str(team_number) + " does not have a name. a default has been set.")
+		team_name = "Team " + str(team_number)	
+
+	notes = notes.filter(func(note: StarlingTeamNote) -> bool:
+		return (
+			note != null
+			and not note.author.is_empty()
+			and StarlingSessionStorage.scouters.has(note.author)
+			and note.team_number == team_number
+		)
+	)
+
+	return true

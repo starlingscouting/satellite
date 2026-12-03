@@ -48,44 +48,42 @@ func from_transfer_dict(data: Dictionary) -> void:
 				scouters.set(scouter.uuid, scouter)
 		else:
 			push_error("failed to import scouter: " + scouter_data.get("uuid", "(unknown uuid)"))
+	
+	validate_storage()
 
 
-func validate_storage(erase_invalid: bool = true) -> void:
+func validate_storage() -> void:
 	var invalid_teams: Array[int] = []
-
 	for team_number: int in teams.keys():
-		if team_number <= 0:
-			push_warning("team number " + str(team_number) + " is not a valid team number.")
-			invalid_teams.append(team_number)
-			continue
-		
 		var team: StarlingTeam = teams.get(team_number)
-		if not team:
-			push_warning("team number " + str(team_number) + " does not have a team object assigned to it.")
-			if erase_invalid:
-				invalid_teams.append(team_number)
-			continue
-		
-		if team.team_name.is_empty():
-			push_warning("team number " + str(team_number) + " is missing a name. a default has been set.")
-			team.team_name = "Team " + str(team_number)
-		
-		for note: StarlingTeamNote in team.notes:
-			if note.author.is_empty():
-				push_warning("team number " + str(team_number) + " contains a note without an author.")
-				if erase_invalid:
-					team.notes.erase(note)
-				continue
+		if team == null or not team.validate_team():
+			invalid_teams.append(team_number)
+	
+	for invalid_team: int in invalid_teams:
+		teams.erase(invalid_team)
+	
+	var invalid_match_identifiers: Array[StarlingMatchIdentifier] = []
+	for match_identifier: StarlingMatchIdentifier in matches.keys():
+		if not match_identifier.validate_match_identifier():
+			invalid_match_identifiers.append(match_identifier)
+	
+	for invalid_match_identifier: StarlingMatchIdentifier in invalid_match_identifiers:
+		matches.erase(invalid_match_identifier)
 
-			if not scouters.has(note.author):
-				push_warning("team number " + str(team_number) + " contains a note whose author does not exist.")
-				if erase_invalid:
-					team.notes.erase(note)
-				continue
-			
-			if note.team_number != team_number:
-				push_warning("team number " + str(team_number) + " contains a note that does not belong to it.")
-				if erase_invalid:
-					team.notes.erase(note)
-				else:
-					team.notes.
+	var invalid_matches: Array[StarlingMatchIdentifier] = []
+	for match_identifier: StarlingMatchIdentifier in matches.keys():
+		var match_obj: StarlingMatch = matches.get(match_identifier)
+		if match_obj == null or not match_obj.validate_match():
+			invalid_matches.append(match_identifier)
+	
+	for invalid_match: StarlingMatchIdentifier in invalid_matches:
+		matches.erase(invalid_match)
+	
+	var invalid_scouters: Array[String] = []
+	for scouter_uuid: String in scouters.keys():
+		var scouter: StarlingScouter = scouters.get(scouter_uuid)
+		if scouter == null or not scouter.validate_scouter():
+			invalid_scouters.append(scouter_uuid)
+	
+	for invalid_scouter: String in invalid_scouters:
+		scouters.erase(invalid_scouter)

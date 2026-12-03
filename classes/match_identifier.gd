@@ -31,3 +31,9 @@ func to_transfer_dict() -> Dictionary:
         "comp_level": comp_level,
         "match_number": match_number,
     }
+
+
+func validate_match_identifier() -> bool:
+    if comp_level == null: return false
+    if match_number <= 0: return false
+    return true
