@@ -32,3 +32,11 @@ func to_transfer_dict() -> Dictionary:
 		"note_content": note_content,
 		"team_number": team_number,
 	}
+
+
+func validate_team_note() -> bool:
+	if author.is_empty(): return false
+	if not StarlingSessionStorage.scouters.has(author): return false
+	if team_number <= 0: return false
+	if not StarlingSessionStorage.teams.has(team_number): return false
+	return true
