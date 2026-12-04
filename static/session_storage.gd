@@ -38,13 +38,7 @@ func from_transfer_dict(data: Dictionary) -> void:
 	for scouter_data: Dictionary in scouter_data_array:
 		var scouter: StarlingScouter = StarlingScouter.from_transfer_dict(scouter_data)
 		if scouter:
-			if scouters.has(scouter.uuid):
-				if scouters[scouter.uuid].scouter_name == scouter.scouter_name:
-					# TODO: merge
-					pass
-				else:
-					continue
-			else:
+			if not scouters.has(scouter.uuid):
 				scouters.set(scouter.uuid, scouter)
 		else:
 			push_error("failed to import scouter: " + scouter_data.get("uuid", "(unknown uuid)"))
