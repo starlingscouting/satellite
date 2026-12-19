@@ -2,30 +2,83 @@
 
 [ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="1_4yycw"]
 [ext_resource type="Script" uid="uid://dvrsps1nirh1n" path="res://ui/scenes/launchpad/launchpad.gd" id="1_vm3f4"]
-[ext_resource type="Texture2D" uid="uid://bxnocd8y11ffm" path="res://ui/common/assets/icons/qr_code.svg" id="2_23d14"]
-[ext_resource type="Texture2D" uid="uid://cq73eown3brxj" path="res://ui/common/assets/icons/bluetooth.svg" id="3_lo7wf"]
-[ext_resource type="Texture2D" uid="uid://dd3761e74f275" path="res://ui/common/assets/icons/internet.svg" id="4_646m6"]
-[ext_resource type="Texture2D" uid="uid://ctokc707tutas" path="res://ui/common/assets/icons/file.svg" id="5_vd7k8"]
+[ext_resource type="Texture2D" uid="uid://dgoh6r6ibhyg2" path="res://ui/common/assets/icons/qr_code.svg" id="2_23d14"]
+[ext_resource type="Script" uid="uid://d5o5o0ki7cpj" path="res://ui/scenes/launchpad/launch_source_page.gd" id="2_vm3f4"]
+[ext_resource type="Texture2D" uid="uid://7upsyduy0f5t" path="res://ui/common/assets/icons/back.svg" id="3_b10e0"]
+[ext_resource type="Texture2D" uid="uid://bp3ynvkpq3c21" path="res://ui/common/assets/icons/bluetooth.svg" id="3_lo7wf"]
+[ext_resource type="Texture2D" uid="uid://bkut8rsxuhqfq" path="res://ui/common/assets/icons/internet.svg" id="4_646m6"]
+[ext_resource type="PackedScene" uid="uid://bbbobb3gj5tc8" path="res://ui/common/components/anchor_popup/anchor_popup.tscn" id="5_cqo3q"]
+[ext_resource type="Texture2D" uid="uid://c8y81mv3eim3t" path="res://ui/common/assets/icons/file.svg" id="5_vd7k8"]
 [ext_resource type="PackedScene" uid="uid://bxuo1a13uur10" path="res://ui/common/components/loading_spinner/loading_spinner.tscn" id="6_lo7wf"]
-[ext_resource type="Script" uid="uid://dt5gm1xyv24h1" path="res://ui/scenes/launchpad/pages/wifi_transfer_page.gd" id="6_vd7k8"]
-[ext_resource type="Script" uid="uid://byha5f6pvt0q4" path="res://ui/scenes/launchpad/pages/wifi_transfer/pages/station_selection_page.gd" id="7_jkp1p"]
 [ext_resource type="PackedScene" uid="uid://djpaoaa002j15" path="res://ui/common/components/station_selector_card/station_selector_card.tscn" id="8_jkp1p"]
+[ext_resource type="Script" uid="uid://dcpmx5pbu5we" path="res://ui/scenes/launchpad/loading_page.gd" id="10_iwnuk"]
+[ext_resource type="PackedScene" uid="uid://xjnsf4tdq8hf" path="res://ui/common/components/anchor_confirm_popup/anchor_confirm_popup.tscn" id="11_n0cpv"]
+[ext_resource type="Script" uid="uid://c4jaqky875jdg" path="res://ui/scenes/launchpad/launch_from_file_page.gd" id="14_0jmas"]
+[ext_resource type="PackedScene" uid="uid://cp665mpyneb6f" path="res://ui/common/components/error_sign/error_sign.tscn" id="14_cqo3q"]
+[ext_resource type="Script" uid="uid://dfumjq3onkbhi" path="res://classes/transfer_manager.gd" id="15_kjukl"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8f5nj"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hpu4t"]
 bg_color = Color(0.09411765, 0.09411765, 0.09411765, 0.78431374)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4yycw"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bfmag"]
 bg_color = Color(0.14117648, 0.14117648, 0.14117648, 0.78431374)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4yycw"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cqo3q"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
-[node name="Launchpad" type="Control" unique_id=361688225 node_paths=PackedStringArray("page_start", "page_wifi_transfer")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0jmas"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.0627451, 0.0627451, 0.0627451, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kjukl"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.21960784, 0.21960784, 0.21960784, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_646m6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0yb4u"]
+bg_color = Color(0.4, 0, 0, 0.39215687)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5qkjt"]
+bg_color = Color(0.4, 0, 0, 0.21176471)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Launchpad" type="Control" unique_id=361688225 node_paths=PackedStringArray("page_launch_source", "page_loading", "page_launch_from_qr", "page_launch_from_ble", "page_launch_from_wifi", "page_launch_from_file")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -33,8 +86,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_vm3f4")
-page_start = NodePath("MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start")
-page_wifi_transfer = NodePath("MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer")
+page_launch_source = NodePath("MarginContainer/MainContent/VBoxContainer/Content/LaunchSource")
+page_loading = NodePath("MarginContainer/MainContent/VBoxContainer/Content/Loading")
+page_launch_from_qr = NodePath("MarginContainer/MainContent/VBoxContainer/Content/LaunchFromQr")
+page_launch_from_ble = NodePath("MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle")
+page_launch_from_wifi = NodePath("MarginContainer/MainContent/VBoxContainer/Content/LaunchFromWifi")
+page_launch_from_file = NodePath("MarginContainer/MainContent/VBoxContainer/Content/LaunchFromFile")
 
 [node name="BG" type="ColorRect" parent="." unique_id=301542003]
 layout_mode = 1
@@ -45,62 +102,81 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1693650228]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Title" type="MarginContainer" parent="." unique_id=1557906384]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 58.0
 theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
+theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
+theme_override_constants/margin_bottom = 12
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=93810972]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="Title" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=344029062]
+[node name="HBoxContainer" type="HBoxContainer" parent="Title" unique_id=976570252]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Title" unique_id=2085975966]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/Title/HBoxContainer" unique_id=1502592902]
+[node name="Label" type="Label" parent="Title/HBoxContainer" unique_id=876621500]
 layout_mode = 2
 offset_transform_position = Vector2(8, 0)
 theme_override_font_sizes/font_size = 24
 text = "Starling Satellite"
 
-[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=1842128536]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1429415705]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -64.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="MainContent" type="PanelContainer" parent="MarginContainer" unique_id=1155751353]
+custom_minimum_size = Vector2(1120, 577)
 layout_mode = 2
 size_flags_vertical = 3
-offset_transform_enabled = true
-theme_override_styles/panel = SubResource("StyleBoxFlat_8f5nj")
+theme_override_styles/panel = SubResource("StyleBoxFlat_hpu4t")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer" unique_id=1937154717]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MainContent" unique_id=1489340510]
 layout_mode = 2
-theme_override_constants/separation = 0
 
-[node name="PanelBar" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=1128380943]
+[node name="PanelBar" type="PanelContainer" parent="MarginContainer/MainContent/VBoxContainer" unique_id=1894416703]
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_4yycw")
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bfmag")
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/PanelBar" unique_id=2085181705]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/MainContent/VBoxContainer/PanelBar" unique_id=1838678716]
 layout_mode = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/PanelBar/MarginContainer" unique_id=643503365]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/MainContent/VBoxContainer/PanelBar/MarginContainer" unique_id=721641798]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Back" type="Button" parent="MarginContainer/MainContent/VBoxContainer/PanelBar/MarginContainer/HBoxContainer" unique_id=1807396456]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+theme = ExtResource("1_4yycw")
+theme_override_styles/normal = SubResource("StyleBoxFlat_cqo3q")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_0jmas")
+theme_override_styles/hover = SubResource("StyleBoxFlat_kjukl")
+icon = ExtResource("3_b10e0")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Label" type="Label" parent="MarginContainer/MainContent/VBoxContainer/PanelBar/MarginContainer/HBoxContainer" unique_id=1408440269]
 layout_mode = 2
 size_flags_horizontal = 0
-theme_override_font_sizes/font_size = 12
 text = "Launchpad"
 
-[node name="Content" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=1184930317]
+[node name="Content" type="MarginContainer" parent="MarginContainer/MainContent/VBoxContainer" unique_id=1927484711]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_left = 16
@@ -108,32 +184,25 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="Start" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=1931978244]
+[node name="LaunchSource" type="Control" parent="MarginContainer/MainContent/VBoxContainer/Content" unique_id=337467303]
 visible = false
 layout_mode = 2
+script = ExtResource("2_vm3f4")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start" unique_id=1313655993]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource" unique_id=165058819]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = 10
 anchor_right = 1.0
-anchor_bottom = 1.0
+offset_bottom = 23.0
 grow_horizontal = 2
-grow_vertical = 2
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/VBoxContainer" unique_id=88480458]
+[node name="Prompt" type="Label" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/VBoxContainer" unique_id=949898505]
 layout_mode = 2
-text = "Initial transfer method?"
+size_flags_horizontal = 6
+text = "Select a launch source."
 horizontal_alignment = 1
 
-[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/VBoxContainer" unique_id=299713202]
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "This Satellite requires an initial transfer from a Station to start.
-If you want to use the Wi-Fi option, use the event's provided access point, if it is available.
-FRC game rules strictly prohibit the hosting of any wireless hotspots."
-horizontal_alignment = 1
-
-[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start" unique_id=1632418962]
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource" unique_id=1538546585]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -142,20 +211,24 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 3
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer" unique_id=715266130]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer" unique_id=916113982]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="QRCode" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer" unique_id=1278416373]
-custom_minimum_size = Vector2(200, 300)
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer" unique_id=1659545809]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_4yycw")
+theme_override_constants/separation = 16
 
-[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/QRCode" unique_id=14253860]
+[node name="StartFromQRCode" type="PanelContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1241218044]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_646m6")
+
+[node name="Button" type="Button" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromQRCode" unique_id=1490363156]
 layout_mode = 2
 theme = ExtResource("1_4yycw")
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/QRCode" unique_id=1940076509]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromQRCode" unique_id=1125074180]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 16
@@ -163,15 +236,14 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/QRCode/MarginContainer" unique_id=2147120421]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromQRCode/MarginContainer" unique_id=796793518]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/QRCode/MarginContainer/VBoxContainer" unique_id=651751029]
-custom_minimum_size = Vector2(128, 128)
-custom_maximum_size = Vector2(128, 128)
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromQRCode/MarginContainer/VBoxContainer" unique_id=615274218]
+custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_filter = 2
@@ -179,21 +251,21 @@ texture = ExtResource("2_23d14")
 expand_mode = 4
 stretch_mode = 4
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/QRCode/MarginContainer/VBoxContainer" unique_id=2095396354]
+[node name="Label" type="Label" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromQRCode/MarginContainer/VBoxContainer" unique_id=1127787511]
 layout_mode = 2
-text = "QR Code"
+text = "Start from QR Code"
 horizontal_alignment = 1
 
-[node name="Bluetooth" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer" unique_id=239591912]
-custom_minimum_size = Vector2(200, 300)
+[node name="StartFromBle" type="PanelContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1487033653]
+custom_minimum_size = Vector2(200, 200)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_4yycw")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_646m6")
 
-[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/Bluetooth" unique_id=951523441]
+[node name="Button" type="Button" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromBle" unique_id=1697813436]
 layout_mode = 2
 theme = ExtResource("1_4yycw")
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/Bluetooth" unique_id=538475564]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromBle" unique_id=1911085333]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 16
@@ -201,15 +273,14 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/Bluetooth/MarginContainer" unique_id=1983835185]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromBle/MarginContainer" unique_id=1383857699]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/Bluetooth/MarginContainer/VBoxContainer" unique_id=1265184863]
-custom_minimum_size = Vector2(128, 128)
-custom_maximum_size = Vector2(128, 128)
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromBle/MarginContainer/VBoxContainer" unique_id=2047615437]
+custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_filter = 2
@@ -217,21 +288,38 @@ texture = ExtResource("3_lo7wf")
 expand_mode = 4
 stretch_mode = 4
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/Bluetooth/MarginContainer/VBoxContainer" unique_id=1582961498]
+[node name="Label" type="Label" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromBle/MarginContainer/VBoxContainer" unique_id=134733710]
 layout_mode = 2
-text = "Bluetooth"
+text = "Start from Bluetooth"
 horizontal_alignment = 1
 
-[node name="WiFi" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer" unique_id=1568329168]
-custom_minimum_size = Vector2(200, 300)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_4yycw")
+[node name="LiteDisclaimerPopup" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromBle" unique_id=1786187132 instance=ExtResource("11_n0cpv")]
+size = Vector2i(320, 150)
+visible = false
+confirm_button_text = "No"
+cancel_button_text = "Yes"
+popup_message = "Starling Station Lite cannot use
+Bluetooth for transfer. Are you using
+Starling Station Lite?"
+placement = 1
 
-[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/WiFi" unique_id=2074977855]
+[node name="BleUnavailablePopup" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromBle" unique_id=1366365876 instance=ExtResource("5_cqo3q")]
+size = Vector2i(320, 64)
+visible = false
+popup_message = "Bluetooth transfer cannot be used."
+placement = 1
+minimum_popup_size = Vector2i(300, 64)
+
+[node name="StartFromWiFi" type="PanelContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer" unique_id=839327092]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_646m6")
+
+[node name="Button" type="Button" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromWiFi" unique_id=1711506854]
 layout_mode = 2
 theme = ExtResource("1_4yycw")
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/WiFi" unique_id=1734706543]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromWiFi" unique_id=1885628000]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 16
@@ -239,15 +327,14 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/WiFi/MarginContainer" unique_id=1170250086]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromWiFi/MarginContainer" unique_id=1791228940]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/WiFi/MarginContainer/VBoxContainer" unique_id=524431645]
-custom_minimum_size = Vector2(128, 128)
-custom_maximum_size = Vector2(128, 128)
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromWiFi/MarginContainer/VBoxContainer" unique_id=55315201]
+custom_minimum_size = Vector2(96, 9)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_filter = 2
@@ -255,21 +342,47 @@ texture = ExtResource("4_646m6")
 expand_mode = 4
 stretch_mode = 4
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/WiFi/MarginContainer/VBoxContainer" unique_id=509022796]
+[node name="Label" type="Label" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromWiFi/MarginContainer/VBoxContainer" unique_id=1193831403]
 layout_mode = 2
-text = "Wi-Fi"
+text = "Start from Wi-Fi"
 horizontal_alignment = 1
 
-[node name="File" type="PanelContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer" unique_id=749424414]
-custom_minimum_size = Vector2(200, 300)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_4yycw")
+[node name="LiteDisclaimerPopup" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromWiFi" unique_id=192664025 instance=ExtResource("11_n0cpv")]
+visible = false
+confirm_button_text = "No"
+cancel_button_text = "Yes"
+popup_message = "Starling Station Lite cannot use
+Wi-Fi for transfer. Are you using
+Starling Station Lite?"
+placement = 1
 
-[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/File" unique_id=981783872]
+[node name="WifiUnavailablePopup" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromWiFi" unique_id=839844533 instance=ExtResource("5_cqo3q")]
+size = Vector2i(300, 64)
+visible = false
+popup_message = "Wi-Fi transfer cannot be used."
+placement = 1
+minimum_popup_size = Vector2i(300, 64)
+
+[node name="RuleDisclaimerPopup" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromWiFi" unique_id=2033763670 instance=ExtResource("11_n0cpv")]
+size = Vector2i(400, 150)
+visible = false
+confirm_button_text = "OK"
+popup_message = "An event-provided access point is
+REQUIRED. FRC event rules strictly prohibit
+the hosting of Wi-Fi hotspots."
+placement = 1
+minimum_popup_size = Vector2i(400, 150)
+
+[node name="StartFromFile" type="PanelContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1222214455]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_646m6")
+
+[node name="Button" type="Button" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromFile" unique_id=1607478978]
 layout_mode = 2
 theme = ExtResource("1_4yycw")
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/File" unique_id=1688745976]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromFile" unique_id=1011973952]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 16
@@ -277,15 +390,14 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/File/MarginContainer" unique_id=248854062]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromFile/MarginContainer" unique_id=650535745]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/File/MarginContainer/VBoxContainer" unique_id=1427897500]
-custom_minimum_size = Vector2(128, 128)
-custom_maximum_size = Vector2(128, 128)
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromFile/MarginContainer/VBoxContainer" unique_id=1197545000]
+custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_filter = 2
@@ -293,32 +405,18 @@ texture = ExtResource("5_vd7k8")
 expand_mode = 4
 stretch_mode = 4
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/File/MarginContainer/VBoxContainer" unique_id=770794130]
+[node name="Label" type="Label" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromFile/MarginContainer/VBoxContainer" unique_id=1704113729]
 layout_mode = 2
-text = "File"
+text = "Start from file"
 horizontal_alignment = 1
 
-[node name="WifiTransfer" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content" unique_id=895013177 node_paths=PackedStringArray("page_station_selection", "page_waiting")]
+[node name="Loading" type="Control" parent="MarginContainer/MainContent/VBoxContainer/Content" unique_id=685980553 node_paths=PackedStringArray("progress_bar")]
 visible = false
 layout_mode = 2
-script = ExtResource("6_vd7k8")
-page_station_selection = NodePath("StationSelection")
-page_waiting = NodePath("Waiting")
+script = ExtResource("10_iwnuk")
+progress_bar = NodePath("CenterContainer/HBoxContainer/ProgressBar")
 
-[node name="StationSelection" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer" unique_id=579509048 node_paths=PackedStringArray("station_selector_list", "page_waiting", "page_list")]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("7_jkp1p")
-station_selector_list = NodePath("List/CenterContainer/VBoxContainer")
-station_selector_card_scene = ExtResource("8_jkp1p")
-page_waiting = NodePath("Waiting")
-page_list = NodePath("List")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection" unique_id=2013534951]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/Loading" unique_id=977636257]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -326,13 +424,137 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection/VBoxContainer" unique_id=390442369]
+[node name="Label" type="Label" parent="MarginContainer/MainContent/VBoxContainer/Content/Loading/VBoxContainer" unique_id=1449201392]
+layout_mode = 2
+text = "Launching..."
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/Loading" unique_id=1798575318]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/Loading/CenterContainer" unique_id=672966931]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ProgressBar" type="ProgressBar" parent="MarginContainer/MainContent/VBoxContainer/Content/Loading/CenterContainer/HBoxContainer" unique_id=201520416]
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme = ExtResource("1_4yycw")
+
+[node name="LoadingSpinner" parent="MarginContainer/MainContent/VBoxContainer/Content/Loading/CenterContainer/HBoxContainer" unique_id=1514260520 instance=ExtResource("6_lo7wf")]
+layout_mode = 2
+ring_radius = 20.0
+ring_thickness = 2.0
+orb_radius = 4.0
+
+[node name="LaunchFromQr" type="Control" parent="MarginContainer/MainContent/VBoxContainer/Content" unique_id=843403519]
+visible = false
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromQr" unique_id=2088523478]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromQr/VBoxContainer" unique_id=2127001457]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
-text = "Go to Transfer > Wi-Fi on the Station. Once it appears on this screen, select it to start the transfer."
+text = "Aim this device's camera at the Station's QR code display.
+Keep scanning until the progress bar is full."
 horizontal_alignment = 1
 
-[node name="Waiting" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection" unique_id=1755354697]
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromQr" unique_id=677493667]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromQr/CenterContainer" unique_id=616626924]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="CameraPreview" type="Control" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromQr/CenterContainer/HBoxContainer" unique_id=1449697293]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+
+[node name="CameraPreviewRect" type="TextureRect" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromQr/CenterContainer/HBoxContainer/CameraPreview" unique_id=1429071231]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CameraPreviewOutline" type="Control" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromQr/CenterContainer/HBoxContainer/CameraPreview/CameraPreviewRect" unique_id=369756703]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromQr/CenterContainer/HBoxContainer/CameraPreview" unique_id=130723905]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.3529412)
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromQr/CenterContainer/HBoxContainer/CameraPreview" unique_id=779508467]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromQr/CenterContainer/HBoxContainer/CameraPreview/CenterContainer" unique_id=1927869267]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Starling could not detect a camera.
+If your camera is external, check
+if it's plugged in correctly."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromQr/CenterContainer/HBoxContainer" unique_id=1926085615]
+layout_mode = 2
+
+[node name="ProgressLabel" type="Label" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromQr/CenterContainer/HBoxContainer/VBoxContainer" unique_id=1474152391]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Packet # / #"
+horizontal_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromQr/CenterContainer/HBoxContainer/VBoxContainer" unique_id=1177373663]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+
+[node name="StatusLabel" type="Label" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromQr/CenterContainer/HBoxContainer/VBoxContainer" unique_id=1377564479]
+layout_mode = 2
+text = "Placeholder status label"
+
+[node name="LaunchFromBle" type="Control" parent="MarginContainer/MainContent/VBoxContainer/Content" unique_id=820063248]
+visible = false
+layout_mode = 2
+
+[node name="Scanning" type="Control" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle" unique_id=163772859]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -341,7 +563,16 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection/Waiting" unique_id=2050355919]
+[node name="Label" type="Label" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle/Scanning" unique_id=1719060174]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Scannning for Stations..."
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle/Scanning" unique_id=537419443]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -349,29 +580,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="LoadingSpinner" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection/Waiting/CenterContainer" unique_id=1514260520 instance=ExtResource("6_lo7wf")]
+[node name="LoadingSpinner" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle/Scanning/CenterContainer" unique_id=1997942479 instance=ExtResource("6_lo7wf")]
 layout_mode = 2
 
-[node name="List" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection" unique_id=1887052671]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection/List" unique_id=1683404250]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/StationSelection/List/CenterContainer" unique_id=1028606956]
-layout_mode = 2
-
-[node name="Waiting" type="Control" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer" unique_id=1379358507]
+[node name="SelectStation" type="Control" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle" unique_id=14521988]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -380,7 +592,42 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/Waiting" unique_id=548518391]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle/SelectStation" unique_id=1958675934]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle/SelectStation/VBoxContainer" unique_id=341795470]
+layout_mode = 2
+text = "Select a Station."
+horizontal_alignment = 1
+
+[node name="StationList" type="VBoxContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle/SelectStation/VBoxContainer" unique_id=943356773]
+layout_mode = 2
+
+[node name="StationSelectorCard" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle/SelectStation/VBoxContainer/StationList" unique_id=87320314 instance=ExtResource("8_jkp1p")]
+layout_mode = 2
+
+[node name="ScanningSpinner" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle/SelectStation" unique_id=814623422 instance=ExtResource("6_lo7wf")]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+ring_radius = 20.0
+ring_thickness = 2.0
+orb_radius = 4.0
+
+[node name="Transferring" type="Control" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle" unique_id=1437013844]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -388,7 +635,129 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="LoadingSpinner" parent="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/WifiTransfer/Waiting/CenterContainer" unique_id=244378221 instance=ExtResource("6_lo7wf")]
+[node name="Label" type="Label" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle/Transferring" unique_id=1293364462]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Transferring..."
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle/Transferring" unique_id=966466152]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LoadingSpinner" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle/Transferring/CenterContainer" unique_id=297891659 instance=ExtResource("6_lo7wf")]
 layout_mode = 2
 
-[connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer/VBoxContainer/Content/Start/CenterContainer/HBoxContainer/WiFi/Button" to="." method="_on_wifi_method_selected"]
+[node name="LaunchFromWifi" type="Control" parent="MarginContainer/MainContent/VBoxContainer/Content" unique_id=1977259146]
+visible = false
+layout_mode = 2
+
+[node name="LaunchFromFile" type="Control" parent="MarginContainer/MainContent/VBoxContainer/Content" unique_id=1081635312 node_paths=PackedStringArray("transfer_manager")]
+layout_mode = 2
+script = ExtResource("14_0jmas")
+transfer_manager = NodePath("StarlingTransferManager")
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromFile" unique_id=4684346]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SelectFile" type="Button" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromFile/CenterContainer" unique_id=659508547]
+custom_minimum_size = Vector2(240, 64)
+layout_mode = 2
+theme = ExtResource("1_4yycw")
+theme_override_font_sizes/font_size = 24
+text = "Select file"
+
+[node name="FileDialog" type="FileDialog" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromFile/CenterContainer" unique_id=1487596498]
+title = "Load file"
+initial_position = 1
+file_mode = 0
+use_native_dialog = true
+
+[node name="StarlingTransferManager" type="Node" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromFile" unique_id=321163667]
+script = ExtResource("15_kjukl")
+metadata/_custom_type_script = "uid://dfumjq3onkbhi"
+
+[node name="LaunchError" type="PanelContainer" parent="MarginContainer" unique_id=1066620423]
+visible = false
+custom_minimum_size = Vector2(1120, 577)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0yb4u")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/LaunchError" unique_id=1524754747]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/LaunchError/MarginContainer" unique_id=1344835319]
+layout_mode = 2
+
+[node name="ErrorBar" type="HBoxContainer" parent="MarginContainer/LaunchError/MarginContainer/VBoxContainer" unique_id=634031425]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ErrorSign" parent="MarginContainer/LaunchError/MarginContainer/VBoxContainer/ErrorBar" unique_id=839777971 instance=ExtResource("14_cqo3q")]
+modulate = Color(1, 1, 1, 0.84859675)
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/LaunchError/MarginContainer/VBoxContainer/ErrorBar" unique_id=1544632510]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "Satellite failed to launch."
+
+[node name="ErrorDescription" type="Label" parent="MarginContainer/LaunchError/MarginContainer/VBoxContainer" unique_id=1303162071]
+layout_mode = 2
+size_flags_vertical = 1
+text = "[Placeholder error message]"
+
+[node name="ErrorInstructions" type="Label" parent="MarginContainer/LaunchError/MarginContainer/VBoxContainer" unique_id=1453498108]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 12
+text = "Invalid data has been written to memory. You must restart Starling Satellite."
+
+[node name="Actions" type="HBoxContainer" parent="MarginContainer/LaunchError/MarginContainer/VBoxContainer" unique_id=936986974]
+layout_mode = 2
+size_flags_vertical = 10
+alignment = 2
+
+[node name="Quit" type="Button" parent="MarginContainer/LaunchError/MarginContainer/VBoxContainer/Actions" unique_id=514042143]
+custom_minimum_size = Vector2(96, 32)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_5qkjt")
+text = "Quit"
+
+[connection signal="launch_source_selected" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource" to="." method="_on_launch_source_selected"]
+[connection signal="pressed" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromQRCode/Button" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource" method="_on_start_from_qr_code_pressed"]
+[connection signal="pressed" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromBle/Button" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromBle/LiteDisclaimerPopup" method="show_popup"]
+[connection signal="cancelled" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromBle/LiteDisclaimerPopup" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromBle/LiteDisclaimerPopup" method="hide_popup"]
+[connection signal="cancelled" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromBle/LiteDisclaimerPopup" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromBle/BleUnavailablePopup" method="show_popup"]
+[connection signal="confirmed" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromBle/LiteDisclaimerPopup" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource" method="_on_start_from_ble_pressed"]
+[connection signal="confirmed" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromBle/LiteDisclaimerPopup" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromBle/LiteDisclaimerPopup" method="hide_popup"]
+[connection signal="pressed" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromWiFi/Button" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromWiFi/LiteDisclaimerPopup" method="show_popup"]
+[connection signal="cancelled" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromWiFi/LiteDisclaimerPopup" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromWiFi/LiteDisclaimerPopup" method="hide_popup"]
+[connection signal="cancelled" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromWiFi/LiteDisclaimerPopup" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromWiFi/WifiUnavailablePopup" method="show_popup"]
+[connection signal="confirmed" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromWiFi/LiteDisclaimerPopup" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromWiFi/LiteDisclaimerPopup" method="hide_popup"]
+[connection signal="confirmed" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromWiFi/LiteDisclaimerPopup" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromWiFi/RuleDisclaimerPopup" method="show_popup"]
+[connection signal="cancelled" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromWiFi/RuleDisclaimerPopup" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromWiFi/RuleDisclaimerPopup" method="hide_popup"]
+[connection signal="confirmed" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromWiFi/RuleDisclaimerPopup" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource" method="_on_start_from_wifi_pressed"]
+[connection signal="confirmed" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromWiFi/RuleDisclaimerPopup" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromWiFi/RuleDisclaimerPopup" method="hide_popup"]
+[connection signal="pressed" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromFile/Button" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource" method="_on_start_from_file_pressed"]
+[connection signal="transfer_complete" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromFile" to="." method="_on_launch_from_file_transfer_complete"]
+[connection signal="pressed" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromFile/CenterContainer/SelectFile" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromFile/CenterContainer/FileDialog" method="popup_centered"]
+[connection signal="file_selected" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromFile/CenterContainer/FileDialog" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromFile" method="_on_file_dialog_file_selected"]

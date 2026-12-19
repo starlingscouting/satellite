@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cp665mpyneb6f"]
+
+[ext_resource type="Script" uid="uid://drkweaev7isp5" path="res://ui/common/components/error_sign/error_sign.gd" id="1_uhlfx"]
+
+[node name="ErrorSign" type="Control" unique_id=839777971]
+modulate = Color(1, 1, 1, 0.3372554)
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_uhlfx")

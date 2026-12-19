@@ -2,22 +2,52 @@ class_name StarlingUILaunchpad
 extends Control
 
 enum Page {
-	START,
-	WIFI_TRANSFER,
+	LAUNCH_SOURCE,
+	LOADING,
+	LAUNCH_FROM_QR,
+	LAUNCH_FROM_BLE,
+	LAUNCH_FROM_WIFI,
+	LAUNCH_FROM_FILE,
 }
 
 @export_group("Pages", "page")
-@export var page_start: Control
-@export var page_wifi_transfer: StarlingUILaunchpadWifiTransferPage
+@export var page_launch_source: StarlingUILaunchpadLaunchSourcePage
+@export var page_loading: StarlingUILaunchpadLoadingPage
+@export var page_launch_from_qr: Control
+@export var page_launch_from_ble: Control
+@export var page_launch_from_wifi: Control
+@export var page_launch_from_file: Control
 
 @onready var pages: Dictionary[Page, Control] = {
-	Page.START: page_start,
-	Page.WIFI_TRANSFER: page_wifi_transfer,
+	Page.LAUNCH_SOURCE: page_launch_source,
+	Page.LOADING: page_loading,
+	Page.LAUNCH_FROM_QR: page_launch_from_qr,
+	Page.LAUNCH_FROM_BLE: page_launch_from_ble,
+	Page.LAUNCH_FROM_WIFI: page_launch_from_wifi,
+	Page.LAUNCH_FROM_FILE: page_launch_from_file,
 }
 
 
 func _ready() -> void:
-	_switch_to_page(Page.START)
+	_switch_to_page(Page.LAUNCH_SOURCE)
+	page_loading.set_process(false)
+
+
+func _on_launch_source_selected(source: int) -> void:
+	match source:
+		1:
+			_switch_to_page(Page.LAUNCH_FROM_QR)
+		2:
+			_switch_to_page(Page.LAUNCH_FROM_BLE)
+		3:
+			_switch_to_page(Page.LAUNCH_FROM_WIFI)
+		4:
+			_switch_to_page(Page.LAUNCH_FROM_FILE)
+
+
+func _to_dashboard() -> void:
+	_switch_to_page(Page.LOADING)
+	page_loading.start_loading()
 
 
 func _hide_all_pages() -> void:
@@ -30,6 +60,5 @@ func _switch_to_page(page: Page) -> void:
 	pages[page].visible = true
 
 
-func _on_wifi_method_selected() -> void:
-	_switch_to_page(Page.WIFI_TRANSFER)
-	page_wifi_transfer.start_transfer_process()
+func _on_launch_from_file_transfer_complete() -> void:
+	_to_dashboard()

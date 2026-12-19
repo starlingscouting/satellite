@@ -1,20 +1,51 @@
+@tool
 class_name StarlingUILoadingSpinner
 extends Control
 
 @export_group("Settings") 
-@export var rotations_per_second: float = 0.8
+@export var rotations_per_second: float = 0.8:
+	set(new_rps):
+		rotations_per_second = new_rps
+		queue_redraw()
 @export_subgroup("Ring")
-@export var ring_radius: float = 40.0
-@export var ring_thickness: float = 4.0
-@export var ring_color: Color = Color("b7b7b7ff")
+@export var ring_radius: float = 40.0:
+	set(new_radius):
+		ring_radius = new_radius
+		queue_redraw()
+@export var ring_thickness: float = 4.0:
+	set(new_thickness):
+		ring_thickness = new_thickness
+		queue_redraw()
+@export var ring_color: Color = Color("b7b7b7ff"):
+	set(new_color):
+		ring_color = new_color
+		queue_redraw()
 @export_subgroup("Orb")
-@export var orb_color: Color = Color("#FFFFFF")
-@export var orb_radius: float = 8.0
+@export var orb_color: Color = Color("#FFFFFF"):
+	set(new_color):
+		orb_color = new_color
+		queue_redraw()
+@export var orb_radius: float = 8.0:
+	set(new_radius):
+		orb_radius = new_radius
+		queue_redraw()
 @export_subgroup("Trail")
-@export var trail_enabled: bool = true
-@export_range(0.0, 1.0) var trail_length: float = 0.45
-@export_range(4, 64) var trail_segments: int = 24
-@export_range(0.0, 1.0) var trail_opacity: float = 0.6
+@export var trail_enabled: bool = true:
+	set(new_value):
+		trail_enabled = new_value
+		queue_redraw()
+@export_range(0.0, 1.0) var trail_length: float = 0.15:
+	set(new_length):
+		trail_length = new_length
+		queue_redraw()
+@export_range(4, 64) var trail_segments: int = 24:
+	set(new_count):
+		trail_segments = new_count
+		queue_redraw()
+@export_range(0.0, 1.0) var trail_opacity: float = 0.6:
+	set(new_opacity):
+		trail_opacity = new_opacity
+		queue_redraw()
 
 
 var previous_angle: float = 0.0

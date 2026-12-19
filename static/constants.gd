@@ -7,7 +7,7 @@ enum VersionNumber {
 	TAG,
 }
 
-const STARLING_STATION_VERSION: Dictionary[VersionNumber, String] = {
+const STARLING_SATELLITE_VERSION: Dictionary[VersionNumber, String] = {
 	VersionNumber.MAJOR: "0",
 	VersionNumber.MINOR: "0",
 	VersionNumber.PATCH: "0",
