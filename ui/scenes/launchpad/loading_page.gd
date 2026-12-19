@@ -10,6 +10,8 @@ var _progress: Array = []
 var _task_id: int = -1
 var _main_instance: Node = null
 
+@onready var launchpad_root: Control = get_tree().current_scene
+
 
 func _ready() -> void:
 	set_process(false)
@@ -65,4 +67,5 @@ func _complete_launch() -> void:
 	set_process(false)
 	
 	get_tree().root.add_child(_main_instance)
+	launchpad_root.queue_free()
 	get_tree().current_scene = _main_instance

@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://da5pquorgim5r"]
+
+[ext_resource type="Script" uid="uid://dk41b5i1qbkxx" path="res://ui/common/components/scouter_selector_card/scouter_selector_card.gd" id="1_xp0ee"]
+[ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="2_hrvyq"]
+[ext_resource type="Texture2D" uid="uid://ka3j2paes3i0" path="res://ui/common/assets/icons/person.svg" id="3_xp0ee"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_747pc"]
+
+[node name="ScouterSelectorCard" type="PanelContainer" unique_id=87320314 node_paths=PackedStringArray("scouter_icon_texturerect", "scouter_name_label")]
+custom_minimum_size = Vector2(284, 40)
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_747pc")
+script = ExtResource("1_xp0ee")
+scouter_icon_texturerect = NodePath("MarginContainer/HBoxContainer/ScouterIcon")
+scouter_name_label = NodePath("MarginContainer/HBoxContainer/VBoxContainer/ScouterName")
+
+[node name="Button" type="Button" parent="." unique_id=1834956699]
+layout_mode = 2
+theme = ExtResource("2_hrvyq")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=131047657]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1362154653]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="ScouterIcon" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1628883760]
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_xp0ee")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=846193329]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="ScouterName" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=736926777]
+layout_mode = 2
+text = "Scouter Name"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
