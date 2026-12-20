@@ -17,6 +17,8 @@
 [ext_resource type="PackedScene" uid="uid://cp665mpyneb6f" path="res://ui/common/components/error_sign/error_sign.tscn" id="14_cqo3q"]
 [ext_resource type="Script" uid="uid://dfumjq3onkbhi" path="res://classes/transfer_manager.gd" id="15_kjukl"]
 [ext_resource type="PackedScene" uid="uid://da5pquorgim5r" path="res://ui/common/components/scouter_selector_card/scouter_selector_card.tscn" id="16_0yb4u"]
+[ext_resource type="Script" uid="uid://c884qgi7k7jmc" path="res://ui/scenes/launchpad/scouter_select_page.gd" id="16_5qkjt"]
+[ext_resource type="Texture2D" uid="uid://ccafkyiybqydp" path="res://ui/common/assets/icons/add.svg" id="17_n0cpv"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hpu4t"]
 bg_color = Color(0.09411765, 0.09411765, 0.09411765, 0.78431374)
@@ -691,8 +693,12 @@ use_native_dialog = true
 script = ExtResource("15_kjukl")
 metadata/_custom_type_script = "uid://dfumjq3onkbhi"
 
-[node name="ScouterSelect" type="Control" parent="MarginContainer/MainContent/VBoxContainer/Content" unique_id=75599500]
+[node name="ScouterSelect" type="Control" parent="MarginContainer/MainContent/VBoxContainer/Content" unique_id=75599500 node_paths=PackedStringArray("confirm_selection_popup", "scouter_list")]
 layout_mode = 2
+script = ExtResource("16_5qkjt")
+confirm_selection_popup = NodePath("ConfirmSelectionPopup")
+scouter_selector_card_scene = ExtResource("16_0yb4u")
+scouter_list = NodePath("VBoxContainer/VBoxContainer2/ScrollContainer/ScouterList")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/ScouterSelect" unique_id=294573928]
 layout_mode = 1
@@ -718,17 +724,44 @@ text = "The scouter you select will be the author of all notes and
 scouting records created on this device."
 horizontal_alignment = 1
 
-[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/ScouterSelect/VBoxContainer" unique_id=1991878489]
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/ScouterSelect/VBoxContainer" unique_id=91002432]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="NewScouter" type="Button" parent="MarginContainer/MainContent/VBoxContainer/Content/ScouterSelect/VBoxContainer/VBoxContainer2" unique_id=61022675]
+custom_minimum_size = Vector2(284, 36)
+layout_mode = 2
+theme = ExtResource("1_4yycw")
+text = "New scouter"
+icon = ExtResource("17_n0cpv")
+alignment = 0
+expand_icon = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/ScouterSelect/VBoxContainer/VBoxContainer2" unique_id=1991878489]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="ScouterList" type="VBoxContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/ScouterSelect/VBoxContainer/ScrollContainer" unique_id=450707997]
+[node name="ScouterList" type="VBoxContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/ScouterSelect/VBoxContainer/VBoxContainer2/ScrollContainer" unique_id=450707997]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 size_flags_horizontal = 6
+theme_override_constants/separation = 8
 
-[node name="ScouterSelectorCard" parent="MarginContainer/MainContent/VBoxContainer/Content/ScouterSelect/VBoxContainer/ScrollContainer/ScouterList" unique_id=1437664290 instance=ExtResource("16_0yb4u")]
+[node name="ScouterSelectorCard" parent="MarginContainer/MainContent/VBoxContainer/Content/ScouterSelect/VBoxContainer/VBoxContainer2/ScrollContainer/ScouterList" unique_id=1437664290 instance=ExtResource("16_0yb4u")]
 layout_mode = 2
+
+[node name="ConfirmSelectionPopup" parent="MarginContainer/MainContent/VBoxContainer/Content/ScouterSelect" unique_id=117493571 instance=ExtResource("11_n0cpv")]
+size = Vector2i(320, 150)
+visible = false
+confirm_button_text = "Select"
+popup_message = "You cannot change the active
+scouter after launching. Are you
+sure you want to select this scouter?"
+placement = 4
+minimum_popup_size = Vector2i(320, 150)
 
 [node name="LaunchError" type="PanelContainer" parent="MarginContainer" unique_id=1066620423]
 visible = false
@@ -751,7 +784,7 @@ layout_mode = 2
 theme_override_constants/separation = 8
 
 [node name="ErrorSign" parent="MarginContainer/LaunchError/MarginContainer/VBoxContainer/ErrorBar" unique_id=839777971 instance=ExtResource("14_cqo3q")]
-modulate = Color(1, 1, 1, 0.3405988)
+modulate = Color(1, 1, 1, 0.43998292)
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 
@@ -802,3 +835,6 @@ text = "Quit"
 [connection signal="transfer_complete" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromFile" to="." method="_on_launch_from_file_transfer_complete"]
 [connection signal="pressed" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromFile/CenterContainer/SelectFile" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromFile/CenterContainer/FileDialog" method="popup_centered"]
 [connection signal="file_selected" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromFile/CenterContainer/FileDialog" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromFile" method="_on_file_dialog_file_selected"]
+[connection signal="cancelled" from="MarginContainer/MainContent/VBoxContainer/Content/ScouterSelect/ConfirmSelectionPopup" to="MarginContainer/MainContent/VBoxContainer/Content/ScouterSelect/ConfirmSelectionPopup" method="hide_popup"]
+[connection signal="confirmed" from="MarginContainer/MainContent/VBoxContainer/Content/ScouterSelect/ConfirmSelectionPopup" to="MarginContainer/MainContent/VBoxContainer/Content/ScouterSelect" method="_on_scouter_confirmed"]
+[connection signal="confirmed" from="MarginContainer/MainContent/VBoxContainer/Content/ScouterSelect/ConfirmSelectionPopup" to="MarginContainer/MainContent/VBoxContainer/Content/ScouterSelect/ConfirmSelectionPopup" method="hide_popup"]

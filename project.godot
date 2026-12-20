@@ -17,11 +17,12 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-StarlingConstants="*uid://dsg4nlc4gl7vw"
-StarlingEnums="*uid://qp4bugoscdfp"
+StarlingConstants="*uid://p47bpxyescbr"
+StarlingEnums="*uid://q6htgq6glie2"
 StarlingGlobalReady="*uid://n3a0klbltpra"
-StarlingSessionStorage="*uid://7rymtfluv7pt"
-StarlingNetworkTransferManager="*uid://cccvwx5epje3k"
+StarlingSessionStorage="*uid://b2kipstm87f2j"
+StarlingSessionConfig="*uid://drrcfa6lbaqe2"
+StarlingNetworkTransferManager="*uid://bhql4s5odxn24"
 
 [display]
 
