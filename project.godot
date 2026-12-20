@@ -22,7 +22,6 @@ StarlingEnums="*uid://q6htgq6glie2"
 StarlingGlobalReady="*uid://n3a0klbltpra"
 StarlingSessionStorage="*uid://b2kipstm87f2j"
 StarlingSessionConfig="*uid://drrcfa6lbaqe2"
-StarlingNetworkTransferManager="*uid://bhql4s5odxn24"
 
 [display]
 

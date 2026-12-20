@@ -31,8 +31,6 @@ var device_discovered: bool = false:
 func init_transfer() -> void:
 	device_discovered = false
 	_switch_to_page(Page.SCANNING)
-	StarlingNetworkTransferManager.station_found.connect(_on_station_discovered)
-	StarlingNetworkTransferManager.start_scan()
 
 
 func _hide_all_pages() -> void:
