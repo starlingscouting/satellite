@@ -81,7 +81,7 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[node name="Launchpad" type="Control" unique_id=361688225 node_paths=PackedStringArray("page_launch_source", "page_loading", "page_launch_from_qr", "page_launch_from_ble", "page_launch_from_wifi", "page_launch_from_file")]
+[node name="Launchpad" type="Control" unique_id=361688225 node_paths=PackedStringArray("page_launch_source", "page_loading", "page_launch_from_qr", "page_launch_from_ble", "page_launch_from_wifi", "page_launch_from_file", "page_scouter_select")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -95,6 +95,7 @@ page_launch_from_qr = NodePath("MarginContainer/MainContent/VBoxContainer/Conten
 page_launch_from_ble = NodePath("MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle")
 page_launch_from_wifi = NodePath("MarginContainer/MainContent/VBoxContainer/Content/LaunchFromWifi")
 page_launch_from_file = NodePath("MarginContainer/MainContent/VBoxContainer/Content/LaunchFromFile")
+page_scouter_select = NodePath("MarginContainer/MainContent/VBoxContainer/Content/ScouterSelect")
 
 [node name="BG" type="ColorRect" parent="." unique_id=301542003]
 layout_mode = 1
@@ -784,7 +785,7 @@ layout_mode = 2
 theme_override_constants/separation = 8
 
 [node name="ErrorSign" parent="MarginContainer/LaunchError/MarginContainer/VBoxContainer/ErrorBar" unique_id=839777971 instance=ExtResource("14_cqo3q")]
-modulate = Color(1, 1, 1, 0.43998292)
+modulate = Color(1, 1, 1, 0.7185697)
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 
@@ -832,9 +833,10 @@ text = "Quit"
 [connection signal="confirmed" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromWiFi/RuleDisclaimerPopup" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource" method="_on_start_from_wifi_pressed"]
 [connection signal="confirmed" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromWiFi/RuleDisclaimerPopup" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromWiFi/RuleDisclaimerPopup" method="hide_popup"]
 [connection signal="pressed" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromFile/Button" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource" method="_on_start_from_file_pressed"]
-[connection signal="transfer_complete" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromFile" to="." method="_on_launch_from_file_transfer_complete"]
+[connection signal="transfer_complete" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromFile" to="." method="_on_initial_transfer_complete"]
 [connection signal="pressed" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromFile/CenterContainer/SelectFile" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromFile/CenterContainer/FileDialog" method="popup_centered"]
 [connection signal="file_selected" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromFile/CenterContainer/FileDialog" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromFile" method="_on_file_dialog_file_selected"]
+[connection signal="scouter_selected" from="MarginContainer/MainContent/VBoxContainer/Content/ScouterSelect" to="." method="_on_scouter_selected"]
 [connection signal="cancelled" from="MarginContainer/MainContent/VBoxContainer/Content/ScouterSelect/ConfirmSelectionPopup" to="MarginContainer/MainContent/VBoxContainer/Content/ScouterSelect/ConfirmSelectionPopup" method="hide_popup"]
 [connection signal="confirmed" from="MarginContainer/MainContent/VBoxContainer/Content/ScouterSelect/ConfirmSelectionPopup" to="MarginContainer/MainContent/VBoxContainer/Content/ScouterSelect" method="_on_scouter_confirmed"]
 [connection signal="confirmed" from="MarginContainer/MainContent/VBoxContainer/Content/ScouterSelect/ConfirmSelectionPopup" to="MarginContainer/MainContent/VBoxContainer/Content/ScouterSelect/ConfirmSelectionPopup" method="hide_popup"]

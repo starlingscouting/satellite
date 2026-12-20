@@ -8,6 +8,7 @@ enum Page {
 	LAUNCH_FROM_BLE,
 	LAUNCH_FROM_WIFI,
 	LAUNCH_FROM_FILE,
+	SCOUTER_SELECT,
 }
 
 @export_group("Pages", "page")
@@ -16,7 +17,8 @@ enum Page {
 @export var page_launch_from_qr: Control
 @export var page_launch_from_ble: Control
 @export var page_launch_from_wifi: Control
-@export var page_launch_from_file: Control
+@export var page_launch_from_file: StarlingUILaunchpadLaunchFromFilePage
+@export var page_scouter_select: StarlingUILaunchpadScouterSelectPage
 
 @onready var pages: Dictionary[Page, Control] = {
 	Page.LAUNCH_SOURCE: page_launch_source,
@@ -25,6 +27,7 @@ enum Page {
 	Page.LAUNCH_FROM_BLE: page_launch_from_ble,
 	Page.LAUNCH_FROM_WIFI: page_launch_from_wifi,
 	Page.LAUNCH_FROM_FILE: page_launch_from_file,
+	Page.SCOUTER_SELECT: page_scouter_select,
 }
 
 
@@ -60,5 +63,10 @@ func _switch_to_page(page: Page) -> void:
 	pages[page].visible = true
 
 
-func _on_launch_from_file_transfer_complete() -> void:
+func _on_initial_transfer_complete() -> void:
+	page_scouter_select.set_data()
+	_switch_to_page(Page.SCOUTER_SELECT)
+
+
+func _on_scouter_selected() -> void:
 	_to_dashboard()
