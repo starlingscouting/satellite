@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://djpaoaa002j15" path="res://ui/common/components/station_selector_card/station_selector_card.tscn" id="8_jkp1p"]
 [ext_resource type="Script" uid="uid://dcpmx5pbu5we" path="res://ui/scenes/launchpad/loading_page.gd" id="10_iwnuk"]
 [ext_resource type="PackedScene" uid="uid://xjnsf4tdq8hf" path="res://ui/common/components/anchor_confirm_popup/anchor_confirm_popup.tscn" id="11_n0cpv"]
+[ext_resource type="Script" uid="uid://bpq2vy7r6hmca" path="res://ui/scenes/launchpad/launch_from_ble_page.gd" id="13_hpu4t"]
 [ext_resource type="Script" uid="uid://c4jaqky875jdg" path="res://ui/scenes/launchpad/launch_from_file_page.gd" id="14_0jmas"]
 [ext_resource type="PackedScene" uid="uid://cp665mpyneb6f" path="res://ui/common/components/error_sign/error_sign.tscn" id="14_cqo3q"]
 [ext_resource type="Script" uid="uid://dfumjq3onkbhi" path="res://classes/transfer_manager.gd" id="15_kjukl"]
@@ -557,6 +558,7 @@ text = "Placeholder status label"
 [node name="LaunchFromBle" type="Control" parent="MarginContainer/MainContent/VBoxContainer/Content" unique_id=820063248]
 visible = false
 layout_mode = 2
+script = ExtResource("13_hpu4t")
 
 [node name="Scanning" type="Control" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle" unique_id=163772859]
 visible = false
@@ -658,6 +660,8 @@ grow_vertical = 2
 
 [node name="LoadingSpinner" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle/Transferring/CenterContainer" unique_id=297891659 instance=ExtResource("6_lo7wf")]
 layout_mode = 2
+
+[node name="StarlingBleCentralManager" type="StarlingBleCentralManager" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle" unique_id=290492908]
 
 [node name="LaunchFromWifi" type="Control" parent="MarginContainer/MainContent/VBoxContainer/Content" unique_id=1977259146]
 visible = false
@@ -785,7 +789,7 @@ layout_mode = 2
 theme_override_constants/separation = 8
 
 [node name="ErrorSign" parent="MarginContainer/LaunchError/MarginContainer/VBoxContainer/ErrorBar" unique_id=839777971 instance=ExtResource("14_cqo3q")]
-modulate = Color(1, 1, 1, 0.7185697)
+modulate = Color(1, 1, 1, 0.3013952)
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 
@@ -833,6 +837,12 @@ text = "Quit"
 [connection signal="confirmed" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromWiFi/RuleDisclaimerPopup" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource" method="_on_start_from_wifi_pressed"]
 [connection signal="confirmed" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromWiFi/RuleDisclaimerPopup" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromWiFi/RuleDisclaimerPopup" method="hide_popup"]
 [connection signal="pressed" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource/CenterContainer/VBoxContainer/HBoxContainer/StartFromFile/Button" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchSource" method="_on_start_from_file_pressed"]
+[connection signal="ble_error" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle/StarlingBleCentralManager" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle" method="_on_ble_error"]
+[connection signal="connected" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle/StarlingBleCentralManager" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle" method="_on_connected"]
+[connection signal="device_discovered" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle/StarlingBleCentralManager" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle" method="_on_device_discovered"]
+[connection signal="disconnected" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle/StarlingBleCentralManager" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle" method="_on_disconnected"]
+[connection signal="notification_received" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle/StarlingBleCentralManager" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle" method="_on_notification_received"]
+[connection signal="read_completed" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle/StarlingBleCentralManager" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle" method="_on_read_completed"]
 [connection signal="transfer_complete" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromFile" to="." method="_on_initial_transfer_complete"]
 [connection signal="pressed" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromFile/CenterContainer/SelectFile" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromFile/CenterContainer/FileDialog" method="popup_centered"]
 [connection signal="file_selected" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromFile/CenterContainer/FileDialog" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromFile" method="_on_file_dialog_file_selected"]
