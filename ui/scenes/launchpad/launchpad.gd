@@ -16,7 +16,7 @@ enum Page {
 @export var page_loading: StarlingUILaunchpadLoadingPage
 @export var page_launch_from_qr: Control
 @export var page_launch_from_ble: Control
-@export var page_launch_from_wifi: Control
+@export var page_launch_from_wifi: StarlingUILaunchpadLaunchFromWifiPage
 @export var page_launch_from_file: StarlingUILaunchpadLaunchFromFilePage
 @export var page_scouter_select: StarlingUILaunchpadScouterSelectPage
 
@@ -44,6 +44,7 @@ func _on_launch_source_selected(source: int) -> void:
 			_switch_to_page(Page.LAUNCH_FROM_BLE)
 		3:
 			_switch_to_page(Page.LAUNCH_FROM_WIFI)
+			page_launch_from_wifi.init_transfer()
 		4:
 			_switch_to_page(Page.LAUNCH_FROM_FILE)
 
