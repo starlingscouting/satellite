@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://djpaoaa002j15"]
+
+[ext_resource type="Script" uid="uid://dbblt7ssrs7jd" path="res://ui/common/components/team_selector_card/team_selector_card.gd" id="1_nlfwn"]
+[ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="1_rwpbw"]
+[ext_resource type="Texture2D" uid="uid://yxf2j8bepn1d" path="res://ui/common/assets/icons/team.svg" id="2_nlfwn"]
+[ext_resource type="Texture2D" uid="uid://ckwtwa8i5bmdp" path="res://ui/common/assets/icons/hashtag.svg" id="4_5ub5e"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_747pc"]
+
+[node name="TeamSelectorCard" type="PanelContainer" unique_id=87320314 node_paths=PackedStringArray("team_icon_texturerect", "team_name_label", "team_number_label")]
+custom_minimum_size = Vector2(284, 40)
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_747pc")
+script = ExtResource("1_nlfwn")
+team_icon_texturerect = NodePath("MarginContainer/HBoxContainer/TeamIcon")
+team_name_label = NodePath("MarginContainer/HBoxContainer/VBoxContainer/TeamName")
+team_number_label = NodePath("MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/TeamNumber")
+
+[node name="Button" type="Button" parent="." unique_id=1834956699]
+layout_mode = 2
+theme = ExtResource("1_rwpbw")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=131047657]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1362154653]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="TeamIcon" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1628883760]
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2_nlfwn")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=846193329]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="TeamName" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=736926777]
+layout_mode = 2
+text = "Team Name"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1915309004]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TeamNumberIcon" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=36883565]
+custom_maximum_size = Vector2(17, 17)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4_5ub5e")
+
+[node name="TeamNumber" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=668876982]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "####"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
