@@ -10,6 +10,8 @@ enum Page {
 	SETTINGS,
 }
 
+@export var scouter_name_label: Label
+
 @export_group("Pages", "page")
 @export var page_home: Control
 @export var page_scout: Control
@@ -30,6 +32,11 @@ enum Page {
 
 func _ready() -> void:
 	_switch_to_page(Page.HOME)
+	var active_scouter: StarlingScouter = StarlingSessionConfig.active_scouter
+	var scouter_name: String = "Unknown scouter"
+	if active_scouter != null:
+		scouter_name = active_scouter.scouter_name
+	scouter_name_label.text = scouter_name
 
 
 func _hide_all_pages() -> void:
