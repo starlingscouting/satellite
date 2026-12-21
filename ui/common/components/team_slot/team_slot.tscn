@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://d0ivri2y1n6mj"]
+
+[ext_resource type="Script" uid="uid://bgw48pjr4jrrd" path="res://ui/common/components/team_slot/team_slot.gd" id="1_wpy0d"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dc7e2"]
+bg_color = Color(0.627451, 0, 0, 1)
+skew = Vector2(0.22, 0)
+
+[node name="TeamSlot" type="PanelContainer" unique_id=782332578 node_paths=PackedStringArray("team_number_label")]
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_dc7e2")
+script = ExtResource("1_wpy0d")
+team_number_label = NodePath("Number")
+
+[node name="Number" type="Label" parent="." unique_id=734805432]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "####"
+horizontal_alignment = 1

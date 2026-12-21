@@ -1,0 +1,329 @@
+[gd_scene format=3 uid="uid://dsojt2salvfrd"]
+
+[ext_resource type="Script" uid="uid://bdkf2id5t2xpr" path="res://ui/common/components/rebuilt_scouting_data_viewer/rebuilt_scouting_data_viewer_window.gd" id="1_c3bqn"]
+[ext_resource type="Script" uid="uid://dmiwgh4e0e0l3" path="res://ui/common/components/rebuilt_scouting_data_viewer/pages/start_page.gd" id="2_2ie8t"]
+[ext_resource type="Script" uid="uid://664b1euq2g2k" path="res://ui/common/components/rebuilt_scouting_data_viewer/pages/autonomous_page.gd" id="3_mlh07"]
+[ext_resource type="PackedScene" uid="uid://daq1u0emnrg17" path="res://ui/common/components/rebuilt_scouting_data_viewer/pages/teleop_page.tscn" id="4_mlh07"]
+[ext_resource type="Script" uid="uid://cxvolesrobrdl" path="res://ui/common/components/rebuilt_scouting_data_viewer/pages/end_page.gd" id="5_mlh07"]
+[ext_resource type="Script" uid="uid://dqkhsxsnllmhk" path="res://ui/common/components/rebuilt_scouting_data_viewer/pages/notes_page.gd" id="6_gkgfv"]
+
+[node name="RebuiltScoutingDataViewerWindow" type="Window" unique_id=1189127114 node_paths=PackedStringArray("page_label", "previous_button", "next_button", "start_page", "auto_page", "teleop_page_1", "teleop_page_2", "teleop_page_3", "teleop_page_4", "teleop_page_5", "end_page", "notes_page")]
+oversampling_override = 1.0
+title = "Scouting record viewer (REBUILT) - Starling Station"
+initial_position = 1
+size = Vector2i(800, 450)
+visible = false
+transient = true
+exclusive = true
+force_native = true
+script = ExtResource("1_c3bqn")
+page_label = NodePath("MarginContainer/VBoxContainer/Controls/PageLabel")
+previous_button = NodePath("MarginContainer/VBoxContainer/Controls/Previous")
+next_button = NodePath("MarginContainer/VBoxContainer/Controls/Next")
+start_page = NodePath("MarginContainer/VBoxContainer/Content/Start")
+auto_page = NodePath("MarginContainer/VBoxContainer/Content/Autonomous")
+teleop_page_1 = NodePath("MarginContainer/VBoxContainer/Content/Teleop1")
+teleop_page_2 = NodePath("MarginContainer/VBoxContainer/Content/Teleop2")
+teleop_page_3 = NodePath("MarginContainer/VBoxContainer/Content/Teleop3")
+teleop_page_4 = NodePath("MarginContainer/VBoxContainer/Content/Teleop4")
+teleop_page_5 = NodePath("MarginContainer/VBoxContainer/Content/Teleop5")
+end_page = NodePath("MarginContainer/VBoxContainer/Content/End")
+notes_page = NodePath("MarginContainer/VBoxContainer/Content/Notes")
+
+[node name="BG" type="ColorRect" parent="." unique_id=624084511]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.16565639, 0.16565642, 0.16565639, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1156424552]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=398849843]
+layout_mode = 2
+
+[node name="Content" type="Control" parent="MarginContainer/VBoxContainer" unique_id=1112713378]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Start" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Content" unique_id=1184459122 node_paths=PackedStringArray("driver_station_option")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+script = ExtResource("2_2ie8t")
+driver_station_option = NodePath("DriverStation/Value")
+
+[node name="SectionLabel" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Content/Start" unique_id=1343697576]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/Content/Start/SectionLabel" unique_id=2115867735]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Start"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer/Content/Start/SectionLabel" unique_id=201473325]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DriverStation" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Content/Start" unique_id=1132275367]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Key" type="Label" parent="MarginContainer/VBoxContainer/Content/Start/DriverStation" unique_id=990564668]
+layout_mode = 2
+text = "Driver station"
+
+[node name="Value" type="OptionButton" parent="MarginContainer/VBoxContainer/Content/Start/DriverStation" unique_id=989750859]
+layout_mode = 2
+size_flags_horizontal = 10
+disabled = true
+selected = 0
+item_count = 3
+popup/item_0/text = "Station 1"
+popup/item_0/id = 0
+popup/item_1/text = "Station 2"
+popup/item_1/id = 0
+popup/item_2/text = "Station 3"
+popup/item_2/id = 0
+
+[node name="Autonomous" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Content" unique_id=1437477659 node_paths=PackedStringArray("left_starting_position_button", "fueled_from_outpost_button", "fueled_from_depot_button", "fueled_from_center_button", "scored_spinbox", "climb_level_spinbox")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+script = ExtResource("3_mlh07")
+left_starting_position_button = NodePath("LeftStartingPosition/Value")
+fueled_from_outpost_button = NodePath("FueledFrom/OutpostValue")
+fueled_from_depot_button = NodePath("FueledFrom/DepotValue")
+fueled_from_center_button = NodePath("FueledFrom/CenterValue")
+scored_spinbox = NodePath("Scored/Value")
+climb_level_spinbox = NodePath("ClimbLevel/Value")
+
+[node name="SectionLabel" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Content/Autonomous" unique_id=523439174]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/Content/Autonomous/SectionLabel" unique_id=810195534]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Autonomous"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer/Content/Autonomous/SectionLabel" unique_id=924515576]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LeftStartingPosition" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Content/Autonomous" unique_id=676116268]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Key" type="Label" parent="MarginContainer/VBoxContainer/Content/Autonomous/LeftStartingPosition" unique_id=424429957]
+layout_mode = 2
+text = "Left starting position"
+
+[node name="Value" type="CheckBox" parent="MarginContainer/VBoxContainer/Content/Autonomous/LeftStartingPosition" unique_id=1306480008]
+layout_mode = 2
+size_flags_horizontal = 10
+disabled = true
+
+[node name="FueledFrom" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Content/Autonomous" unique_id=566622575]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Key" type="Label" parent="MarginContainer/VBoxContainer/Content/Autonomous/FueledFrom" unique_id=687888331]
+layout_mode = 2
+text = "Fueled from"
+
+[node name="OutpostValue" type="CheckBox" parent="MarginContainer/VBoxContainer/Content/Autonomous/FueledFrom" unique_id=657371279]
+layout_mode = 2
+size_flags_horizontal = 10
+disabled = true
+text = "Outpost"
+
+[node name="DepotValue" type="CheckBox" parent="MarginContainer/VBoxContainer/Content/Autonomous/FueledFrom" unique_id=700085705]
+layout_mode = 2
+size_flags_horizontal = 8
+disabled = true
+text = "Depot"
+
+[node name="CenterValue" type="CheckBox" parent="MarginContainer/VBoxContainer/Content/Autonomous/FueledFrom" unique_id=1035744429]
+layout_mode = 2
+size_flags_horizontal = 8
+disabled = true
+text = "Center"
+
+[node name="Scored" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Content/Autonomous" unique_id=430292164]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Key" type="Label" parent="MarginContainer/VBoxContainer/Content/Autonomous/Scored" unique_id=1700952490]
+layout_mode = 2
+text = "Scored"
+
+[node name="Value" type="SpinBox" parent="MarginContainer/VBoxContainer/Content/Autonomous/Scored" unique_id=396839289]
+layout_mode = 2
+size_flags_horizontal = 10
+rounded = true
+alignment = 2
+editable = false
+
+[node name="ClimbLevel" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Content/Autonomous" unique_id=670812420]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Key" type="Label" parent="MarginContainer/VBoxContainer/Content/Autonomous/ClimbLevel" unique_id=948984129]
+layout_mode = 2
+text = "Climb level"
+
+[node name="Value" type="SpinBox" parent="MarginContainer/VBoxContainer/Content/Autonomous/ClimbLevel" unique_id=359391276]
+layout_mode = 2
+size_flags_horizontal = 10
+rounded = true
+alignment = 2
+editable = false
+
+[node name="Teleop1" parent="MarginContainer/VBoxContainer/Content" unique_id=1661768145 instance=ExtResource("4_mlh07")]
+layout_mode = 1
+
+[node name="Teleop2" parent="MarginContainer/VBoxContainer/Content" unique_id=1576292157 instance=ExtResource("4_mlh07")]
+visible = false
+layout_mode = 1
+
+[node name="Teleop3" parent="MarginContainer/VBoxContainer/Content" unique_id=1231709403 instance=ExtResource("4_mlh07")]
+visible = false
+layout_mode = 1
+
+[node name="Teleop4" parent="MarginContainer/VBoxContainer/Content" unique_id=475488059 instance=ExtResource("4_mlh07")]
+visible = false
+layout_mode = 1
+
+[node name="Teleop5" parent="MarginContainer/VBoxContainer/Content" unique_id=1195835343 instance=ExtResource("4_mlh07")]
+visible = false
+layout_mode = 1
+
+[node name="End" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Content" unique_id=211620850 node_paths=PackedStringArray("final_climb_level_spinbox", "fouls_spinbox")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+script = ExtResource("5_mlh07")
+final_climb_level_spinbox = NodePath("FinalClimbLevel/Value")
+fouls_spinbox = NodePath("Fouls/Value")
+
+[node name="SectionLabel" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Content/End" unique_id=652277458]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/Content/End/SectionLabel" unique_id=1011651325]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "End"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer/Content/End/SectionLabel" unique_id=1137945536]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="FinalClimbLevel" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Content/End" unique_id=840521445]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Key" type="Label" parent="MarginContainer/VBoxContainer/Content/End/FinalClimbLevel" unique_id=1555931736]
+layout_mode = 2
+text = "Final climb level"
+
+[node name="Value" type="SpinBox" parent="MarginContainer/VBoxContainer/Content/End/FinalClimbLevel" unique_id=738323177]
+layout_mode = 2
+size_flags_horizontal = 10
+rounded = true
+alignment = 2
+editable = false
+
+[node name="Fouls" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Content/End" unique_id=236800478]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Key" type="Label" parent="MarginContainer/VBoxContainer/Content/End/Fouls" unique_id=1423700077]
+layout_mode = 2
+text = "Fouls"
+
+[node name="Value" type="SpinBox" parent="MarginContainer/VBoxContainer/Content/End/Fouls" unique_id=35766886]
+layout_mode = 2
+size_flags_horizontal = 10
+rounded = true
+alignment = 2
+editable = false
+
+[node name="Notes" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Content" unique_id=1059568149 node_paths=PackedStringArray("notes_textedit")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+script = ExtResource("6_gkgfv")
+notes_textedit = NodePath("Value")
+
+[node name="SectionLabel" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Content/Notes" unique_id=1069187030]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/Content/Notes/SectionLabel" unique_id=1245141071]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Notes"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer/Content/Notes/SectionLabel" unique_id=1116794612]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Value" type="TextEdit" parent="MarginContainer/VBoxContainer/Content/Notes" unique_id=1898062027]
+layout_mode = 2
+size_flags_vertical = 3
+placeholder_text = "No notes."
+editable = false
+
+[node name="Controls" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1707856622]
+layout_mode = 2
+
+[node name="PageLabel" type="Label" parent="MarginContainer/VBoxContainer/Controls" unique_id=510292723]
+layout_mode = 2
+text = "Page 1 / 9"
+
+[node name="Previous" type="Button" parent="MarginContainer/VBoxContainer/Controls" unique_id=441006237]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "Previous"
+
+[node name="Next" type="Button" parent="MarginContainer/VBoxContainer/Controls" unique_id=102248952]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Next"
+
+[connection signal="close_requested" from="." to="." method="hide"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Controls/Previous" to="." method="_on_previous_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Controls/Next" to="." method="_on_next_pressed"]

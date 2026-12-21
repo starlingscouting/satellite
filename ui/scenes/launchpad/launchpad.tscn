@@ -10,7 +10,6 @@
 [ext_resource type="PackedScene" uid="uid://bbbobb3gj5tc8" path="res://ui/common/components/anchor_popup/anchor_popup.tscn" id="5_cqo3q"]
 [ext_resource type="Texture2D" uid="uid://c8y81mv3eim3t" path="res://ui/common/assets/icons/file.svg" id="5_vd7k8"]
 [ext_resource type="PackedScene" uid="uid://bxuo1a13uur10" path="res://ui/common/components/loading_spinner/loading_spinner.tscn" id="6_lo7wf"]
-[ext_resource type="PackedScene" uid="uid://djpaoaa002j15" path="res://ui/common/components/station_selector_card/station_selector_card.tscn" id="8_jkp1p"]
 [ext_resource type="Script" uid="uid://dcpmx5pbu5we" path="res://ui/scenes/launchpad/loading_page.gd" id="10_iwnuk"]
 [ext_resource type="PackedScene" uid="uid://xjnsf4tdq8hf" path="res://ui/common/components/anchor_confirm_popup/anchor_confirm_popup.tscn" id="11_n0cpv"]
 [ext_resource type="Script" uid="uid://bpq2vy7r6hmca" path="res://ui/scenes/launchpad/launch_from_ble_page.gd" id="13_hpu4t"]
@@ -20,6 +19,8 @@
 [ext_resource type="Script" uid="uid://dem3dxifkhdjv" path="res://ui/scenes/launchpad/launch_from_wifi_page.gd" id="15_kqvnq"]
 [ext_resource type="PackedScene" uid="uid://da5pquorgim5r" path="res://ui/common/components/scouter_selector_card/scouter_selector_card.tscn" id="16_0yb4u"]
 [ext_resource type="Script" uid="uid://c884qgi7k7jmc" path="res://ui/scenes/launchpad/scouter_select_page.gd" id="16_5qkjt"]
+[ext_resource type="Script" uid="uid://c1v3x61eo4flb" path="res://classes/network_transfer_manager.gd" id="16_8yqtt"]
+[ext_resource type="PackedScene" uid="uid://djpaoaa002j15" path="res://ui/common/components/station_selector_card/station_selector_card.tscn" id="16_ops5l"]
 [ext_resource type="Texture2D" uid="uid://ccafkyiybqydp" path="res://ui/common/assets/icons/add.svg" id="17_n0cpv"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hpu4t"]
@@ -148,6 +149,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_hpu4t")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MainContent" unique_id=1489340510]
 layout_mode = 2
+theme_override_constants/separation = 0
 
 [node name="PanelBar" type="PanelContainer" parent="MarginContainer/MainContent/VBoxContainer" unique_id=1894416703]
 custom_minimum_size = Vector2(0, 48)
@@ -616,9 +618,6 @@ horizontal_alignment = 1
 [node name="StationList" type="VBoxContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle/SelectStation/VBoxContainer" unique_id=943356773]
 layout_mode = 2
 
-[node name="StationSelectorCard" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle/SelectStation/VBoxContainer/StationList" unique_id=87320314 instance=ExtResource("8_jkp1p")]
-layout_mode = 2
-
 [node name="ScanningSpinner" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle/SelectStation" unique_id=814623422 instance=ExtResource("6_lo7wf")]
 layout_mode = 1
 anchors_preset = 3
@@ -664,14 +663,45 @@ layout_mode = 2
 
 [node name="StarlingBleCentralManager" type="StarlingBleCentralManager" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle" unique_id=290492908]
 
-[node name="LaunchFromWifi" type="Control" parent="MarginContainer/MainContent/VBoxContainer/Content" unique_id=1977259146 node_paths=PackedStringArray("station_list", "page_scanning", "page_select_station", "page_transferring")]
+[node name="LaunchFromWifi" type="Control" parent="MarginContainer/MainContent/VBoxContainer/Content" unique_id=1977259146 node_paths=PackedStringArray("network_transfer_manager", "station_list", "page_initializing", "page_scanning", "page_select_station", "page_transferring")]
 layout_mode = 2
 script = ExtResource("15_kqvnq")
-station_selector_card_scene = ExtResource("8_jkp1p")
-station_list = NodePath("../ScouterSelect/VBoxContainer/VBoxContainer2/ScrollContainer/ScouterList")
+network_transfer_manager = NodePath("NetworkTransferManager")
+station_selector_card_scene = ExtResource("16_ops5l")
+station_list = NodePath("SelectStation/VBoxContainer/ScrollContainer/StationList")
+page_initializing = NodePath("Initializing")
 page_scanning = NodePath("Scanning")
 page_select_station = NodePath("SelectStation")
 page_transferring = NodePath("Transferring")
+
+[node name="Initializing" type="Control" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromWifi" unique_id=1773980615]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromWifi/Initializing" unique_id=1761834953]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Starting Wi-Fi transfer..."
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromWifi/Initializing" unique_id=1508060200]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LoadingSpinner" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromWifi/Initializing/CenterContainer" unique_id=1478191068 instance=ExtResource("6_lo7wf")]
+layout_mode = 2
 
 [node name="Scanning" type="Control" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromWifi" unique_id=2126736325]
 visible = false
@@ -682,13 +712,22 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromWifi/Scanning" unique_id=1397982547]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromWifi/Scanning" unique_id=24510293]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 23.0
 grow_horizontal = 2
+
+[node name="Label" type="Label" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromWifi/Scanning/VBoxContainer" unique_id=1397982547]
+layout_mode = 2
 text = "Scannning for Stations..."
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromWifi/Scanning/VBoxContainer" unique_id=566433185]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Go to Transfer > Wi-Fi on the Station."
 horizontal_alignment = 1
 
 [node name="CenterContainer" type="CenterContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromWifi/Scanning" unique_id=719068531]
@@ -733,20 +772,14 @@ size_flags_vertical = 3
 [node name="StationList" type="VBoxContainer" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromWifi/SelectStation/VBoxContainer/ScrollContainer" unique_id=1284914577]
 layout_mode = 2
 
-[node name="StationSelectorCard" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromWifi/SelectStation/VBoxContainer/ScrollContainer/StationList" unique_id=1658649724 instance=ExtResource("8_jkp1p")]
-layout_mode = 2
-
 [node name="ScanningSpinner" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromWifi/SelectStation" unique_id=557401384 instance=ExtResource("6_lo7wf")]
 layout_mode = 1
-anchors_preset = 3
+anchors_preset = 1
 anchor_left = 1.0
-anchor_top = 1.0
 anchor_right = 1.0
-anchor_bottom = 1.0
 offset_left = -40.0
-offset_top = -40.0
+offset_bottom = 40.0
 grow_horizontal = 0
-grow_vertical = 0
 ring_radius = 20.0
 ring_thickness = 2.0
 orb_radius = 4.0
@@ -779,6 +812,10 @@ grow_vertical = 2
 
 [node name="LoadingSpinner" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromWifi/Transferring/CenterContainer" unique_id=865194702 instance=ExtResource("6_lo7wf")]
 layout_mode = 2
+
+[node name="NetworkTransferManager" type="Node" parent="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromWifi" unique_id=338966321]
+script = ExtResource("16_8yqtt")
+metadata/_custom_type_script = "uid://c1v3x61eo4flb"
 
 [node name="LaunchFromFile" type="Control" parent="MarginContainer/MainContent/VBoxContainer/Content" unique_id=1081635312 node_paths=PackedStringArray("transfer_manager")]
 visible = false
@@ -869,9 +906,6 @@ layout_mode = 2
 size_flags_horizontal = 6
 theme_override_constants/separation = 8
 
-[node name="ScouterSelectorCard" parent="MarginContainer/MainContent/VBoxContainer/Content/ScouterSelect/VBoxContainer/VBoxContainer2/ScrollContainer/ScouterList" unique_id=1437664290 instance=ExtResource("16_0yb4u")]
-layout_mode = 2
-
 [node name="ConfirmSelectionPopup" parent="MarginContainer/MainContent/VBoxContainer/Content/ScouterSelect" unique_id=117493571 instance=ExtResource("11_n0cpv")]
 size = Vector2i(320, 150)
 visible = false
@@ -903,7 +937,7 @@ layout_mode = 2
 theme_override_constants/separation = 8
 
 [node name="ErrorSign" parent="MarginContainer/LaunchError/MarginContainer/VBoxContainer/ErrorBar" unique_id=839777971 instance=ExtResource("14_cqo3q")]
-modulate = Color(1, 1, 1, 0.9180541)
+modulate = Color(1, 1, 1, 0.99943113)
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 
@@ -957,6 +991,11 @@ text = "Quit"
 [connection signal="disconnected" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle/StarlingBleCentralManager" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle" method="_on_disconnected"]
 [connection signal="notification_received" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle/StarlingBleCentralManager" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle" method="_on_notification_received"]
 [connection signal="read_completed" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle/StarlingBleCentralManager" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromBle" method="_on_read_completed"]
+[connection signal="transfer_complete" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromWifi" to="." method="_on_initial_transfer_complete"]
+[connection signal="found_stations" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromWifi/NetworkTransferManager" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromWifi" method="_on_found_stations"]
+[connection signal="handshake_completed" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromWifi/NetworkTransferManager" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromWifi" method="_on_handshake_completed"]
+[connection signal="scanning" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromWifi/NetworkTransferManager" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromWifi" method="_on_scanning"]
+[connection signal="transfer_completed" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromWifi/NetworkTransferManager" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromWifi" method="_on_transfer_completed"]
 [connection signal="transfer_complete" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromFile" to="." method="_on_initial_transfer_complete"]
 [connection signal="pressed" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromFile/CenterContainer/SelectFile" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromFile/CenterContainer/FileDialog" method="popup_centered"]
 [connection signal="file_selected" from="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromFile/CenterContainer/FileDialog" to="MarginContainer/MainContent/VBoxContainer/Content/LaunchFromFile" method="_on_file_dialog_file_selected"]

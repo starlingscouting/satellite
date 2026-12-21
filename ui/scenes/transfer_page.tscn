@@ -2,27 +2,25 @@
 
 [ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="1_78dkv"]
 [ext_resource type="Script" uid="uid://d00rskb0fm7h7" path="res://ui/scenes/main/pages/transfer_page/transfer_page.gd" id="1_682ga"]
-[ext_resource type="Texture2D" uid="uid://g21ox8xwh8vh" path="res://ui/common/assets/icons/receive.svg" id="2_1pd6s"]
-[ext_resource type="Script" uid="uid://bkq2i0i3nui1i" path="res://ui/scenes/main/pages/transfer_page/transfer_method_page.gd" id="2_ggiwl"]
-[ext_resource type="Texture2D" uid="uid://dxjeqhyhtscrg" path="res://ui/common/assets/icons/send.svg" id="3_5wmc8"]
-[ext_resource type="Texture2D" uid="uid://c4mixagfbwt68" path="res://ui/common/assets/icons/back.svg" id="4_201gt"]
-[ext_resource type="Texture2D" uid="uid://7x76pw034721" path="res://ui/common/assets/icons/qr_code.svg" id="6_201gt"]
-[ext_resource type="Texture2D" uid="uid://c8vumw7hp18xn" path="res://ui/common/assets/icons/bluetooth.svg" id="7_6aadl"]
-[ext_resource type="Texture2D" uid="uid://c318uor3287yh" path="res://ui/common/assets/icons/internet.svg" id="8_6aadl"]
+[ext_resource type="Texture2D" uid="uid://dt70qydymoxml" path="res://ui/common/assets/icons/receive.svg" id="2_1pd6s"]
+[ext_resource type="Script" uid="uid://bkihqvus2mdhf" path="res://ui/scenes/main/pages/transfer_page/transfer_method_page.gd" id="2_ggiwl"]
+[ext_resource type="Texture2D" uid="uid://ia1o4c7ejh42" path="res://ui/common/assets/icons/send.svg" id="3_5wmc8"]
+[ext_resource type="Texture2D" uid="uid://7upsyduy0f5t" path="res://ui/common/assets/icons/back.svg" id="4_201gt"]
+[ext_resource type="Texture2D" uid="uid://dgoh6r6ibhyg2" path="res://ui/common/assets/icons/qr_code.svg" id="6_201gt"]
+[ext_resource type="Texture2D" uid="uid://bp3ynvkpq3c21" path="res://ui/common/assets/icons/bluetooth.svg" id="7_6aadl"]
+[ext_resource type="Texture2D" uid="uid://bkut8rsxuhqfq" path="res://ui/common/assets/icons/internet.svg" id="8_6aadl"]
 [ext_resource type="PackedScene" uid="uid://bxuo1a13uur10" path="res://ui/common/components/loading_spinner/loading_spinner.tscn" id="9_gaqg7"]
-[ext_resource type="Texture2D" uid="uid://cmqflii38igdd" path="res://ui/common/assets/icons/file.svg" id="9_if6mx"]
+[ext_resource type="Texture2D" uid="uid://c8y81mv3eim3t" path="res://ui/common/assets/icons/file.svg" id="9_if6mx"]
 [ext_resource type="Script" uid="uid://byxr86t6rh74p" path="res://ui/scenes/main/pages/transfer_page/transfer_direction_page.gd" id="9_o01nk"]
-[ext_resource type="PackedScene" uid="uid://ccxhnufg3v6cd" path="res://ui/scenes/main/pages/transfer_page/qr_transfer_to_satellite_page.tscn" id="13_3hn3w"]
-[ext_resource type="Script" uid="uid://b2dubupf05nxm" path="res://ui/scenes/main/pages/transfer_page/qr_transfer_from_satellite_page.gd" id="13_ggiwl"]
 [ext_resource type="Script" uid="uid://7hy8etnic5f7" path="res://ui/scenes/main/pages/transfer_page/camera_preview_outline_component.gd" id="14_3dsge"]
-[ext_resource type="Texture2D" uid="uid://bmoribi5mi5um" path="res://ui/common/assets/icons/team.svg" id="15_o01nk"]
+[ext_resource type="Texture2D" uid="uid://yxf2j8bepn1d" path="res://ui/common/assets/icons/team.svg" id="15_o01nk"]
 [ext_resource type="Script" uid="uid://5jt34ty1m10o" path="res://ui/scenes/main/pages/transfer_page/team_conflict_detected_page.gd" id="15_peomv"]
-[ext_resource type="Texture2D" uid="uid://ctdi17yi1px36" path="res://ui/common/assets/icons/hashtag.svg" id="16_gj2vt"]
-[ext_resource type="Texture2D" uid="uid://u1qnwt8r44d3" path="res://ui/common/assets/icons/home_location.svg" id="17_p40s3"]
-[ext_resource type="Texture2D" uid="uid://gh3l03l5bcys" path="res://ui/common/assets/icons/match.svg" id="18_3wlm2"]
+[ext_resource type="Texture2D" uid="uid://ckwtwa8i5bmdp" path="res://ui/common/assets/icons/hashtag.svg" id="16_gj2vt"]
+[ext_resource type="Texture2D" uid="uid://dspfhakj4v1wd" path="res://ui/common/assets/icons/home_location.svg" id="17_p40s3"]
+[ext_resource type="Texture2D" uid="uid://dqsh00w57ysrn" path="res://ui/common/assets/icons/match.svg" id="18_3wlm2"]
 [ext_resource type="Script" uid="uid://dde3nm0yy6fr3" path="res://ui/scenes/main/pages/transfer_page/match_conflict_detected_page.gd" id="19_3dsge"]
 [ext_resource type="PackedScene" uid="uid://d0ivri2y1n6mj" path="res://ui/common/components/team_slot/team_slot.tscn" id="19_pwbqj"]
-[ext_resource type="Texture2D" uid="uid://bh6vrini2fcor" path="res://ui/common/assets/icons/scouting_record.svg" id="20_mvpom"]
+[ext_resource type="Texture2D" uid="uid://cbru1t7mmvt8v" path="res://ui/common/assets/icons/scouting_record.svg" id="20_mvpom"]
 [ext_resource type="Script" uid="uid://qy0as20blwgn" path="res://ui/scenes/main/pages/transfer_page/scouting_record_conflict_detected_page.gd" id="22_b4sf8"]
 [ext_resource type="PackedScene" uid="uid://dsojt2salvfrd" path="res://ui/common/components/rebuilt_scouting_data_viewer/rebuilt_scouting_data_viewer_window.tscn" id="22_h7m7x"]
 [ext_resource type="Script" uid="uid://dfumjq3onkbhi" path="res://classes/transfer_manager.gd" id="25_peomv"]
@@ -112,22 +110,12 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[node name="TransferPage" type="PanelContainer" unique_id=681526923 node_paths=PackedStringArray("transfer_manager", "page_transfer_method", "page_transfer_direction", "page_wifi_transfer", "page_qr_transfer_from_satellite", "page_qr_transfer_to_satellite", "page_team_conflict_resolver", "page_match_conflict_resolver", "page_scouting_record_conflict_resolver", "page_error")]
+[node name="TransferPage" type="PanelContainer" unique_id=681526923]
 custom_minimum_size = Vector2(1120, 577)
 size_flags_vertical = 3
 offset_transform_enabled = true
 theme_override_styles/panel = SubResource("StyleBoxFlat_3hn3w")
 script = ExtResource("1_682ga")
-transfer_manager = NodePath("StarlingTransferManager")
-page_transfer_method = NodePath("VBoxContainer/Content/TransferMethod")
-page_transfer_direction = NodePath("VBoxContainer/Content/TransferDirection")
-page_wifi_transfer = NodePath("VBoxContainer/Content/WifiTransfer")
-page_qr_transfer_from_satellite = NodePath("VBoxContainer/Content/QRTransferFromSatellite")
-page_qr_transfer_to_satellite = NodePath("VBoxContainer/Content/QRTransferToSatellite")
-page_team_conflict_resolver = NodePath("VBoxContainer/Content/TeamConflictResolver")
-page_match_conflict_resolver = NodePath("VBoxContainer/Content/MatchConflictResolver")
-page_scouting_record_conflict_resolver = NodePath("VBoxContainer/Content/ScoutingRecordConflictResolver")
-page_error = NodePath("VBoxContainer/Content/Error")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=52095421]
 layout_mode = 2
@@ -559,16 +547,11 @@ size_flags_vertical = 3
 [node name="LoadingSpinner" parent="VBoxContainer/Content/WifiTransfer/CenterContainer" unique_id=1514260520 instance=ExtResource("9_gaqg7")]
 layout_mode = 2
 
-[node name="QRTransferFromSatellite" type="Control" parent="VBoxContainer/Content" unique_id=1040105307 node_paths=PackedStringArray("camera_preview_rect", "progress_label", "progress_bar", "status_label")]
+[node name="QRTransferIncoming" type="Control" parent="VBoxContainer/Content" unique_id=1040105307]
 visible = false
 layout_mode = 2
-script = ExtResource("13_ggiwl")
-camera_preview_rect = NodePath("CenterContainer/HBoxContainer/CameraPreview/CameraPreviewRect")
-progress_label = NodePath("CenterContainer/HBoxContainer/VBoxContainer/ProgressLabel")
-progress_bar = NodePath("CenterContainer/HBoxContainer/VBoxContainer/ProgressBar")
-status_label = NodePath("CenterContainer/HBoxContainer/VBoxContainer/StatusLabel")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/QRTransferFromSatellite" unique_id=130446962]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/QRTransferIncoming" unique_id=130446962]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -576,14 +559,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/Content/QRTransferFromSatellite/VBoxContainer" unique_id=1116337543]
+[node name="Label" type="Label" parent="VBoxContainer/Content/QRTransferIncoming/VBoxContainer" unique_id=1116337543]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "Aim this device's camera at the Satellite's QR code display.
 Keep scanning until the progress bar is full."
 horizontal_alignment = 1
 
-[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/Content/QRTransferFromSatellite" unique_id=1831355191]
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/Content/QRTransferIncoming" unique_id=1831355191]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -591,15 +574,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Content/QRTransferFromSatellite/CenterContainer" unique_id=1978101903]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Content/QRTransferIncoming/CenterContainer" unique_id=1978101903]
 layout_mode = 2
 theme_override_constants/separation = 32
 
-[node name="CameraPreview" type="Control" parent="VBoxContainer/Content/QRTransferFromSatellite/CenterContainer/HBoxContainer" unique_id=501239139]
+[node name="CameraPreview" type="Control" parent="VBoxContainer/Content/QRTransferIncoming/CenterContainer/HBoxContainer" unique_id=501239139]
 custom_minimum_size = Vector2(256, 256)
 layout_mode = 2
 
-[node name="CameraPreviewRect" type="TextureRect" parent="VBoxContainer/Content/QRTransferFromSatellite/CenterContainer/HBoxContainer/CameraPreview" unique_id=679685623]
+[node name="CameraPreviewRect" type="TextureRect" parent="VBoxContainer/Content/QRTransferIncoming/CenterContainer/HBoxContainer/CameraPreview" unique_id=679685623]
 custom_minimum_size = Vector2(256, 256)
 layout_mode = 1
 anchors_preset = 15
@@ -608,7 +591,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="CameraPreviewOutline" type="Control" parent="VBoxContainer/Content/QRTransferFromSatellite/CenterContainer/HBoxContainer/CameraPreview/CameraPreviewRect" unique_id=1204973495]
+[node name="CameraPreviewOutline" type="Control" parent="VBoxContainer/Content/QRTransferIncoming/CenterContainer/HBoxContainer/CameraPreview/CameraPreviewRect" unique_id=1204973495]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -617,7 +600,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("14_3dsge")
 
-[node name="ColorRect" type="ColorRect" parent="VBoxContainer/Content/QRTransferFromSatellite/CenterContainer/HBoxContainer/CameraPreview" unique_id=1261724584]
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/Content/QRTransferIncoming/CenterContainer/HBoxContainer/CameraPreview" unique_id=1261724584]
 custom_minimum_size = Vector2(256, 256)
 layout_mode = 1
 anchors_preset = 15
@@ -627,7 +610,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.3529412)
 
-[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/Content/QRTransferFromSatellite/CenterContainer/HBoxContainer/CameraPreview" unique_id=1303743407]
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/Content/QRTransferIncoming/CenterContainer/HBoxContainer/CameraPreview" unique_id=1303743407]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -635,7 +618,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/Content/QRTransferFromSatellite/CenterContainer/HBoxContainer/CameraPreview/CenterContainer" unique_id=368025417]
+[node name="Label" type="Label" parent="VBoxContainer/Content/QRTransferIncoming/CenterContainer/HBoxContainer/CameraPreview/CenterContainer" unique_id=368025417]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "Starling could not detect a camera.
@@ -644,25 +627,22 @@ if it's plugged in correctly."
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/QRTransferFromSatellite/CenterContainer/HBoxContainer" unique_id=1670412639]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/QRTransferIncoming/CenterContainer/HBoxContainer" unique_id=1670412639]
 layout_mode = 2
 
-[node name="ProgressLabel" type="Label" parent="VBoxContainer/Content/QRTransferFromSatellite/CenterContainer/HBoxContainer/VBoxContainer" unique_id=98560806]
+[node name="ProgressLabel" type="Label" parent="VBoxContainer/Content/QRTransferIncoming/CenterContainer/HBoxContainer/VBoxContainer" unique_id=98560806]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Packet # / #"
 horizontal_alignment = 1
 
-[node name="ProgressBar" type="ProgressBar" parent="VBoxContainer/Content/QRTransferFromSatellite/CenterContainer/HBoxContainer/VBoxContainer" unique_id=1110954451]
+[node name="ProgressBar" type="ProgressBar" parent="VBoxContainer/Content/QRTransferIncoming/CenterContainer/HBoxContainer/VBoxContainer" unique_id=1110954451]
 custom_minimum_size = Vector2(256, 0)
 layout_mode = 2
 
-[node name="StatusLabel" type="Label" parent="VBoxContainer/Content/QRTransferFromSatellite/CenterContainer/HBoxContainer/VBoxContainer" unique_id=677102844]
+[node name="StatusLabel" type="Label" parent="VBoxContainer/Content/QRTransferIncoming/CenterContainer/HBoxContainer/VBoxContainer" unique_id=677102844]
 layout_mode = 2
 text = "Placeholder status label"
-
-[node name="QRTransferToSatellite" parent="VBoxContainer/Content" unique_id=1057287024 instance=ExtResource("13_3hn3w")]
-layout_mode = 2
 
 [node name="TeamConflictResolver" type="Control" parent="VBoxContainer/Content" unique_id=421419041 node_paths=PackedStringArray("station_team_icon_rect", "station_team_name_label", "station_team_number_label", "station_team_location_label", "station_team_note_count_label", "satellite_team_icon_rect", "satellite_team_name_label", "satellite_team_number_label", "satellite_team_location_label", "satellite_team_note_count_label")]
 visible = false
@@ -1203,7 +1183,7 @@ layout_mode = 2
 theme_override_constants/separation = 8
 
 [node name="ErrorSign" parent="VBoxContainer/Content/Error/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ErrorBar" unique_id=839777971 instance=ExtResource("26_b4sf8")]
-modulate = Color(1, 1, 1, 0.35172406)
+modulate = Color(1, 1, 1, 0.40248755)
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 
@@ -1245,11 +1225,8 @@ layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_b4sf8")
 text = "Relaunch"
 
-[node name="StarlingTransferManager" type="Node" parent="." unique_id=831488607 node_paths=PackedStringArray("team_conflict_resolver", "match_conflict_resolver", "scouting_record_conflict_resolver")]
+[node name="StarlingTransferManager" type="Node" parent="." unique_id=831488607]
 script = ExtResource("25_peomv")
-team_conflict_resolver = NodePath("../VBoxContainer/Content/TeamConflictResolver")
-match_conflict_resolver = NodePath("../VBoxContainer/Content/MatchConflictResolver")
-scouting_record_conflict_resolver = NodePath("../VBoxContainer/Content/ScoutingRecordConflictResolver")
 metadata/_custom_type_script = "uid://dfumjq3onkbhi"
 
 [connection signal="pressed" from="VBoxContainer/PanelBar/MarginContainer/HBoxContainer/Back" to="." method="_on_back_pressed"]
@@ -1261,7 +1238,6 @@ metadata/_custom_type_script = "uid://dfumjq3onkbhi"
 [connection signal="direction_selected" from="VBoxContainer/Content/TransferDirection" to="." method="_on_transfer_direction_selected"]
 [connection signal="pressed" from="VBoxContainer/Content/TransferDirection/CenterContainer/VBoxContainer/HBoxContainer/Receive/Button" to="VBoxContainer/Content/TransferDirection" method="_on_from_satellite_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/Content/TransferDirection/CenterContainer/VBoxContainer/HBoxContainer/Send/Button" to="VBoxContainer/Content/TransferDirection" method="_on_to_satellite_button_pressed"]
-[connection signal="transfer_data_received" from="VBoxContainer/Content/QRTransferFromSatellite" to="." method="_on_qr_transfer_from_satellite_data_received"]
 [connection signal="pressed" from="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/StationTeam/Select" to="VBoxContainer/Content/TeamConflictResolver" method="_on_select_station_team_pressed"]
 [connection signal="pressed" from="VBoxContainer/Content/TeamConflictResolver/CenterContainer/HBoxContainer/SatelliteTeam/Select" to="VBoxContainer/Content/TeamConflictResolver" method="_on_select_satellite_team_pressed"]
 [connection signal="pressed" from="VBoxContainer/Content/MatchConflictResolver/CenterContainer/HBoxContainer/StationMatch/Select" to="VBoxContainer/Content/MatchConflictResolver" method="_on_select_station_match_pressed"]

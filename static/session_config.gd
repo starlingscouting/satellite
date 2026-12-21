@@ -6,4 +6,4 @@ var active_scouter: StarlingScouter:
 		active_scouter = new_scouter
 		satellite_name = "Satellite " + active_scouter.scouter_name
 
-var satellite_name: String = "Satellite (launchpad)"
+var satellite_name: String = "Satellite [ID] (launchpad)"

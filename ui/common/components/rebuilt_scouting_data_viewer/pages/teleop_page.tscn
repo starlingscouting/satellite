@@ -1,0 +1,183 @@
+[gd_scene format=3 uid="uid://daq1u0emnrg17"]
+
+[ext_resource type="Script" uid="uid://5poflx1otcmw" path="res://ui/common/components/rebuilt_scouting_data_viewer/pages/teleop_page.gd" id="1_uvgo3"]
+
+[node name="Teleop" type="VBoxContainer" unique_id=1661768145 node_paths=PackedStringArray("page_label", "active_hub_option", "entered_center_from_bump_button", "exited_center_from_bump_button", "entered_center_from_trench_button", "exited_center_from_trench_button", "fueled_from_outpost_button", "fueled_from_depot_button", "fueled_from_center_button", "scored_while_still_button", "scored_while_moving_button", "scored_spinbox", "got_stuck_button", "got_unstuck_button")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+script = ExtResource("1_uvgo3")
+page_label = NodePath("SectionLabel/Label")
+active_hub_option = NodePath("ActiveHub/Value")
+entered_center_from_bump_button = NodePath("EnteredCenterFrom/BumpValue")
+exited_center_from_bump_button = NodePath("ExitedCenterFrom/BumpValue")
+entered_center_from_trench_button = NodePath("EnteredCenterFrom/TrenchValue")
+exited_center_from_trench_button = NodePath("ExitedCenterFrom/TrenchValue")
+fueled_from_outpost_button = NodePath("FueledFrom/OutpostValue")
+fueled_from_depot_button = NodePath("FueledFrom/DepotValue")
+fueled_from_center_button = NodePath("FueledFrom/CenterValue")
+scored_while_still_button = NodePath("Scored/WhileStillValue")
+scored_while_moving_button = NodePath("Scored/WhileMovingValue")
+scored_spinbox = NodePath("Scored/Value")
+got_stuck_button = NodePath("Issues/GotStuckValue")
+got_unstuck_button = NodePath("Issues/GotUnstuckValue")
+
+[node name="SectionLabel" type="HBoxContainer" parent="." unique_id=1317744222]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="SectionLabel" unique_id=790914376]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Teleop phase #"
+
+[node name="HSeparator" type="HSeparator" parent="SectionLabel" unique_id=1618388758]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ActiveHub" type="HBoxContainer" parent="." unique_id=650523821]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Key" type="Label" parent="ActiveHub" unique_id=239336836]
+layout_mode = 2
+text = "Active hub"
+
+[node name="Value" type="OptionButton" parent="ActiveHub" unique_id=1317055259]
+layout_mode = 2
+size_flags_horizontal = 10
+disabled = true
+item_count = 2
+popup/item_0/text = "Red"
+popup/item_0/id = 0
+popup/item_1/text = "Blue"
+popup/item_1/id = 0
+
+[node name="LeftStartingPosition" type="HBoxContainer" parent="." unique_id=380074387]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Key" type="Label" parent="LeftStartingPosition" unique_id=114417621]
+layout_mode = 2
+text = "Left starting position"
+
+[node name="Value" type="CheckBox" parent="LeftStartingPosition" unique_id=1622016696]
+layout_mode = 2
+size_flags_horizontal = 10
+disabled = true
+
+[node name="EnteredCenterFrom" type="HBoxContainer" parent="." unique_id=1443624061]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Key" type="Label" parent="EnteredCenterFrom" unique_id=1814028148]
+layout_mode = 2
+text = "Entered center from"
+
+[node name="BumpValue" type="CheckBox" parent="EnteredCenterFrom" unique_id=1814124474]
+layout_mode = 2
+size_flags_horizontal = 10
+disabled = true
+text = "Bump"
+
+[node name="TrenchValue" type="CheckBox" parent="EnteredCenterFrom" unique_id=1346603960]
+layout_mode = 2
+size_flags_horizontal = 8
+disabled = true
+text = "Trench"
+
+[node name="ExitedCenterFrom" type="HBoxContainer" parent="." unique_id=1829124450]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Key" type="Label" parent="ExitedCenterFrom" unique_id=150493983]
+layout_mode = 2
+text = "Exited center from"
+
+[node name="BumpValue" type="CheckBox" parent="ExitedCenterFrom" unique_id=2092857585]
+layout_mode = 2
+size_flags_horizontal = 10
+disabled = true
+text = "Bump"
+
+[node name="TrenchValue" type="CheckBox" parent="ExitedCenterFrom" unique_id=11202611]
+layout_mode = 2
+size_flags_horizontal = 8
+disabled = true
+text = "Trench"
+
+[node name="FueledFrom" type="HBoxContainer" parent="." unique_id=1220743718]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Key" type="Label" parent="FueledFrom" unique_id=310963478]
+layout_mode = 2
+text = "Fueled from"
+
+[node name="OutpostValue" type="CheckBox" parent="FueledFrom" unique_id=688041110]
+layout_mode = 2
+size_flags_horizontal = 10
+disabled = true
+text = "Outpost"
+
+[node name="DepotValue" type="CheckBox" parent="FueledFrom" unique_id=1932110054]
+layout_mode = 2
+size_flags_horizontal = 8
+disabled = true
+text = "Depot"
+
+[node name="CenterValue" type="CheckBox" parent="FueledFrom" unique_id=1681279149]
+layout_mode = 2
+size_flags_horizontal = 8
+disabled = true
+text = "Center"
+
+[node name="Scored" type="HBoxContainer" parent="." unique_id=1648511933]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Key" type="Label" parent="Scored" unique_id=925063980]
+layout_mode = 2
+text = "Scored"
+
+[node name="WhileStillValue" type="CheckBox" parent="Scored" unique_id=1684438995]
+layout_mode = 2
+size_flags_horizontal = 10
+disabled = true
+text = "While still"
+
+[node name="WhileMovingValue" type="CheckBox" parent="Scored" unique_id=1025499473]
+layout_mode = 2
+size_flags_horizontal = 8
+disabled = true
+text = "While moving"
+
+[node name="Value" type="SpinBox" parent="Scored" unique_id=873756041]
+layout_mode = 2
+size_flags_horizontal = 8
+rounded = true
+alignment = 2
+editable = false
+
+[node name="Issues" type="HBoxContainer" parent="." unique_id=215380798]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Key" type="Label" parent="Issues" unique_id=791969422]
+layout_mode = 2
+text = "Issues"
+
+[node name="GotStuckValue" type="CheckBox" parent="Issues" unique_id=1357483653]
+layout_mode = 2
+size_flags_horizontal = 10
+disabled = true
+text = "Got stuck"
+
+[node name="GotUnstuckValue" type="CheckBox" parent="Issues" unique_id=1474407897]
+layout_mode = 2
+size_flags_horizontal = 8
+disabled = true
+text = "Got unstuck"
