@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://dg0qpvlfby7ev"]
+
+[ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="1_71lc6"]
+[ext_resource type="Script" uid="uid://cotus1beg6yjc" path="res://ui/common/components/create_team_window/create_team_window.gd" id="1_kgf5f"]
+
+[node name="CreateTeamWindow" type="Window" unique_id=759358866 node_paths=PackedStringArray("team_name_edit", "team_number_edit", "team_location_edit")]
+oversampling_override = 1.0
+title = "Create team - Starling Satellite"
+initial_position = 1
+size = Vector2i(800, 450)
+visible = false
+force_native = true
+script = ExtResource("1_kgf5f")
+team_name_edit = NodePath("MarginContainer/VBoxContainer/TeamNameEdit")
+team_number_edit = NodePath("MarginContainer/VBoxContainer/TeamNumberEdit")
+team_location_edit = NodePath("MarginContainer/VBoxContainer/TeamLocationEdit")
+
+[node name="BG" type="ColorRect" parent="." unique_id=576157728]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.20511743, 0.20511743, 0.20511743, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=215377565]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1409789136]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1265717236]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Create team"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=1133198696]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TeamNameEdit" type="LineEdit" parent="MarginContainer/VBoxContainer" unique_id=644078179]
+layout_mode = 2
+theme = ExtResource("1_71lc6")
+placeholder_text = "Team name"
+
+[node name="TeamNumberEdit" type="LineEdit" parent="MarginContainer/VBoxContainer" unique_id=591869514]
+layout_mode = 2
+theme = ExtResource("1_71lc6")
+placeholder_text = "Team number"
+virtual_keyboard_type = 2
+
+[node name="TeamLocationEdit" type="LineEdit" parent="MarginContainer/VBoxContainer" unique_id=223525802]
+layout_mode = 2
+theme = ExtResource("1_71lc6")
+placeholder_text = "Team location (optional)"
+virtual_keyboard_type = 2
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1873905502]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+theme = ExtResource("1_71lc6")
+text = "Create"
+
+[connection signal="close_requested" from="." to="." method="hide"]
+[connection signal="text_changed" from="MarginContainer/VBoxContainer/TeamNumberEdit" to="." method="_on_team_number_edit"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Button" to="." method="create_team"]
