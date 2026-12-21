@@ -9,7 +9,7 @@ enum Page {
 
 @export_group("Pages", "page")
 @export var page_match_selection: StarlingUIMainScoutMatchSelectionPage
-@export var page_team_selection: Control
+@export var page_team_selection: StarlingUIMainScoutTeamSelectionPage
 @export var page_scouting: Control
 
 var active_scouting_match: StarlingMatch
@@ -29,6 +29,12 @@ func start_scouting() -> void:
 
 func _on_match_selected(match_obj: StarlingMatch) -> void:
 	active_scouting_match = match_obj
+	page_team_selection.populate_list(active_scouting_match)
+	_switch_to_page(Page.TEAM_SELECTION)
+
+
+func _on_team_selected(team: StarlingTeam) -> void:
+	active_scouting_team = team
 
 
 func _hide_all_pages() -> void:

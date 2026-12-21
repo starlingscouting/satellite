@@ -7,6 +7,10 @@
 [ext_resource type="PackedScene" uid="uid://bb2l8y0hoj3lb" path="res://ui/common/components/match_selector_card/match_selector_card.tscn" id="4_hbuub"]
 [ext_resource type="Texture2D" uid="uid://ccafkyiybqydp" path="res://ui/common/assets/icons/add.svg" id="4_lgn1u"]
 [ext_resource type="PackedScene" uid="uid://bdo3iii7l4xp3" path="res://ui/common/components/create_match_window/create_match_window.tscn" id="6_c45s3"]
+[ext_resource type="PackedScene" uid="uid://djpaoaa002j15" path="res://ui/common/components/team_selector_card/team_selector_card.tscn" id="8_dp18b"]
+[ext_resource type="Script" uid="uid://di45gaj6qcui2" path="res://ui/scenes/main/pages/scout_page/team_selection_page.gd" id="8_llgc5"]
+[ext_resource type="Script" uid="uid://bdh1yvkceqre7" path="res://ui/scenes/main/pages/scout_page/scouting_page.gd" id="10_igebw"]
+[ext_resource type="Script" uid="uid://dldxrpmfm3ia7" path="res://ui/scenes/main/pages/scout_page/scouting_pages/start_page.gd" id="11_8o82t"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mdgmr"]
 bg_color = Color(0.09411765, 0.09411765, 0.09411765, 0.78431374)
@@ -53,11 +57,30 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[node name="ScoutPage" type="PanelContainer" unique_id=613655193 node_paths=PackedStringArray("page_match_selection")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8o82t"]
+bg_color = Color(0.19793725, 0.19793725, 0.19793719, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_igebw"]
+bg_color = Color(0.14117648, 0.14117648, 0.14117648, 0.78431374)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gsn4j"]
+content_margin_left = 16.0
+bg_color = Color(0.118581526, 0.11858133, 0.11858145, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b5im7"]
+content_margin_left = 16.0
+bg_color = Color(0.33288082, 0.33288062, 0.33288077, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tdgui"]
+content_margin_left = 16.0
+bg_color = Color(0.23392546, 0.23392546, 0.2339254, 1)
+
+[node name="ScoutPage" type="PanelContainer" unique_id=613655193 node_paths=PackedStringArray("page_match_selection", "page_team_selection")]
 custom_minimum_size = Vector2(1120, 577)
 theme_override_styles/panel = SubResource("StyleBoxFlat_mdgmr")
 script = ExtResource("1_5lbun")
 page_match_selection = NodePath("VBoxContainer/Content/MatchSelection")
+page_team_selection = NodePath("VBoxContainer/Content/TeamSelection")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=380389261]
 layout_mode = 2
@@ -100,6 +123,7 @@ layout_mode = 2
 size_flags_vertical = 3
 
 [node name="MatchSelection" type="MarginContainer" parent="VBoxContainer/Content" unique_id=784616758 node_paths=PackedStringArray("match_list", "create_match_window")]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -150,6 +174,100 @@ layout_mode = 2
 
 [node name="CreateMatchWindow" parent="VBoxContainer/Content/MatchSelection" unique_id=759358866 instance=ExtResource("6_c45s3")]
 
+[node name="TeamSelection" type="MarginContainer" parent="VBoxContainer/Content" unique_id=302667742 node_paths=PackedStringArray("team_list")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+script = ExtResource("8_llgc5")
+team_selector_card_scene = ExtResource("8_dp18b")
+team_list = NodePath("VBoxContainer/ScrollContainer/TeamList")
+
+[node name="Label" type="Label" parent="VBoxContainer/Content/TeamSelection" unique_id=1321459366]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Select a team to scout."
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/TeamSelection" unique_id=1518301005]
+custom_minimum_size = Vector2(400, 420)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 8
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/Content/TeamSelection/VBoxContainer" unique_id=1736160678]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TeamList" type="VBoxContainer" parent="VBoxContainer/Content/TeamSelection/VBoxContainer/ScrollContainer" unique_id=1370679983]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TeamSelectorCard" parent="VBoxContainer/Content/TeamSelection/VBoxContainer/ScrollContainer/TeamList" unique_id=87320314 instance=ExtResource("8_dp18b")]
+layout_mode = 2
+
+[node name="Scouting" type="Control" parent="VBoxContainer/Content" unique_id=1016560432]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("10_igebw")
+
+[node name="TabContainer" type="TabContainer" parent="VBoxContainer/Content/Scouting" unique_id=62915163]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/side_margin = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8o82t")
+theme_override_styles/tabbar_background = SubResource("StyleBoxFlat_igebw")
+theme_override_styles/tab_unselected = SubResource("StyleBoxFlat_gsn4j")
+theme_override_styles/tab_hovered = SubResource("StyleBoxFlat_b5im7")
+theme_override_styles/tab_selected = SubResource("StyleBoxFlat_tdgui")
+tab_sizing = 3
+current_tab = 0
+
+[node name="Start" type="Control" parent="VBoxContainer/Content/Scouting/TabContainer" unique_id=844880209]
+layout_mode = 2
+script = ExtResource("11_8o82t")
+metadata/_tab_index = 0
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/Content/Scouting/TabContainer/Start" unique_id=1855647570]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Content/Scouting/TabContainer/Start/CenterContainer" unique_id=1109760568]
+layout_mode = 2
+theme_override_constants/separation = 72
+
+[node name="Label" type="Label" parent="VBoxContainer/Content/Scouting/TabContainer/Start/CenterContainer/HBoxContainer" unique_id=119824450]
+layout_mode = 2
+text = "Driver station"
+
+[node name="SpinBox" type="SpinBox" parent="VBoxContainer/Content/Scouting/TabContainer/Start/CenterContainer/HBoxContainer" unique_id=1605245225]
+layout_mode = 2
+min_value = 1.0
+max_value = 3.0
+value = 1.0
+rounded = true
+
 [connection signal="match_selected" from="VBoxContainer/Content/MatchSelection" to="." method="_on_match_selected"]
 [connection signal="pressed" from="VBoxContainer/Content/MatchSelection/VBoxContainer/NewMatch" to="VBoxContainer/Content/MatchSelection/CreateMatchWindow" method="popup_centered"]
 [connection signal="match_created" from="VBoxContainer/Content/MatchSelection/CreateMatchWindow" to="VBoxContainer/Content/MatchSelection" method="populate_list"]
+[connection signal="team_selected" from="VBoxContainer/Content/TeamSelection" to="." method="_on_team_selected"]

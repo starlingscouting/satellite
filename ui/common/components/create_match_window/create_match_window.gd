@@ -56,9 +56,7 @@ func create_match() -> void:
 	match_obj.blue_alliance = StarlingMatchAlliance.new()
 	
 	for edit: LineEdit in red_team_number_edits:
-		print(edit.text)
 		var team_num: int = int(edit.text)
-		print(team_num)
 		if team_num <= 0:
 			return
 		if not StarlingSessionStorage.teams.has(team_num):
@@ -75,10 +73,8 @@ func create_match() -> void:
 	
 	StarlingSessionStorage.matches.set(match_obj.match_name, match_obj)
 	
-	#match_created.emit()
-	
-	print(match_obj.red_alliance.teams.size())
-	print(match_obj.blue_alliance.teams.size())
+	match_created.emit()
+	hide()
 
 
 func create_team(team_number: int) -> void:
@@ -87,7 +83,6 @@ func create_team(team_number: int) -> void:
 	team.team_number = team_number
 	team.location = ""
 	StarlingSessionStorage.teams.set(team.team_number, team)
-	print("created team ", team_number)
 
 
 func _on_team_number_edit(new_text: String, team_number_edit: LineEdit) -> void:
