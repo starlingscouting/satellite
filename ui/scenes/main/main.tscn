@@ -1,82 +1,9 @@
 [gd_scene format=3 uid="uid://ca0ucahkfkscq"]
 
-[sub_resource type="GDScript" id="GDScript_iijda"]
-script/source = "class_name StarlingUIMain
-extends Control
+[ext_resource type="PackedScene" uid="uid://cjhta5asyi78t" path="res://ui/scenes/main/pages/home_page/home_page.tscn" id="1_2fl7a"]
+[ext_resource type="Script" uid="uid://cfj8guaalp3sd" path="res://ui/scenes/main/main.gd" id="1_mwc4o"]
 
-enum Page {
-	HOME,
-	SCOUT,
-	TEAMS,
-	MATCHES,
-	TRANSFER,
-	SETTINGS,
-}
-
-@export_group(\"Pages\", \"page\")
-@export var page_home: StarlingUIMainHomePage
-@export var page_scout: Control
-@export var page_teams: StarlingUIMainTeamsPage
-@export var page_matches: StarlingUIMainMatchesPage
-@export var page_transfer: StarlingUIMainTransferPage
-
-
-@onready var pages: Dictionary[Page, Control] = {
-	Page.HOME: page_home,
-	Page.SCOUT: page_scout,
-	Page.TEAMS: page_teams,
-	Page.MATCHES: page_matches,
-	Page.TRANSFER: page_transfer,
-}
-
-
-func _ready() -> void:
-	_switch_to_page(Page.HOME)
-
-
-func _hide_all_pages() -> void:
-	for page_control: Control in pages.values():
-		page_control.visible = false
-
-
-func _switch_to_page(page: Page) -> void:
-	_hide_all_pages()
-	pages.get(page).visible = true
-
-
-func _on_home_going_to_scout() -> void:
-	_switch_to_page(Page.SCOUT)
-	#page_scout.begin_scouting()
-
-
-func _on_home_going_to_teams() -> void:
-	_switch_to_page(Page.TEAMS)
-	page_teams.populate_teams_list()
-
-
-func _on_home_going_to_matches() -> void:
-	_switch_to_page(Page.MATCHES)
-	page_matches.populate_matches_list()
-
-
-func _on_home_going_to_transfer() -> void:
-	_switch_to_page(Page.TRANSFER)
-	page_transfer.start_transfer()
-
-
-func _on_teams_going_back() -> void:
-	_switch_to_page(Page.HOME)
-
-
-func _on_matches_going_back() -> void:
-	_switch_to_page(Page.HOME)
-
-
-func _on_transfer_going_back() -> void:
-	_switch_to_page(Page.HOME)
-"
-
-[node name="Main" type="Control" unique_id=476894284 node_paths=PackedStringArray("page_home", "page_teams", "page_matches", "page_transfer")]
+[node name="Main" type="Control" unique_id=476894284 node_paths=PackedStringArray("page_home")]
 custom_minimum_size = Vector2(1152, 648)
 layout_mode = 3
 anchors_preset = 15
@@ -84,11 +11,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = SubResource("GDScript_iijda")
-page_home = NodePath("")
-page_teams = NodePath("")
-page_matches = NodePath("")
-page_transfer = NodePath("")
+script = ExtResource("1_mwc4o")
+page_home = NodePath("MarginContainer/HomePage")
 
 [node name="BG" type="ColorRect" parent="." unique_id=1469123541]
 layout_mode = 1
@@ -118,23 +42,19 @@ theme_override_font_sizes/font_size = 24
 text = "Starling Satellite"
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=757127239]
+custom_minimum_size = Vector2(1152, 609)
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -609.0
+offset_top = -32.0
 grow_horizontal = 2
 grow_vertical = 0
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=289882446]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="Content" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=361196451]
-layout_mode = 2
-size_flags_vertical = 3
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
+
+[node name="HomePage" parent="MarginContainer" unique_id=2028781692 instance=ExtResource("1_2fl7a")]
+layout_mode = 2

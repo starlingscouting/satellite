@@ -1,0 +1,133 @@
+[gd_scene format=3 uid="uid://dkqy2pmye4wgu"]
+
+[ext_resource type="Script" uid="uid://djth10seufpt5" path="res://ui/scenes/main/pages/scout_page/scout_page.gd" id="1_5lbun"]
+[ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="1_skbj3"]
+[ext_resource type="Texture2D" uid="uid://7upsyduy0f5t" path="res://ui/common/assets/icons/back.svg" id="2_5lbun"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mdgmr"]
+bg_color = Color(0.09411765, 0.09411765, 0.09411765, 0.78431374)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hbuub"]
+bg_color = Color(0.14117648, 0.14117648, 0.14117648, 0.78431374)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lgn1u"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c45s3"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.0627451, 0.0627451, 0.0627451, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1jekx"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.21960784, 0.21960784, 0.21960784, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="ScoutPage" type="PanelContainer" unique_id=613655193]
+custom_minimum_size = Vector2(1120, 577)
+theme_override_styles/panel = SubResource("StyleBoxFlat_mdgmr")
+script = ExtResource("1_5lbun")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=380389261]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="PanelBar" type="PanelContainer" parent="VBoxContainer" unique_id=661627852]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hbuub")
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/PanelBar" unique_id=225319578]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelBar/MarginContainer" unique_id=858358307]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Back" type="Button" parent="VBoxContainer/PanelBar/MarginContainer/HBoxContainer" unique_id=1031765074]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+theme = ExtResource("1_skbj3")
+theme_override_styles/normal = SubResource("StyleBoxFlat_lgn1u")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_c45s3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1jekx")
+icon = ExtResource("2_5lbun")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Label" type="Label" parent="VBoxContainer/PanelBar/MarginContainer/HBoxContainer" unique_id=215241391]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Scout"
+
+[node name="Content" type="Control" parent="VBoxContainer" unique_id=1319411143]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MatchSelection" type="MarginContainer" parent="VBoxContainer/Content" unique_id=784616758]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Label" type="Label" parent="VBoxContainer/Content/MatchSelection" unique_id=1746033854]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Select a match to scout."
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/Content" unique_id=696774475]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/CenterContainer" unique_id=231072526]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/Content/CenterContainer/VBoxContainer" unique_id=1777192846]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MatchList" type="VBoxContainer" parent="VBoxContainer/Content/CenterContainer/VBoxContainer/ScrollContainer" unique_id=231900813]
+layout_mode = 2
+size_flags_horizontal = 3

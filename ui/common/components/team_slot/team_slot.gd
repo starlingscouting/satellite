@@ -10,11 +10,11 @@ func set_team(team: int, alliance: StarlingEnums.AllianceColor, index: int = 0, 
 	
 	team_number_label.text = str(team)
 	if alliance == StarlingEnums.AllianceColor.RED:
-		current_style.bg_color = Color("#a00000")
+		current_style.bg_color = Color(0.627, 0.0, 0.0, 1.0)
 	elif alliance == StarlingEnums.AllianceColor.BLUE:
-		current_style.bg_color = Color("#0069ff")
+		current_style.bg_color = Color(0.0, 0.412, 1.0, 1.0)
 	elif alliance == StarlingEnums.AllianceColor.NEUTRAL:
-		current_style.bg_color = Color("#5a5858")
+		current_style.bg_color = Color(0.353, 0.345, 0.345, 1.0)
 	
 	if index == 0:
 		current_style.set_corner_radius(CORNER_TOP_LEFT, 8)

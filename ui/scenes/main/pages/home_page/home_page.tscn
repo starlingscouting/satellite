@@ -1,0 +1,273 @@
+[gd_scene format=3 uid="uid://cjhta5asyi78t"]
+
+[ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="1_5okrt"]
+[ext_resource type="Script" uid="uid://lsbhjs0htcxa" path="res://ui/scenes/main/pages/home_page/home_page.gd" id="1_e680k"]
+[ext_resource type="Texture2D" uid="uid://yxf2j8bepn1d" path="res://ui/common/assets/icons/team.svg" id="2_e680k"]
+[ext_resource type="Texture2D" uid="uid://41tieleure4e" path="res://ui/common/assets/icons/edit.svg" id="3_5okrt"]
+[ext_resource type="Texture2D" uid="uid://dqsh00w57ysrn" path="res://ui/common/assets/icons/match.svg" id="3_8hgv2"]
+[ext_resource type="Texture2D" uid="uid://b6dw1ugi5jxd3" path="res://ui/common/assets/icons/transfer.svg" id="6_5qclo"]
+[ext_resource type="Texture2D" uid="uid://ca6vt88hcx2lp" path="res://ui/common/assets/icons/settings.svg" id="7_vsa5t"]
+[ext_resource type="Texture2D" uid="uid://spniuma2j0it" path="res://ui/common/assets/icons/close.svg" id="8_sdfg6"]
+[ext_resource type="PackedScene" uid="uid://xjnsf4tdq8hf" path="res://ui/common/components/anchor_confirm_popup/anchor_confirm_popup.tscn" id="9_1f635"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y6le8"]
+bg_color = Color(0.09411765, 0.09411765, 0.09411765, 0.78431374)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_747pc"]
+
+[node name="HomePage" type="PanelContainer" unique_id=2028781692]
+custom_minimum_size = Vector2(1120, 577)
+size_flags_vertical = 3
+offset_transform_enabled = true
+theme_override_styles/panel = SubResource("StyleBoxFlat_y6le8")
+script = ExtResource("1_e680k")
+
+[node name="Content" type="MarginContainer" parent="." unique_id=140624626]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="CenterContainer" type="CenterContainer" parent="Content" unique_id=306456664]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Content/CenterContainer" unique_id=1354371403]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Content/CenterContainer/VBoxContainer" unique_id=1499841014]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Scout" type="PanelContainer" parent="Content/CenterContainer/VBoxContainer/HBoxContainer" unique_id=770901085]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_747pc")
+
+[node name="Button" type="Button" parent="Content/CenterContainer/VBoxContainer/HBoxContainer/Scout" unique_id=1089356944]
+layout_mode = 2
+theme = ExtResource("1_5okrt")
+
+[node name="MarginContainer" type="MarginContainer" parent="Content/CenterContainer/VBoxContainer/HBoxContainer/Scout" unique_id=1838217829]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Content/CenterContainer/VBoxContainer/HBoxContainer/Scout/MarginContainer" unique_id=553003826]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Content/CenterContainer/VBoxContainer/HBoxContainer/Scout/MarginContainer/VBoxContainer" unique_id=1499260701]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("3_5okrt")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="Content/CenterContainer/VBoxContainer/HBoxContainer/Scout/MarginContainer/VBoxContainer" unique_id=1191825666]
+layout_mode = 2
+text = "Scout"
+horizontal_alignment = 1
+
+[node name="Teams" type="PanelContainer" parent="Content/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1603652454]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_747pc")
+
+[node name="Button" type="Button" parent="Content/CenterContainer/VBoxContainer/HBoxContainer/Teams" unique_id=908477291]
+layout_mode = 2
+theme = ExtResource("1_5okrt")
+
+[node name="MarginContainer" type="MarginContainer" parent="Content/CenterContainer/VBoxContainer/HBoxContainer/Teams" unique_id=1577823297]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Content/CenterContainer/VBoxContainer/HBoxContainer/Teams/MarginContainer" unique_id=1598933003]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Content/CenterContainer/VBoxContainer/HBoxContainer/Teams/MarginContainer/VBoxContainer" unique_id=1153825788]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("2_e680k")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="Content/CenterContainer/VBoxContainer/HBoxContainer/Teams/MarginContainer/VBoxContainer" unique_id=1762746445]
+layout_mode = 2
+text = "Teams"
+horizontal_alignment = 1
+
+[node name="Matches" type="PanelContainer" parent="Content/CenterContainer/VBoxContainer/HBoxContainer" unique_id=48511590]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_747pc")
+
+[node name="Button" type="Button" parent="Content/CenterContainer/VBoxContainer/HBoxContainer/Matches" unique_id=406137423]
+layout_mode = 2
+theme = ExtResource("1_5okrt")
+
+[node name="MarginContainer" type="MarginContainer" parent="Content/CenterContainer/VBoxContainer/HBoxContainer/Matches" unique_id=1041462162]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Content/CenterContainer/VBoxContainer/HBoxContainer/Matches/MarginContainer" unique_id=70462032]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Content/CenterContainer/VBoxContainer/HBoxContainer/Matches/MarginContainer/VBoxContainer" unique_id=980489246]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("3_8hgv2")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="Content/CenterContainer/VBoxContainer/HBoxContainer/Matches/MarginContainer/VBoxContainer" unique_id=447994353]
+layout_mode = 2
+text = "Matches"
+horizontal_alignment = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Content/CenterContainer/VBoxContainer" unique_id=1758128249]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Transfer" type="PanelContainer" parent="Content/CenterContainer/VBoxContainer/HBoxContainer2" unique_id=969567334]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_747pc")
+
+[node name="Button" type="Button" parent="Content/CenterContainer/VBoxContainer/HBoxContainer2/Transfer" unique_id=1683642296]
+layout_mode = 2
+theme = ExtResource("1_5okrt")
+
+[node name="MarginContainer" type="MarginContainer" parent="Content/CenterContainer/VBoxContainer/HBoxContainer2/Transfer" unique_id=2069656891]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Content/CenterContainer/VBoxContainer/HBoxContainer2/Transfer/MarginContainer" unique_id=1632011329]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Content/CenterContainer/VBoxContainer/HBoxContainer2/Transfer/MarginContainer/HBoxContainer" unique_id=26566836]
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("6_5qclo")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="Content/CenterContainer/VBoxContainer/HBoxContainer2/Transfer/MarginContainer/HBoxContainer" unique_id=1703114758]
+layout_mode = 2
+text = "Transfer"
+horizontal_alignment = 1
+
+[node name="Settings" type="PanelContainer" parent="Content/CenterContainer/VBoxContainer/HBoxContainer2" unique_id=112064624]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_747pc")
+
+[node name="Button" type="Button" parent="Content/CenterContainer/VBoxContainer/HBoxContainer2/Settings" unique_id=322877339]
+layout_mode = 2
+theme = ExtResource("1_5okrt")
+
+[node name="MarginContainer" type="MarginContainer" parent="Content/CenterContainer/VBoxContainer/HBoxContainer2/Settings" unique_id=1488621786]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Content/CenterContainer/VBoxContainer/HBoxContainer2/Settings/MarginContainer" unique_id=616559854]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Content/CenterContainer/VBoxContainer/HBoxContainer2/Settings/MarginContainer/HBoxContainer" unique_id=1147813668]
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("7_vsa5t")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="Content/CenterContainer/VBoxContainer/HBoxContainer2/Settings/MarginContainer/HBoxContainer" unique_id=230452048]
+layout_mode = 2
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="Quit" type="PanelContainer" parent="Content" unique_id=1101490947]
+custom_minimum_size = Vector2(96, 32)
+custom_maximum_size = Vector2(-1, 36)
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 8
+theme_override_styles/panel = SubResource("StyleBoxEmpty_747pc")
+
+[node name="Button" type="Button" parent="Content/Quit" unique_id=1296961956]
+layout_mode = 2
+theme = ExtResource("1_5okrt")
+text = "Quit"
+icon = ExtResource("8_sdfg6")
+expand_icon = true
+
+[node name="QuitPopup" parent="Content/Quit" unique_id=1786187132 instance=ExtResource("9_1f635")]
+visible = false
+confirm_button_text = "Quit"
+popup_message = "Are you sure you want to quit?
+All data will be saved."
+
+[connection signal="pressed" from="Content/CenterContainer/VBoxContainer/HBoxContainer/Scout/Button" to="." method="_on_scout_pressed"]
+[connection signal="pressed" from="Content/CenterContainer/VBoxContainer/HBoxContainer/Teams/Button" to="." method="_on_teams_pressed"]
+[connection signal="pressed" from="Content/CenterContainer/VBoxContainer/HBoxContainer/Matches/Button" to="." method="_on_matches_pressed"]
+[connection signal="pressed" from="Content/CenterContainer/VBoxContainer/HBoxContainer2/Transfer/Button" to="." method="_on_transfer_pressed"]
+[connection signal="pressed" from="Content/CenterContainer/VBoxContainer/HBoxContainer2/Settings/Button" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="Content/Quit/Button" to="Content/Quit/QuitPopup" method="show_popup"]
+[connection signal="cancelled" from="Content/Quit/QuitPopup" to="Content/Quit/QuitPopup" method="hide_popup"]
+[connection signal="confirmed" from="Content/Quit/QuitPopup" to="." method="_on_quit_dialog_confirmed"]
