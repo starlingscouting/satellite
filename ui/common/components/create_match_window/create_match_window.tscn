@@ -1,0 +1,219 @@
+[gd_scene format=3 uid="uid://bdo3iii7l4xp3"]
+
+[ext_resource type="Script" uid="uid://cimb1s3bfuas2" path="res://ui/common/components/create_match_window/create_match_window.gd" id="1_uacuj"]
+[ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="2_58e2y"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_woqws"]
+bg_color = Color(0.627451, 0, 0, 1)
+corner_radius_top_left = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h7b6x"]
+bg_color = Color(0.627451, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ow23y"]
+bg_color = Color(0, 0.4117647, 0.88235295, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rru5g"]
+bg_color = Color(0, 0.4117647, 0.88235295, 1)
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+
+[node name="CreateMatchWindow" type="Window" unique_id=759358866]
+oversampling_override = 1.0
+title = "Create match - Starling Satellite"
+initial_position = 1
+size = Vector2i(800, 450)
+force_native = true
+script = ExtResource("1_uacuj")
+
+[node name="BG" type="ColorRect" parent="." unique_id=576157728]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.20511743, 0.20511743, 0.20511743, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=215377565]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1409789136]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1265717236]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Create match"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=1133198696]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1325343700]
+layout_mode = 2
+
+[node name="CompLevel" type="OptionButton" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=769580655]
+layout_mode = 2
+selected = 0
+item_count = 3
+popup/item_0/text = "Qual"
+popup/item_0/id = 0
+popup/item_1/text = "Semi"
+popup/item_1/id = 1
+popup/item_2/text = "Final"
+popup/item_2/id = 2
+
+[node name="SpinBox" type="SpinBox" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=613039124]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 1.0
+max_value = 72.0
+value = 1.0
+rounded = true
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer" unique_id=288103953]
+layout_mode = 2
+text = "Teams"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1876677714]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Red1" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=41613017]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_woqws")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/Red1" unique_id=1585548829]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="TeamNumber" type="LineEdit" parent="MarginContainer/VBoxContainer/HBoxContainer2/Red1/MarginContainer" unique_id=877670074]
+layout_mode = 2
+placeholder_text = "0000"
+alignment = 1
+flat = true
+
+[node name="Red2" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1004901826]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_h7b6x")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/Red2" unique_id=671591366]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="TeamNumber" type="LineEdit" parent="MarginContainer/VBoxContainer/HBoxContainer2/Red2/MarginContainer" unique_id=1315667381]
+layout_mode = 2
+placeholder_text = "0000"
+alignment = 1
+flat = true
+
+[node name="Red3" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=182182555]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_h7b6x")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/Red3" unique_id=1781927972]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="TeamNumber" type="LineEdit" parent="MarginContainer/VBoxContainer/HBoxContainer2/Red3/MarginContainer" unique_id=1091137254]
+layout_mode = 2
+placeholder_text = "0000"
+alignment = 1
+flat = true
+
+[node name="Blue1" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1094746412]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_ow23y")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/Blue1" unique_id=348585054]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="TeamNumber" type="LineEdit" parent="MarginContainer/VBoxContainer/HBoxContainer2/Blue1/MarginContainer" unique_id=1435921350]
+layout_mode = 2
+placeholder_text = "0000"
+alignment = 1
+flat = true
+
+[node name="Blue2" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1640007311]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_ow23y")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/Blue2" unique_id=277130296]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="TeamNumber" type="LineEdit" parent="MarginContainer/VBoxContainer/HBoxContainer2/Blue2/MarginContainer" unique_id=24769898]
+layout_mode = 2
+placeholder_text = "0000"
+alignment = 1
+flat = true
+
+[node name="Blue3" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=388237148]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_rru5g")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/Blue3" unique_id=393356581]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="TeamNumber" type="LineEdit" parent="MarginContainer/VBoxContainer/HBoxContainer2/Blue3/MarginContainer" unique_id=1739827125]
+layout_mode = 2
+placeholder_text = "0000"
+alignment = 1
+flat = true
+
+[node name="Label3" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1618129815]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "If a team is not in storage, it will be created."
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1873905502]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+theme = ExtResource("2_58e2y")
+text = "Create"
+
+[connection signal="close_requested" from="." to="." method="hide"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Button" to="." method="create_team"]
