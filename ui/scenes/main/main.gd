@@ -52,7 +52,7 @@ func _switch_to_page(page: Page) -> void:
 
 func _on_home_going_to_scout() -> void:
 	_switch_to_page(Page.SCOUT)
-	#page_scout.begin_scouting()
+	page_scout.start_scouting()
 
 
 func _on_home_going_to_teams() -> void:

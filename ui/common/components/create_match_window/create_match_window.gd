@@ -1,7 +1,7 @@
 class_name StarlingUICreateMatchWindow
 extends Window
 
-signal match_created()
+signal match_created
 
 @export var comp_level_option: OptionButton
 @export var match_number_spinbox: SpinBox
@@ -14,7 +14,6 @@ signal match_created()
 @export var blue_3_team_number_edit: LineEdit
 
 var number_regex: RegEx = RegEx.new()
-var old_number_text: String = ""
 
 @onready var red_team_number_edits: Array[LineEdit] = [
 	red_1_team_number_edit,
@@ -32,10 +31,8 @@ var old_number_text: String = ""
 func _ready() -> void:
 	number_regex.compile("^([1-9][0-9]*)?$")
 	
-	for edit: LineEdit in red_team_number_edits:
-		edit.text_changed.connect(_on_team_number_edit.bind(edit))
-	
-	for edit: LineEdit in blue_team_number_edits:
+	for edit: LineEdit in red_team_number_edits + blue_team_number_edits:
+		edit.set_meta("old_text", "")
 		edit.text_changed.connect(_on_team_number_edit.bind(edit))
 
 
@@ -59,22 +56,29 @@ func create_match() -> void:
 	match_obj.blue_alliance = StarlingMatchAlliance.new()
 	
 	for edit: LineEdit in red_team_number_edits:
+		print(edit.text)
+		var team_num: int = int(edit.text)
+		print(team_num)
+		if team_num <= 0:
+			return
+		if not StarlingSessionStorage.teams.has(team_num):
+			create_team(team_num)
+		match_obj.red_alliance.teams.append(team_num)
+	
+	for edit: LineEdit in blue_team_number_edits:
 		var team_num: int = int(edit.text)
 		if team_num <= 0:
 			return
 		if not StarlingSessionStorage.teams.has(team_num):
 			create_team(team_num)
-		match_obj.red_alliance.teams.append(StarlingSessionStorage.teams.get(team_num))
+		match_obj.blue_alliance.teams.append(team_num)
 	
-	for edit: LineEdit in blue_team_number_edits:
-		var team_num: int = int(edit.text)
-		if team_num < 0:
-			return
-		if not StarlingSessionStorage.teams.has(team_num):
-			create_team(team_num)
-		match_obj.blue_alliance.teams.append(StarlingSessionStorage.teams.get(team_num))
+	StarlingSessionStorage.matches.set(match_obj.match_name, match_obj)
 	
-	match_created.emit()
+	#match_created.emit()
+	
+	print(match_obj.red_alliance.teams.size())
+	print(match_obj.blue_alliance.teams.size())
 
 
 func create_team(team_number: int) -> void:
@@ -83,13 +87,13 @@ func create_team(team_number: int) -> void:
 	team.team_number = team_number
 	team.location = ""
 	StarlingSessionStorage.teams.set(team.team_number, team)
-	hide()
+	print("created team ", team_number)
 
 
 func _on_team_number_edit(new_text: String, team_number_edit: LineEdit) -> void:
 	if number_regex.search(new_text):
-		old_number_text = new_text
+		team_number_edit.set_meta("old_text", new_text)
 	else:
 		var pos: int = team_number_edit.caret_column
-		team_number_edit.text = old_number_text
+		team_number_edit.text = team_number_edit.get_meta("old_text", "")
 		team_number_edit.caret_column = max(0, pos - 1)

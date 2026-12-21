@@ -5,27 +5,39 @@
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_woqws"]
 bg_color = Color(0.627451, 0, 0, 1)
+skew = Vector2(0.22, 0)
 corner_radius_top_left = 8
 corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h7b6x"]
 bg_color = Color(0.627451, 0, 0, 1)
+skew = Vector2(0.22, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ow23y"]
 bg_color = Color(0, 0.4117647, 0.88235295, 1)
+skew = Vector2(0.22, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rru5g"]
 bg_color = Color(0, 0.4117647, 0.88235295, 1)
+skew = Vector2(0.22, 0)
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 
-[node name="CreateMatchWindow" type="Window" unique_id=759358866]
+[node name="CreateMatchWindow" type="Window" unique_id=759358866 node_paths=PackedStringArray("comp_level_option", "match_number_spinbox", "red_1_team_number_edit", "red_2_team_number_edit", "red_3_team_number_edit", "blue_1_team_number_edit", "blue_2_team_number_edit", "blue_3_team_number_edit")]
 oversampling_override = 1.0
 title = "Create match - Starling Satellite"
 initial_position = 1
 size = Vector2i(800, 450)
-force_native = true
+visible = false
 script = ExtResource("1_uacuj")
+comp_level_option = NodePath("MarginContainer/VBoxContainer/HBoxContainer/CompLevel")
+match_number_spinbox = NodePath("MarginContainer/VBoxContainer/HBoxContainer/SpinBox")
+red_1_team_number_edit = NodePath("MarginContainer/VBoxContainer/HBoxContainer2/Red1/MarginContainer/TeamNumber")
+red_2_team_number_edit = NodePath("MarginContainer/VBoxContainer/HBoxContainer2/Red2/MarginContainer/TeamNumber")
+red_3_team_number_edit = NodePath("MarginContainer/VBoxContainer/HBoxContainer2/Red3/MarginContainer/TeamNumber")
+blue_1_team_number_edit = NodePath("MarginContainer/VBoxContainer/HBoxContainer2/Blue1/MarginContainer/TeamNumber")
+blue_2_team_number_edit = NodePath("MarginContainer/VBoxContainer/HBoxContainer2/Blue2/MarginContainer/TeamNumber")
+blue_3_team_number_edit = NodePath("MarginContainer/VBoxContainer/HBoxContainer2/Blue3/MarginContainer/TeamNumber")
 
 [node name="BG" type="ColorRect" parent="." unique_id=576157728]
 anchors_preset = 15
@@ -216,4 +228,4 @@ theme = ExtResource("2_58e2y")
 text = "Create"
 
 [connection signal="close_requested" from="." to="." method="hide"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/Button" to="." method="create_team"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Button" to="." method="create_match"]

@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://djth10seufpt5" path="res://ui/scenes/main/pages/scout_page/scout_page.gd" id="1_5lbun"]
 [ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="1_skbj3"]
 [ext_resource type="Texture2D" uid="uid://7upsyduy0f5t" path="res://ui/common/assets/icons/back.svg" id="2_5lbun"]
+[ext_resource type="Script" uid="uid://c15qonkm5iyeg" path="res://ui/scenes/main/pages/scout_page/match_selection_page.gd" id="4_1jekx"]
+[ext_resource type="PackedScene" uid="uid://bb2l8y0hoj3lb" path="res://ui/common/components/match_selector_card/match_selector_card.tscn" id="4_hbuub"]
+[ext_resource type="Texture2D" uid="uid://ccafkyiybqydp" path="res://ui/common/assets/icons/add.svg" id="4_lgn1u"]
+[ext_resource type="PackedScene" uid="uid://bdo3iii7l4xp3" path="res://ui/common/components/create_match_window/create_match_window.tscn" id="6_c45s3"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mdgmr"]
 bg_color = Color(0.09411765, 0.09411765, 0.09411765, 0.78431374)
@@ -49,10 +53,11 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[node name="ScoutPage" type="PanelContainer" unique_id=613655193]
+[node name="ScoutPage" type="PanelContainer" unique_id=613655193 node_paths=PackedStringArray("page_match_selection")]
 custom_minimum_size = Vector2(1120, 577)
 theme_override_styles/panel = SubResource("StyleBoxFlat_mdgmr")
 script = ExtResource("1_5lbun")
+page_match_selection = NodePath("VBoxContainer/Content/MatchSelection")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=380389261]
 layout_mode = 2
@@ -94,7 +99,7 @@ text = "Scout"
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="MatchSelection" type="MarginContainer" parent="VBoxContainer/Content" unique_id=784616758]
+[node name="MatchSelection" type="MarginContainer" parent="VBoxContainer/Content" unique_id=784616758 node_paths=PackedStringArray("match_list", "create_match_window")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -105,6 +110,10 @@ theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
+script = ExtResource("4_1jekx")
+match_selector_card_scene = ExtResource("4_hbuub")
+match_list = NodePath("VBoxContainer/ScrollContainer/MatchList")
+create_match_window = NodePath("CreateMatchWindow")
 
 [node name="Label" type="Label" parent="VBoxContainer/Content/MatchSelection" unique_id=1746033854]
 layout_mode = 2
@@ -112,22 +121,35 @@ size_flags_vertical = 0
 text = "Select a match to scout."
 horizontal_alignment = 1
 
-[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/Content" unique_id=696774475]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/CenterContainer" unique_id=231072526]
-custom_minimum_size = Vector2(400, 0)
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/MatchSelection" unique_id=231072526]
+custom_minimum_size = Vector2(400, 420)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 8
 
-[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/Content/CenterContainer/VBoxContainer" unique_id=1777192846]
+[node name="NewMatch" type="Button" parent="VBoxContainer/Content/MatchSelection/VBoxContainer" unique_id=1878150188]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme = ExtResource("1_skbj3")
+text = "New match"
+icon = ExtResource("4_lgn1u")
+alignment = 0
+expand_icon = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/Content/MatchSelection/VBoxContainer" unique_id=1777192846]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="MatchList" type="VBoxContainer" parent="VBoxContainer/Content/CenterContainer/VBoxContainer/ScrollContainer" unique_id=231900813]
+[node name="MatchList" type="VBoxContainer" parent="VBoxContainer/Content/MatchSelection/VBoxContainer/ScrollContainer" unique_id=231900813]
 layout_mode = 2
 size_flags_horizontal = 3
+
+[node name="MatchSelectorCard" parent="VBoxContainer/Content/MatchSelection/VBoxContainer/ScrollContainer/MatchList" unique_id=1151075178 instance=ExtResource("4_hbuub")]
+layout_mode = 2
+
+[node name="CreateMatchWindow" parent="VBoxContainer/Content/MatchSelection" unique_id=759358866 instance=ExtResource("6_c45s3")]
+
+[connection signal="match_selected" from="VBoxContainer/Content/MatchSelection" to="." method="_on_match_selected"]
+[connection signal="pressed" from="VBoxContainer/Content/MatchSelection/VBoxContainer/NewMatch" to="VBoxContainer/Content/MatchSelection/CreateMatchWindow" method="popup_centered"]
+[connection signal="match_created" from="VBoxContainer/Content/MatchSelection/CreateMatchWindow" to="VBoxContainer/Content/MatchSelection" method="populate_list"]
