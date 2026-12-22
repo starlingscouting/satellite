@@ -13,7 +13,7 @@ enum Page {
 }
 
 @export_group("Pages", "page")
-@export var page_start: Control
+@export var page_start: StarlingUIMainScoutScoutingStartPage
 @export var page_auton: Control
 @export var page_teleop_1: Control
 @export var page_teleop_2: Control
