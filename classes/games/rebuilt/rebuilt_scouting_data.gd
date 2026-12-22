@@ -1,7 +1,7 @@
 class_name StarlingScoutingDataRebuilt
 extends StarlingScoutingData
 
-const VERSION: int = 2
+const VERSION: int = 3
 
 var auton_data: StarlingScoutingDataRebuiltAuto = StarlingScoutingDataRebuiltAuto.new()
 var teleop_data: Dictionary[int, StarlingScoutingDataRebuiltTeleop] = {
@@ -92,7 +92,8 @@ class StarlingScoutingDataRebuiltAuto:
 class StarlingScoutingDataRebuiltTeleop:
 	const VERSION: int = 1
 
-	var active_hub: StarlingEnums.AllianceColor
+	var red_hub_active: bool = false
+	var blue_hub_active: bool = false
 
 	var entered_center_through_bump: bool = false
 	var exited_center_through_bump: bool = false
@@ -119,7 +120,8 @@ class StarlingScoutingDataRebuiltTeleop:
 			return null
 		
 		var teleop_data: StarlingScoutingDataRebuiltTeleop = StarlingScoutingDataRebuiltTeleop.new()
-		teleop_data.active_hub = data["active_hub"]
+		teleop_data.red_hub_active = data["red_hub_active"]
+		teleop_data.blue_hub_active = data["blue_hub_active"]
 		teleop_data.entered_center_through_bump = data.get("entered_center_through_bump", false)
 		teleop_data.exited_center_through_bump = data.get("exited_center_through_bump", false)
 		teleop_data.entered_center_through_trench = data.get("entered_center_through_trench", false)
@@ -139,7 +141,8 @@ class StarlingScoutingDataRebuiltTeleop:
 	func to_transfer_dict() -> Dictionary:
 		return {
 			"version": VERSION,
-			"active_hub": active_hub,
+			"red_hub_active": red_hub_active,
+			"blue_hub_active": blue_hub_active,
 			"entered_center_through_bump": entered_center_through_bump,
 			"exited_center_through_bump": exited_center_through_bump,
 			"entered_center_through_trench": entered_center_through_trench,

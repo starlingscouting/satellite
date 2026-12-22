@@ -2,7 +2,8 @@ class_name StarlingRebuiltScoutingDataViewerTeleopPage
 extends VBoxContainer
 
 @export var page_label: Label
-@export var active_hub_option: OptionButton
+@export var red_hub_button: CheckBox
+@export var blue_hub_button: CheckBox
 @export var entered_center_from_bump_button: CheckBox
 @export var exited_center_from_bump_button: CheckBox
 @export var entered_center_from_trench_button: CheckBox
@@ -20,7 +21,8 @@ extends VBoxContainer
 func set_data(scouting_data: StarlingScoutingDataRebuilt, phase: int) -> void:
 	var phase_data := scouting_data.teleop_data[phase]
 	page_label.text = "Teleop phase " + str(phase)
-	active_hub_option.selected = phase_data.active_hub
+	red_hub_button.button_pressed = phase_data.red_hub_active
+	blue_hub_button.button_pressed = phase_data.blue_hub_active
 	entered_center_from_bump_button.button_pressed = phase_data.entered_center_through_bump
 	exited_center_from_bump_button.button_pressed = phase_data.exited_center_through_bump
 	entered_center_from_trench_button.button_pressed = phase_data.entered_center_through_trench

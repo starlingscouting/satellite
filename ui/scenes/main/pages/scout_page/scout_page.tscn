@@ -11,6 +11,10 @@
 [ext_resource type="Script" uid="uid://di45gaj6qcui2" path="res://ui/scenes/main/pages/scout_page/team_selection_page.gd" id="8_llgc5"]
 [ext_resource type="Script" uid="uid://bdh1yvkceqre7" path="res://ui/scenes/main/pages/scout_page/scouting_page.gd" id="10_igebw"]
 [ext_resource type="Script" uid="uid://dldxrpmfm3ia7" path="res://ui/scenes/main/pages/scout_page/scouting_pages/start_page.gd" id="11_8o82t"]
+[ext_resource type="Script" uid="uid://bfw4txwuiii23" path="res://ui/scenes/main/pages/scout_page/scouting_pages/auton_page.gd" id="12_b5im7"]
+[ext_resource type="Script" uid="uid://dqxbgc7763t1r" path="res://ui/scenes/main/pages/scout_page/scouting_pages/teleop_root_page.gd" id="12_gsn4j"]
+[ext_resource type="PackedScene" uid="uid://benj04l7ua6fg" path="res://ui/scenes/main/pages/scout_page/scouting_pages/teleop_page.tscn" id="12_tdgui"]
+[ext_resource type="Script" uid="uid://bo4ggf2off6ay" path="res://ui/scenes/main/pages/scout_page/scouting_pages/end_page.gd" id="15_oy8lf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mdgmr"]
 bg_color = Color(0.09411765, 0.09411765, 0.09411765, 0.78431374)
@@ -59,21 +63,31 @@ corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8o82t"]
 bg_color = Color(0.19793725, 0.19793725, 0.19793719, 1)
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_igebw"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v0g7v"]
 bg_color = Color(0.14117648, 0.14117648, 0.14117648, 0.78431374)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gsn4j"]
 content_margin_left = 16.0
+content_margin_right = 16.0
 bg_color = Color(0.118581526, 0.11858133, 0.11858145, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b5im7"]
 content_margin_left = 16.0
+content_margin_right = 16.0
 bg_color = Color(0.33288082, 0.33288062, 0.33288077, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tdgui"]
 content_margin_left = 16.0
+content_margin_right = 16.0
 bg_color = Color(0.23392546, 0.23392546, 0.2339254, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pokir"]
+bg_color = Color(0.2734375, 0.2734375, 0.2734375, 1)
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [node name="ScoutPage" type="PanelContainer" unique_id=613655193 node_paths=PackedStringArray("page_match_selection", "page_team_selection")]
 custom_minimum_size = Vector2(1120, 577)
@@ -214,7 +228,7 @@ size_flags_horizontal = 3
 [node name="TeamSelectorCard" parent="VBoxContainer/Content/TeamSelection/VBoxContainer/ScrollContainer/TeamList" unique_id=87320314 instance=ExtResource("8_dp18b")]
 layout_mode = 2
 
-[node name="Scouting" type="Control" parent="VBoxContainer/Content" unique_id=1016560432]
+[node name="Scouting" type="Control" parent="VBoxContainer/Content" unique_id=1016560432 node_paths=PackedStringArray("page_start", "page_auton", "page_teleop_root", "page_end")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -222,6 +236,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("10_igebw")
+page_start = NodePath("TabContainer/Start")
+page_auton = NodePath("TabContainer/Auton")
+page_teleop_root = NodePath("TabContainer/Teleop")
+page_end = NodePath("TabContainer/End")
 
 [node name="TabContainer" type="TabContainer" parent="VBoxContainer/Content/Scouting" unique_id=62915163]
 layout_mode = 1
@@ -232,16 +250,18 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/side_margin = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_8o82t")
-theme_override_styles/tabbar_background = SubResource("StyleBoxFlat_igebw")
+theme_override_styles/tabbar_background = SubResource("StyleBoxFlat_v0g7v")
 theme_override_styles/tab_unselected = SubResource("StyleBoxFlat_gsn4j")
 theme_override_styles/tab_hovered = SubResource("StyleBoxFlat_b5im7")
 theme_override_styles/tab_selected = SubResource("StyleBoxFlat_tdgui")
 tab_sizing = 3
-current_tab = 0
+current_tab = 3
 
-[node name="Start" type="Control" parent="VBoxContainer/Content/Scouting/TabContainer" unique_id=844880209]
+[node name="Start" type="Control" parent="VBoxContainer/Content/Scouting/TabContainer" unique_id=844880209 node_paths=PackedStringArray("driver_station_spinbox")]
+visible = false
 layout_mode = 2
 script = ExtResource("11_8o82t")
+driver_station_spinbox = NodePath("CenterContainer/DriverStation/Value")
 metadata/_tab_index = 0
 
 [node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/Content/Scouting/TabContainer/Start" unique_id=1855647570]
@@ -252,22 +272,255 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Content/Scouting/TabContainer/Start/CenterContainer" unique_id=1109760568]
+[node name="DriverStation" type="HBoxContainer" parent="VBoxContainer/Content/Scouting/TabContainer/Start/CenterContainer" unique_id=1109760568]
+custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
-theme_override_constants/separation = 72
 
-[node name="Label" type="Label" parent="VBoxContainer/Content/Scouting/TabContainer/Start/CenterContainer/HBoxContainer" unique_id=119824450]
+[node name="Key" type="Label" parent="VBoxContainer/Content/Scouting/TabContainer/Start/CenterContainer/DriverStation" unique_id=119824450]
 layout_mode = 2
 text = "Driver station"
 
-[node name="SpinBox" type="SpinBox" parent="VBoxContainer/Content/Scouting/TabContainer/Start/CenterContainer/HBoxContainer" unique_id=1605245225]
+[node name="Value" type="SpinBox" parent="VBoxContainer/Content/Scouting/TabContainer/Start/CenterContainer/DriverStation" unique_id=1605245225]
 layout_mode = 2
+size_flags_horizontal = 10
 min_value = 1.0
 max_value = 3.0
 value = 1.0
 rounded = true
 
+[node name="Auton" type="Control" parent="VBoxContainer/Content/Scouting/TabContainer" unique_id=1626731101 node_paths=PackedStringArray("left_starting_zone_button", "fueled_from_outpost_button", "fueled_from_depot_button", "fueled_from_center_button", "scored_points_spinbox", "climb_level_slider", "climb_level_label")]
+visible = false
+layout_mode = 2
+script = ExtResource("12_b5im7")
+left_starting_zone_button = NodePath("CenterContainer/VBoxContainer/LeftStartingZone/Value")
+fueled_from_outpost_button = NodePath("CenterContainer/VBoxContainer/FueledFrom/OutpostValue")
+fueled_from_depot_button = NodePath("CenterContainer/VBoxContainer/FueledFrom/DepotValue")
+fueled_from_center_button = NodePath("CenterContainer/VBoxContainer/FueledFrom/CenterValue")
+scored_points_spinbox = NodePath("CenterContainer/VBoxContainer/Scored/ScoreValue")
+climb_level_slider = NodePath("CenterContainer/VBoxContainer/ClimbLevel/Value")
+climb_level_label = NodePath("CenterContainer/VBoxContainer/ClimbLevel/ValueDisplay")
+metadata/_tab_index = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/Content/Scouting/TabContainer/Auton" unique_id=1404746855]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/Scouting/TabContainer/Auton/CenterContainer" unique_id=374444805]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+
+[node name="LeftStartingZone" type="HBoxContainer" parent="VBoxContainer/Content/Scouting/TabContainer/Auton/CenterContainer/VBoxContainer" unique_id=555509349]
+custom_minimum_size = Vector2(300, 36)
+layout_mode = 2
+
+[node name="Key" type="Label" parent="VBoxContainer/Content/Scouting/TabContainer/Auton/CenterContainer/VBoxContainer/LeftStartingZone" unique_id=1331387274]
+layout_mode = 2
+text = "Left starting zone"
+
+[node name="Value" type="CheckBox" parent="VBoxContainer/Content/Scouting/TabContainer/Auton/CenterContainer/VBoxContainer/LeftStartingZone" unique_id=1486453701]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="FueledFrom" type="HBoxContainer" parent="VBoxContainer/Content/Scouting/TabContainer/Auton/CenterContainer/VBoxContainer" unique_id=1278562097]
+custom_minimum_size = Vector2(300, 36)
+layout_mode = 2
+
+[node name="Key" type="Label" parent="VBoxContainer/Content/Scouting/TabContainer/Auton/CenterContainer/VBoxContainer/FueledFrom" unique_id=140642295]
+layout_mode = 2
+text = "Fueled from"
+
+[node name="OutpostValue" type="CheckBox" parent="VBoxContainer/Content/Scouting/TabContainer/Auton/CenterContainer/VBoxContainer/FueledFrom" unique_id=2127971713]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "Outpost"
+
+[node name="DepotValue" type="CheckBox" parent="VBoxContainer/Content/Scouting/TabContainer/Auton/CenterContainer/VBoxContainer/FueledFrom" unique_id=1470343127]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Depot"
+
+[node name="CenterValue" type="CheckBox" parent="VBoxContainer/Content/Scouting/TabContainer/Auton/CenterContainer/VBoxContainer/FueledFrom" unique_id=1403017372]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Center"
+
+[node name="Scored" type="HBoxContainer" parent="VBoxContainer/Content/Scouting/TabContainer/Auton/CenterContainer/VBoxContainer" unique_id=1806391182]
+custom_minimum_size = Vector2(300, 36)
+layout_mode = 2
+
+[node name="Key" type="Label" parent="VBoxContainer/Content/Scouting/TabContainer/Auton/CenterContainer/VBoxContainer/Scored" unique_id=1044147169]
+layout_mode = 2
+text = "Scored"
+
+[node name="ScoreValue" type="SpinBox" parent="VBoxContainer/Content/Scouting/TabContainer/Auton/CenterContainer/VBoxContainer/Scored" unique_id=844012786]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+rounded = true
+suffix = "points"
+
+[node name="ClimbLevel" type="HBoxContainer" parent="VBoxContainer/Content/Scouting/TabContainer/Auton/CenterContainer/VBoxContainer" unique_id=128215891]
+custom_minimum_size = Vector2(300, 36)
+layout_mode = 2
+
+[node name="Key" type="Label" parent="VBoxContainer/Content/Scouting/TabContainer/Auton/CenterContainer/VBoxContainer/ClimbLevel" unique_id=512368223]
+layout_mode = 2
+text = "Climb level"
+
+[node name="Value" type="HSlider" parent="VBoxContainer/Content/Scouting/TabContainer/Auton/CenterContainer/VBoxContainer/ClimbLevel" unique_id=2064223763]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 4
+max_value = 3.0
+rounded = true
+tick_count = 4
+ticks_on_borders = true
+
+[node name="ValueDisplay" type="Label" parent="VBoxContainer/Content/Scouting/TabContainer/Auton/CenterContainer/VBoxContainer/ClimbLevel" unique_id=1164980811]
+layout_mode = 2
+text = "Level #"
+
+[node name="Teleop" type="Control" parent="VBoxContainer/Content/Scouting/TabContainer" unique_id=736192400 node_paths=PackedStringArray("tab_container", "teleop_page_1", "teleop_page_2", "teleop_page_3", "teleop_page_4", "teleop_page_5", "teleop_page_6")]
+visible = false
+layout_mode = 2
+script = ExtResource("12_gsn4j")
+tab_container = NodePath("TabContainer")
+teleop_page_1 = NodePath("TabContainer/1")
+teleop_page_2 = NodePath("TabContainer/2")
+teleop_page_3 = NodePath("TabContainer/3")
+teleop_page_4 = NodePath("TabContainer/4")
+teleop_page_5 = NodePath("TabContainer/5")
+teleop_page_6 = NodePath("TabContainer/6")
+metadata/_tab_index = 2
+
+[node name="TabContainer" type="TabContainer" parent="VBoxContainer/Content/Scouting/TabContainer/Teleop" unique_id=717304375]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/side_margin = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_pokir")
+theme_override_styles/tab_unselected = SubResource("StyleBoxFlat_gsn4j")
+theme_override_styles/tab_hovered = SubResource("StyleBoxFlat_b5im7")
+theme_override_styles/tab_selected = SubResource("StyleBoxFlat_tdgui")
+tab_sizing = 3
+current_tab = 0
+
+[node name="1" parent="VBoxContainer/Content/Scouting/TabContainer/Teleop/TabContainer" unique_id=522793542 instance=ExtResource("12_tdgui")]
+layout_mode = 2
+
+[node name="2" parent="VBoxContainer/Content/Scouting/TabContainer/Teleop/TabContainer" unique_id=398952488 instance=ExtResource("12_tdgui")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="3" parent="VBoxContainer/Content/Scouting/TabContainer/Teleop/TabContainer" unique_id=384134675 instance=ExtResource("12_tdgui")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="4" parent="VBoxContainer/Content/Scouting/TabContainer/Teleop/TabContainer" unique_id=185470846 instance=ExtResource("12_tdgui")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 3
+
+[node name="5" parent="VBoxContainer/Content/Scouting/TabContainer/Teleop/TabContainer" unique_id=1482152330 instance=ExtResource("12_tdgui")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 4
+
+[node name="6" parent="VBoxContainer/Content/Scouting/TabContainer/Teleop/TabContainer" unique_id=1275603920 instance=ExtResource("12_tdgui")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 5
+
+[node name="End" type="Control" parent="VBoxContainer/Content/Scouting/TabContainer" unique_id=977310179 node_paths=PackedStringArray("fouls_spinbox", "climb_level_slider", "climb_level_label")]
+layout_mode = 2
+script = ExtResource("15_oy8lf")
+fouls_spinbox = NodePath("CenterContainer/VBoxContainer/Fouls/Value")
+climb_level_slider = NodePath("CenterContainer/VBoxContainer/ClimbLevel/Value")
+climb_level_label = NodePath("CenterContainer/VBoxContainer/ClimbLevel/ValueDisplay")
+metadata/_tab_index = 3
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/Content/Scouting/TabContainer/End" unique_id=982980198]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/Scouting/TabContainer/End/CenterContainer" unique_id=1286686105]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+
+[node name="Fouls" type="HBoxContainer" parent="VBoxContainer/Content/Scouting/TabContainer/End/CenterContainer/VBoxContainer" unique_id=1060058775]
+custom_minimum_size = Vector2(300, 36)
+layout_mode = 2
+
+[node name="Key" type="Label" parent="VBoxContainer/Content/Scouting/TabContainer/End/CenterContainer/VBoxContainer/Fouls" unique_id=742736412]
+layout_mode = 2
+text = "Fouls"
+
+[node name="Value" type="SpinBox" parent="VBoxContainer/Content/Scouting/TabContainer/End/CenterContainer/VBoxContainer/Fouls" unique_id=823423900]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 4
+rounded = true
+allow_greater = true
+
+[node name="ClimbLevel" type="HBoxContainer" parent="VBoxContainer/Content/Scouting/TabContainer/End/CenterContainer/VBoxContainer" unique_id=1303952210]
+custom_minimum_size = Vector2(300, 36)
+layout_mode = 2
+
+[node name="Key" type="Label" parent="VBoxContainer/Content/Scouting/TabContainer/End/CenterContainer/VBoxContainer/ClimbLevel" unique_id=1001860938]
+layout_mode = 2
+text = "Final climb level"
+
+[node name="Value" type="HSlider" parent="VBoxContainer/Content/Scouting/TabContainer/End/CenterContainer/VBoxContainer/ClimbLevel" unique_id=1477584827]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 4
+max_value = 3.0
+rounded = true
+tick_count = 4
+ticks_on_borders = true
+
+[node name="ValueDisplay" type="Label" parent="VBoxContainer/Content/Scouting/TabContainer/End/CenterContainer/VBoxContainer/ClimbLevel" unique_id=2017665427]
+layout_mode = 2
+text = "Level #"
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/Content/Scouting/TabContainer/End/CenterContainer/VBoxContainer" unique_id=237747238]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="Finish" type="Button" parent="VBoxContainer/Content/Scouting/TabContainer/End/CenterContainer/VBoxContainer" unique_id=338916003]
+custom_minimum_size = Vector2(204, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Finish scouting"
+
+[connection signal="pressed" from="VBoxContainer/PanelBar/MarginContainer/HBoxContainer/Back" to="." method="_on_back_pressed"]
 [connection signal="match_selected" from="VBoxContainer/Content/MatchSelection" to="." method="_on_match_selected"]
 [connection signal="pressed" from="VBoxContainer/Content/MatchSelection/VBoxContainer/NewMatch" to="VBoxContainer/Content/MatchSelection/CreateMatchWindow" method="popup_centered"]
 [connection signal="match_created" from="VBoxContainer/Content/MatchSelection/CreateMatchWindow" to="VBoxContainer/Content/MatchSelection" method="populate_list"]
 [connection signal="team_selected" from="VBoxContainer/Content/TeamSelection" to="." method="_on_team_selected"]
+[connection signal="toggled" from="VBoxContainer/Content/Scouting/TabContainer/Auton/CenterContainer/VBoxContainer/LeftStartingZone/Value" to="VBoxContainer/Content/Scouting/TabContainer/Auton" method="_on_left_starting_zone_toggled"]
+[connection signal="toggled" from="VBoxContainer/Content/Scouting/TabContainer/Auton/CenterContainer/VBoxContainer/FueledFrom/OutpostValue" to="VBoxContainer/Content/Scouting/TabContainer/Auton" method="_on_fueled_from_outpost_toggled"]
+[connection signal="toggled" from="VBoxContainer/Content/Scouting/TabContainer/Auton/CenterContainer/VBoxContainer/FueledFrom/DepotValue" to="VBoxContainer/Content/Scouting/TabContainer/Auton" method="_on_fueled_from_depot_toggled"]
+[connection signal="toggled" from="VBoxContainer/Content/Scouting/TabContainer/Auton/CenterContainer/VBoxContainer/FueledFrom/CenterValue" to="VBoxContainer/Content/Scouting/TabContainer/Auton" method="_on_fueled_from_center_toggled"]
+[connection signal="value_changed" from="VBoxContainer/Content/Scouting/TabContainer/Auton/CenterContainer/VBoxContainer/Scored/ScoreValue" to="VBoxContainer/Content/Scouting/TabContainer/Auton" method="_on_scored_points_changed"]
+[connection signal="drag_ended" from="VBoxContainer/Content/Scouting/TabContainer/Auton/CenterContainer/VBoxContainer/ClimbLevel/Value" to="VBoxContainer/Content/Scouting/TabContainer/Auton" method="_on_climb_level_changed"]
+[connection signal="finish_scouting" from="VBoxContainer/Content/Scouting/TabContainer/End" to="." method="_on_finish_scouting"]
+[connection signal="value_changed" from="VBoxContainer/Content/Scouting/TabContainer/End/CenterContainer/VBoxContainer/Fouls/Value" to="VBoxContainer/Content/Scouting/TabContainer/End" method="_on_fouls_changed"]
+[connection signal="drag_ended" from="VBoxContainer/Content/Scouting/TabContainer/End/CenterContainer/VBoxContainer/ClimbLevel/Value" to="VBoxContainer/Content/Scouting/TabContainer/End" method="_on_climb_level_changed"]
+[connection signal="pressed" from="VBoxContainer/Content/Scouting/TabContainer/End/CenterContainer/VBoxContainer/Finish" to="VBoxContainer/Content/Scouting/TabContainer/End" method="_on_finish_pressed"]

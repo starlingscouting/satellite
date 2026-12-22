@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://5poflx1otcmw" path="res://ui/common/components/rebuilt_scouting_data_viewer/pages/teleop_page.gd" id="1_uvgo3"]
 
-[node name="Teleop" type="VBoxContainer" unique_id=1661768145 node_paths=PackedStringArray("page_label", "active_hub_option", "entered_center_from_bump_button", "exited_center_from_bump_button", "entered_center_from_trench_button", "exited_center_from_trench_button", "fueled_from_outpost_button", "fueled_from_depot_button", "fueled_from_center_button", "scored_while_still_button", "scored_while_moving_button", "scored_spinbox", "got_stuck_button", "got_unstuck_button")]
+[node name="Teleop" type="VBoxContainer" unique_id=1661768145 node_paths=PackedStringArray("page_label", "red_hub_button", "blue_hub_button", "entered_center_from_bump_button", "exited_center_from_bump_button", "entered_center_from_trench_button", "exited_center_from_trench_button", "fueled_from_outpost_button", "fueled_from_depot_button", "fueled_from_center_button", "scored_while_still_button", "scored_while_moving_button", "scored_spinbox", "got_stuck_button", "got_unstuck_button")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -11,7 +11,8 @@ grow_vertical = 2
 size_flags_horizontal = 3
 script = ExtResource("1_uvgo3")
 page_label = NodePath("SectionLabel/Label")
-active_hub_option = NodePath("ActiveHub/Value")
+red_hub_button = NodePath("ActiveHub/RedValue")
+blue_hub_button = NodePath("ActiveHub/BlueValue")
 entered_center_from_bump_button = NodePath("EnteredCenterFrom/BumpValue")
 exited_center_from_bump_button = NodePath("ExitedCenterFrom/BumpValue")
 entered_center_from_trench_button = NodePath("EnteredCenterFrom/TrenchValue")
@@ -38,23 +39,25 @@ text = "Teleop phase #"
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ActiveHub" type="HBoxContainer" parent="." unique_id=650523821]
+[node name="ActiveHub" type="HBoxContainer" parent="." unique_id=367044624]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Key" type="Label" parent="ActiveHub" unique_id=239336836]
+[node name="Key" type="Label" parent="ActiveHub" unique_id=1701908755]
 layout_mode = 2
-text = "Active hub"
+text = "Issues"
 
-[node name="Value" type="OptionButton" parent="ActiveHub" unique_id=1317055259]
+[node name="RedValue" type="CheckBox" parent="ActiveHub" unique_id=422229676]
 layout_mode = 2
 size_flags_horizontal = 10
 disabled = true
-item_count = 2
-popup/item_0/text = "Red"
-popup/item_0/id = 0
-popup/item_1/text = "Blue"
-popup/item_1/id = 0
+text = "Red"
+
+[node name="BlueValue" type="CheckBox" parent="ActiveHub" unique_id=1439540598]
+layout_mode = 2
+size_flags_horizontal = 8
+disabled = true
+text = "Blue"
 
 [node name="LeftStartingPosition" type="HBoxContainer" parent="." unique_id=380074387]
 layout_mode = 2

@@ -1,0 +1,246 @@
+[gd_scene format=3 uid="uid://benj04l7ua6fg"]
+
+[ext_resource type="Script" uid="uid://d2eqnyfvvc2q1" path="res://ui/scenes/main/pages/scout_page/scouting_pages/teleop_page.gd" id="1_x3tf5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oy8lf"]
+bg_color = Color(0.4562606, 0, 0, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_in1pj"]
+bg_color = Color(0.627451, 0, 0, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7dajn"]
+bg_color = Color(0.627451, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8rias"]
+bg_color = Color(0, 0.29467842, 0.735357, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ume6u"]
+bg_color = Color(0, 0.4117647, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nja5h"]
+bg_color = Color(0, 0.29467842, 0.735357, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="TeleopPage" type="Control" unique_id=522793542 node_paths=PackedStringArray("active_hub_red_button", "active_hub_blue_button", "entered_from_bump_button", "entered_from_trench_button", "exited_from_bump_button", "exited_from_trench_button", "fueled_from_outpost_button", "fueled_from_depot_button", "fueled_from_center_button", "scored_while_still_button", "scored_while_moving_button", "scored_points_spinbox", "issues_got_stuck_button", "issues_got_unstuck_button", "played_defense_button")]
+custom_minimum_size = Vector2(1120, 467)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_x3tf5")
+active_hub_red_button = NodePath("CenterContainer/VBoxContainer/ActiveHub/RedValue")
+active_hub_blue_button = NodePath("CenterContainer/VBoxContainer/ActiveHub/BlueValue")
+entered_from_bump_button = NodePath("CenterContainer/VBoxContainer/EnteredFrom/BumpValue")
+entered_from_trench_button = NodePath("CenterContainer/VBoxContainer/EnteredFrom/TrenchValue")
+exited_from_bump_button = NodePath("CenterContainer/VBoxContainer/ExitedFrom/BumpValue")
+exited_from_trench_button = NodePath("CenterContainer/VBoxContainer/ExitedFrom/TrenchValue")
+fueled_from_outpost_button = NodePath("CenterContainer/VBoxContainer/FueledFrom/OutpostValue")
+fueled_from_depot_button = NodePath("CenterContainer/VBoxContainer/FueledFrom/DepotValue")
+fueled_from_center_button = NodePath("CenterContainer/VBoxContainer/FueledFrom/CenterValue")
+scored_while_still_button = NodePath("CenterContainer/VBoxContainer/Scored/WhileStillValue")
+scored_while_moving_button = NodePath("CenterContainer/VBoxContainer/Scored/WhileMovingValue")
+scored_points_spinbox = NodePath("CenterContainer/VBoxContainer/Scored/PointsValue")
+issues_got_stuck_button = NodePath("CenterContainer/VBoxContainer/Issues/GotStuckValue")
+issues_got_unstuck_button = NodePath("CenterContainer/VBoxContainer/Issues/GotUnstuckValue")
+played_defense_button = NodePath("CenterContainer/VBoxContainer/PlayedDefense/Value")
+metadata/_tab_index = 0
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=455362028]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=873562124]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+
+[node name="ActiveHub" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=1687956810]
+custom_minimum_size = Vector2(300, 36)
+layout_mode = 2
+
+[node name="Key" type="Label" parent="CenterContainer/VBoxContainer/ActiveHub" unique_id=83528205]
+layout_mode = 2
+text = "Active hub"
+
+[node name="RedValue" type="Button" parent="CenterContainer/VBoxContainer/ActiveHub" unique_id=31493477]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_oy8lf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_in1pj")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7dajn")
+toggle_mode = true
+button_pressed = true
+
+[node name="BlueValue" type="Button" parent="CenterContainer/VBoxContainer/ActiveHub" unique_id=510676189]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_styles/normal = SubResource("StyleBoxFlat_8rias")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ume6u")
+theme_override_styles/hover = SubResource("StyleBoxFlat_nja5h")
+toggle_mode = true
+button_pressed = true
+
+[node name="EnteredFrom" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=1127634142]
+custom_minimum_size = Vector2(300, 36)
+layout_mode = 2
+
+[node name="Key" type="Label" parent="CenterContainer/VBoxContainer/EnteredFrom" unique_id=1505124066]
+layout_mode = 2
+text = "Entered from"
+
+[node name="BumpValue" type="CheckBox" parent="CenterContainer/VBoxContainer/EnteredFrom" unique_id=894279023]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "Bump"
+
+[node name="TrenchValue" type="CheckBox" parent="CenterContainer/VBoxContainer/EnteredFrom" unique_id=1829874408]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Trench"
+
+[node name="ExitedFrom" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=361543436]
+custom_minimum_size = Vector2(300, 36)
+layout_mode = 2
+
+[node name="Key" type="Label" parent="CenterContainer/VBoxContainer/ExitedFrom" unique_id=795952384]
+layout_mode = 2
+text = "Exited from"
+
+[node name="BumpValue" type="CheckBox" parent="CenterContainer/VBoxContainer/ExitedFrom" unique_id=1955634743]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "Bump"
+
+[node name="TrenchValue" type="CheckBox" parent="CenterContainer/VBoxContainer/ExitedFrom" unique_id=985282336]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Trench"
+
+[node name="FueledFrom" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=2143918939]
+custom_minimum_size = Vector2(300, 36)
+layout_mode = 2
+
+[node name="Key" type="Label" parent="CenterContainer/VBoxContainer/FueledFrom" unique_id=1298741564]
+layout_mode = 2
+text = "Fueled from"
+
+[node name="OutpostValue" type="CheckBox" parent="CenterContainer/VBoxContainer/FueledFrom" unique_id=857085616]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "Outpost"
+
+[node name="DepotValue" type="CheckBox" parent="CenterContainer/VBoxContainer/FueledFrom" unique_id=626151326]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Depot"
+
+[node name="CenterValue" type="CheckBox" parent="CenterContainer/VBoxContainer/FueledFrom" unique_id=830273940]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Center"
+
+[node name="Scored" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=617776727]
+custom_minimum_size = Vector2(300, 36)
+layout_mode = 2
+
+[node name="Key" type="Label" parent="CenterContainer/VBoxContainer/Scored" unique_id=190659702]
+layout_mode = 2
+text = "Scored"
+
+[node name="WhileStillValue" type="CheckBox" parent="CenterContainer/VBoxContainer/Scored" unique_id=1366666977]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "While still"
+
+[node name="WhileMovingValue" type="CheckBox" parent="CenterContainer/VBoxContainer/Scored" unique_id=249472134]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "While moving"
+
+[node name="PointsValue" type="SpinBox" parent="CenterContainer/VBoxContainer/Scored" unique_id=576806501]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+rounded = true
+suffix = "points"
+
+[node name="Issues" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=1608988687]
+custom_minimum_size = Vector2(300, 36)
+layout_mode = 2
+
+[node name="Key" type="Label" parent="CenterContainer/VBoxContainer/Issues" unique_id=1406477516]
+layout_mode = 2
+text = "Issues"
+
+[node name="GotStuckValue" type="CheckBox" parent="CenterContainer/VBoxContainer/Issues" unique_id=353032535]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "Got stuck"
+
+[node name="GotUnstuckValue" type="CheckBox" parent="CenterContainer/VBoxContainer/Issues" unique_id=939001440]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Got unstuck"
+
+[node name="PlayedDefense" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=1152199974]
+custom_minimum_size = Vector2(300, 36)
+layout_mode = 2
+
+[node name="Key" type="Label" parent="CenterContainer/VBoxContainer/PlayedDefense" unique_id=1969381913]
+layout_mode = 2
+text = "Played defense"
+
+[node name="Value" type="CheckBox" parent="CenterContainer/VBoxContainer/PlayedDefense" unique_id=524414667]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[connection signal="toggled" from="CenterContainer/VBoxContainer/ActiveHub/RedValue" to="." method="_on_red_hub_toggled"]
+[connection signal="toggled" from="CenterContainer/VBoxContainer/ActiveHub/BlueValue" to="." method="_on_blue_hub_toggled"]
+[connection signal="toggled" from="CenterContainer/VBoxContainer/EnteredFrom/BumpValue" to="." method="_on_entered_from_bump_toggled"]
+[connection signal="toggled" from="CenterContainer/VBoxContainer/EnteredFrom/TrenchValue" to="." method="_on_entered_from_trench_toggled"]
+[connection signal="toggled" from="CenterContainer/VBoxContainer/ExitedFrom/BumpValue" to="." method="_on_exited_from_bump_toggled"]
+[connection signal="toggled" from="CenterContainer/VBoxContainer/ExitedFrom/TrenchValue" to="." method="_on_exited_from_trench_toggled"]
+[connection signal="toggled" from="CenterContainer/VBoxContainer/FueledFrom/OutpostValue" to="." method="_on_fueled_from_outpost_toggled"]
+[connection signal="toggled" from="CenterContainer/VBoxContainer/FueledFrom/DepotValue" to="." method="_on_fueled_from_depot_toggled"]
+[connection signal="toggled" from="CenterContainer/VBoxContainer/FueledFrom/CenterValue" to="." method="_on_fueled_from_center_toggled"]
+[connection signal="toggled" from="CenterContainer/VBoxContainer/Scored/WhileStillValue" to="." method="_on_scored_while_still_toggled"]
+[connection signal="toggled" from="CenterContainer/VBoxContainer/Scored/WhileMovingValue" to="." method="_on_scored_while_moving_toggled"]
+[connection signal="value_changed" from="CenterContainer/VBoxContainer/Scored/PointsValue" to="." method="_on_scored_points_value_changed"]
+[connection signal="toggled" from="CenterContainer/VBoxContainer/Issues/GotStuckValue" to="." method="_on_got_stuck_toggled"]
+[connection signal="toggled" from="CenterContainer/VBoxContainer/Issues/GotUnstuckValue" to="." method="_on_got_unstuck_toggled"]
+[connection signal="toggled" from="CenterContainer/VBoxContainer/PlayedDefense/Value" to="." method="_on_played_defense_toggled"]
