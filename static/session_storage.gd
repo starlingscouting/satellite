@@ -16,7 +16,7 @@ var scouters: Dictionary[String, StarlingScouter] = {}
 
 
 ## Loads data into storage. Returns conflicting data (which is empty if [param conflict_resolution_mode] is not set to [code]PROMPT[/code])
-func from_transfer_dict(data: Dictionary, conflict_resolution_mode: ConflictResolutionMode = ConflictResolutionMode.PROMPT) -> Dictionary[String, Dictionary]:
+func from_transfer_dict(data: Dictionary, conflict_resolution_mode: ConflictResolutionMode = ConflictResolutionMode.PROMPT):
 	assert(data.get("version", 0) == VERSION, "cannot load storage from datatype version " + str(data.get("version", 0)))
 
 	var team_data_array: Array = data.get("teams", [])
@@ -100,6 +100,7 @@ func from_transfer_dict(data: Dictionary, conflict_resolution_mode: ConflictReso
 	validate_storage()
 
 	return {
+		"version": VERSION,
 		"teams": conflicting_teams,
 		"matches": conflicting_matches,
 		"scouting_records": conflicting_scouting_records,

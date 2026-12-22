@@ -1373,7 +1373,7 @@ layout_mode = 2
 theme_override_constants/separation = 8
 
 [node name="ErrorSign" parent="VBoxContainer/Content/Error/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ErrorBar" unique_id=839777971 instance=ExtResource("26_b4sf8")]
-modulate = Color(1, 1, 1, 0.95765644)
+modulate = Color(1, 1, 1, 0.9522703)
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 
@@ -1428,6 +1428,8 @@ metadata/_custom_type_script = "uid://dfumjq3onkbhi"
 [connection signal="direction_selected" from="VBoxContainer/Content/TransferDirection" to="." method="_on_transfer_direction_selected"]
 [connection signal="pressed" from="VBoxContainer/Content/TransferDirection/CenterContainer/VBoxContainer/HBoxContainer/Receive/Button" to="VBoxContainer/Content/TransferDirection" method="_on_from_satellite_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/Content/TransferDirection/CenterContainer/VBoxContainer/HBoxContainer/Send/Button" to="VBoxContainer/Content/TransferDirection" method="_on_to_satellite_button_pressed"]
+[connection signal="transfer_complete" from="VBoxContainer/Content/WifiTransfer" to="." method="_on_wifi_transfer_complete"]
+[connection signal="found_stations" from="VBoxContainer/Content/WifiTransfer/StarlingNetworkTransferManager" to="VBoxContainer/Content/WifiTransfer" method="_on_found_stations"]
 [connection signal="handshake_completed" from="VBoxContainer/Content/WifiTransfer/StarlingNetworkTransferManager" to="VBoxContainer/Content/WifiTransfer" method="_on_handshake_completed"]
 [connection signal="scanning" from="VBoxContainer/Content/WifiTransfer/StarlingNetworkTransferManager" to="VBoxContainer/Content/WifiTransfer" method="_on_scanning"]
 [connection signal="transfer_completed" from="VBoxContainer/Content/WifiTransfer/StarlingNetworkTransferManager" to="VBoxContainer/Content/WifiTransfer" method="_on_transfer_completed"]
@@ -1444,3 +1446,4 @@ metadata/_custom_type_script = "uid://dfumjq3onkbhi"
 [connection signal="pressed" from="VBoxContainer/Content/Error/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Actions/Validate" to="VBoxContainer/Content/Error" method="_on_validate_pressed"]
 [connection signal="pressed" from="VBoxContainer/Content/Error/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Actions/Relaunch" to="VBoxContainer/Content/Error" method="_on_relaunch_pressed"]
 [connection signal="scouting_record_conflict" from="StarlingTransferManager" to="." method="_on_scouting_record_conflict"]
+[connection signal="transfer_complete" from="StarlingTransferManager" to="." method="_on_transfer_complete"]

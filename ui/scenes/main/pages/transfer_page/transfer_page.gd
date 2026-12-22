@@ -136,3 +136,12 @@ func _on_scouting_record_conflict() -> void:
 
 func _on_error_validation_complete() -> void:
 	_on_back_pressed()
+
+
+func _on_wifi_transfer_complete(incoming_data: Dictionary) -> void:
+	transfer_manager.load_incoming_data(incoming_data)
+	page_wifi_transfer.network_transfer_manager.reset()
+
+
+func _on_transfer_complete() -> void:
+	going_back.emit()

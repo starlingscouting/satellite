@@ -59,6 +59,8 @@ func _process(_delta: float) -> void:
 			_listen_for_beacons()
 		
 		State.CONNECTING:
+			if _peer == null:
+				return
 			_peer.poll()
 			var status: StreamPeerTCP.Status = _peer.get_status()
 			if status == StreamPeerTCP.STATUS_CONNECTED:
@@ -68,15 +70,23 @@ func _process(_delta: float) -> void:
 				_fail("TCP connection failed.")
 		
 		State.HANDSHAKING, State.TRANSFERRING:
-			_peer.poll()
-			if _peer.get_status() != StreamPeerTCP.STATUS_CONNECTED:
-				_fail("peer disconnected unexpectedly.")
+			if _peer == null:
 				return
+			_peer.poll()
 			
 			_send_pending_packets()
 			_flush_send_buffer()
 			_read_incoming_packets()
+			if _peer == null:
+				return
 			_check_if_complete()
+			
+			if _peer == null:
+				return
+			
+			if _peer.get_status() != StreamPeerTCP.STATUS_CONNECTED:
+				_fail("peer disconnected unexpectedly.")
+				return
 
 
 func _listen_for_beacons() -> void:
@@ -192,11 +202,13 @@ func _handle_message(msg: Dictionary) -> void:
 			_send_dict({ "type": "confirm" })
 			_check_if_complete()
 		"confirm":
+			print(msg)
 			_got_confirm = true
 			_check_if_complete()
 
 
 func _check_if_complete() -> void:
+	print("checking")
 	if _state != State.TRANSFERRING or _peer == null:
 		return
 	if _got_data and _got_confirm and _send_buffer.is_empty():
@@ -204,6 +216,7 @@ func _check_if_complete() -> void:
 
 
 func _finalize_exchange() -> void:
+	print("who up finalizing it")
 	_state = State.DONE
 	var final_info: Dictionary = _peer_info.duplicate(true)
 	var final_data: Dictionary = _received_data.duplicate(true)

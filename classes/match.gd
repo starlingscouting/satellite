@@ -87,7 +87,6 @@ static func from_transfer_dict(data: Dictionary) -> StarlingMatch:
 		match_obj.blue_alliance = StarlingMatchAlliance.from_transfer_dict(blue_alliance_data)
 	
 	var scouting_records_data: Dictionary = data.get("scouting_records", {})
-	print("keys: ", scouting_records_data.keys())
 
 	if not scouting_records_data.is_empty():
 		for scouting_record_team_number: int in scouting_records_data.keys():
@@ -99,7 +98,6 @@ static func from_transfer_dict(data: Dictionary) -> StarlingMatch:
 				printerr("failed to import scouting record for team ", str(scouting_record_team_number), " in match ", match_obj.match_name)
 				continue
 	
-	print("scouting records: ", str(match_obj.scouting_records.keys().size()))
 	return match_obj
 
 

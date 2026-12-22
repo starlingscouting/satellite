@@ -8,7 +8,7 @@ enum Page {
 	TRANSFERRING,
 }
 
-signal transfer_complete
+signal transfer_complete(received_data: Dictionary)
 
 @export var network_transfer_manager: StarlingNetworkTransferManager
 @export var station_selector_card_scene: PackedScene
@@ -84,4 +84,4 @@ func _on_handshake_completed(_peer_info: Dictionary) -> void:
 
 func _on_transfer_completed(_peer_info: Dictionary, received_data: Dictionary) -> void:
 	StarlingSessionStorage.from_transfer_dict(received_data)
-	transfer_complete.emit()
+	transfer_complete.emit(received_data)
