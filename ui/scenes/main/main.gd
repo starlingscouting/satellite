@@ -13,9 +13,9 @@ enum Page {
 @export var scouter_name_label: Label
 
 @export_group("Pages", "page")
-@export var page_home: Control
-@export var page_scout: Control
-@export var page_teams: Control
+@export var page_home: StarlingUIMainHomePage
+@export var page_scout: StarlingUIMainScoutPage
+@export var page_teams: StarlingUIMainTeamsPage
 @export var page_matches: Control
 @export var page_transfer: Control
 @export var page_settings: Control

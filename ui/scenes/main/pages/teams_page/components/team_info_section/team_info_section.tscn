@@ -1,0 +1,162 @@
+[gd_scene format=3 uid="uid://buo3mouf4jau7"]
+
+[ext_resource type="Script" uid="uid://b0onb6u3gjlvs" path="res://ui/scenes/main/pages/teams_page/components/team_info_section/team_info_section.gd" id="1_d6jn3"]
+[ext_resource type="Texture2D" uid="uid://yxf2j8bepn1d" path="res://ui/common/assets/icons/team.svg" id="2_nqwti"]
+[ext_resource type="Texture2D" uid="uid://ckwtwa8i5bmdp" path="res://ui/common/assets/icons/hashtag.svg" id="3_nqwti"]
+[ext_resource type="Texture2D" uid="uid://dspfhakj4v1wd" path="res://ui/common/assets/icons/home_location.svg" id="3_qw6he"]
+[ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="4_bicdv"]
+[ext_resource type="Texture2D" uid="uid://41tieleure4e" path="res://ui/common/assets/icons/edit.svg" id="5_oythf"]
+[ext_resource type="PackedScene" uid="uid://vq3ekfhr62aw" path="res://ui/scenes/main/pages/teams_page/components/team_match_board/team_match_board.tscn" id="6_4ejp0"]
+[ext_resource type="PackedScene" uid="uid://cmr4csbi6wcot" path="res://ui/scenes/main/pages/teams_page/components/team_notes_board/team_notes_board.tscn" id="7_t438o"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_loao6"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+bg_color = Color(0.2, 0.2, 0.2, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="FontVariation" id="FontVariation_cxjfg"]
+variation_transform = Transform2D(1, 0.22, 0, 1, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_747pc"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dc7e2"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.0627451, 0.0627451, 0.0627451, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4renc"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.21960784, 0.21960784, 0.21960784, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="TeamInfoSection" type="MarginContainer" unique_id=697255352 node_paths=PackedStringArray("team_icon_texturerect", "team_name_label", "team_number_label", "team_location_label", "team_match_board", "team_notes_board")]
+custom_minimum_size = Vector2(820, 529)
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+script = ExtResource("1_d6jn3")
+team_icon_texturerect = NodePath("VBoxContainer/TeamInfoCard/HBoxContainer/TeamIcon")
+team_name_label = NodePath("VBoxContainer/TeamInfoCard/HBoxContainer/VBoxContainer/TeamName")
+team_number_label = NodePath("VBoxContainer/TeamInfoCard/HBoxContainer/VBoxContainer/HBoxContainer/TeamNumber")
+team_location_label = NodePath("VBoxContainer/TeamInfoCard/HBoxContainer/VBoxContainer/HBoxContainer/TeamLocation")
+team_match_board = NodePath("VBoxContainer/HBoxContainer/TeamMatchBoard")
+team_notes_board = NodePath("VBoxContainer/HBoxContainer/VBoxContainer/TeamNotesBoard")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=197212748]
+layout_mode = 2
+
+[node name="TeamInfoCard" type="PanelContainer" parent="VBoxContainer" unique_id=1186483648]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_loao6")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/TeamInfoCard" unique_id=223735938]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TeamIcon" type="TextureRect" parent="VBoxContainer/TeamInfoCard/HBoxContainer" unique_id=1360020273]
+custom_minimum_size = Vector2(48, 48)
+custom_maximum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("2_nqwti")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/TeamInfoCard/HBoxContainer" unique_id=262098283]
+layout_mode = 2
+alignment = 1
+
+[node name="TeamName" type="Label" parent="VBoxContainer/TeamInfoCard/HBoxContainer/VBoxContainer" unique_id=220431606]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Team Name"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/TeamInfoCard/HBoxContainer/VBoxContainer" unique_id=2123698973]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TeamNumberIcon" type="TextureRect" parent="VBoxContainer/TeamInfoCard/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=2055277618]
+custom_minimum_size = Vector2(24, 24)
+custom_maximum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("3_nqwti")
+
+[node name="TeamNumber" type="Label" parent="VBoxContainer/TeamInfoCard/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=86597996]
+layout_mode = 2
+text = "####"
+
+[node name="TeamLocationIcon" type="TextureRect" parent="VBoxContainer/TeamInfoCard/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1824916373]
+custom_minimum_size = Vector2(24, 24)
+custom_maximum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("3_qw6he")
+
+[node name="TeamLocation" type="Label" parent="VBoxContainer/TeamInfoCard/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=270845190]
+layout_mode = 2
+text = "Team location"
+
+[node name="EditSection" type="HBoxContainer" parent="VBoxContainer" unique_id=736339750]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="VBoxContainer/EditSection" unique_id=1855383441]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.33333334)
+theme_override_fonts/font = SubResource("FontVariation_cxjfg")
+theme_override_font_sizes/font_size = 12
+text = "Incorrect information?"
+
+[node name="Button" type="Button" parent="VBoxContainer/EditSection" unique_id=1889337687]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+theme = ExtResource("4_bicdv")
+theme_override_styles/normal = SubResource("StyleBoxFlat_747pc")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dc7e2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4renc")
+icon = ExtResource("5_oythf")
+icon_alignment = 1
+expand_icon = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=598901774]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="TeamMatchBoard" parent="VBoxContainer/HBoxContainer" unique_id=608722798 instance=ExtResource("6_4ejp0")]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=154583019]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TeamNotesBoard" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=920150737 instance=ExtResource("7_t438o")]
+layout_mode = 2

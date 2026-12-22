@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://bmnurhsch2i04"]
+
+[ext_resource type="Script" uid="uid://dhrkcud0kf653" path="res://ui/scenes/main/pages/teams_page/components/team_note_scouter_card/team_note_scouter_card.gd" id="1_c2bwv"]
+[ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="2_5xw38"]
+[ext_resource type="Texture2D" uid="uid://ka3j2paes3i0" path="res://ui/common/assets/icons/person.svg" id="3_0ycvj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gms50"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jxaab"]
+bg_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5hf21"]
+bg_color = Color(0.0627451, 0.0627451, 0.0627451, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rqeur"]
+bg_color = Color(0.21960784, 0.21960784, 0.21960784, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="ScouterCard" type="PanelContainer" unique_id=354542710 node_paths=PackedStringArray("scouter_icon_texturerect", "scouter_name_label", "note_length_label")]
+custom_minimum_size = Vector2(0, 60)
+theme_override_styles/panel = SubResource("StyleBoxEmpty_gms50")
+script = ExtResource("1_c2bwv")
+scouter_icon_texturerect = NodePath("MarginContainer/HBoxContainer/ScouterIcon")
+scouter_name_label = NodePath("MarginContainer/HBoxContainer/VBoxContainer/ScouterName")
+note_length_label = NodePath("MarginContainer/HBoxContainer/VBoxContainer/NoteLength")
+
+[node name="Button" type="Button" parent="." unique_id=1676459719]
+layout_mode = 2
+theme = ExtResource("2_5xw38")
+theme_override_styles/normal = SubResource("StyleBoxFlat_jxaab")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5hf21")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rqeur")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=771527470]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=642321092]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="ScouterIcon" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=268066408]
+custom_minimum_size = Vector2(40, 40)
+custom_maximum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_0ycvj")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1206911094]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="ScouterName" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=363000512]
+layout_mode = 2
+text = "Scouter Name"
+horizontal_alignment = 1
+
+[node name="NoteLength" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1126167861]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "Note length: #"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

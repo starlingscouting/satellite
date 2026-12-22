@@ -1,0 +1,164 @@
+[gd_scene format=3 uid="uid://dq4yflmcld6oj"]
+
+[ext_resource type="Script" uid="uid://cbgt656ikj3aa" path="res://ui/scenes/main/pages/teams_page/teams_page.gd" id="1_r2575"]
+[ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="2_e7xxj"]
+[ext_resource type="Texture2D" uid="uid://7upsyduy0f5t" path="res://ui/common/assets/icons/back.svg" id="3_81mfs"]
+[ext_resource type="Texture2D" uid="uid://ccafkyiybqydp" path="res://ui/common/assets/icons/add.svg" id="4_j5sd5"]
+[ext_resource type="PackedScene" uid="uid://buo3mouf4jau7" path="res://ui/scenes/main/pages/teams_page/components/team_info_section/team_info_section.tscn" id="5_gk1p0"]
+[ext_resource type="PackedScene" uid="uid://djpaoaa002j15" path="res://ui/common/components/team_selector_card/team_selector_card.tscn" id="5_j5sd5"]
+[ext_resource type="PackedScene" uid="uid://dg0qpvlfby7ev" path="res://ui/common/components/create_team_window/create_team_window.tscn" id="7_uugtr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fxl4m"]
+bg_color = Color(0.09411765, 0.09411765, 0.09411765, 0.78431374)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b72ry"]
+bg_color = Color(0.14117648, 0.14117648, 0.14117648, 0.78431374)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uugtr"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5kaa8"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.0627451, 0.0627451, 0.0627451, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1xxj1"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.21960784, 0.21960784, 0.21960784, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_16gl3"]
+bg_color = Color(0.14117648, 0.14117648, 0.14117648, 0.78431374)
+corner_radius_bottom_left = 8
+
+[node name="TeamsPage" type="PanelContainer" unique_id=2047493851 node_paths=PackedStringArray("teams_list", "team_info_section")]
+custom_minimum_size = Vector2(1120, 577)
+offset_right = 1120.0
+offset_bottom = 577.0
+size_flags_vertical = 3
+offset_transform_enabled = true
+theme_override_styles/panel = SubResource("StyleBoxFlat_fxl4m")
+script = ExtResource("1_r2575")
+teams_list = NodePath("VBoxContainer/Content/HBoxContainer/TeamsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer")
+team_selector_card_scene = ExtResource("5_j5sd5")
+team_info_section = NodePath("VBoxContainer/Content/HBoxContainer/TeamInfoSection")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1456299686]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="PanelBar" type="PanelContainer" parent="VBoxContainer" unique_id=759117069]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_b72ry")
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/PanelBar" unique_id=1600349329]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelBar/MarginContainer" unique_id=313744654]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Back" type="Button" parent="VBoxContainer/PanelBar/MarginContainer/HBoxContainer" unique_id=116214288]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+theme = ExtResource("2_e7xxj")
+theme_override_styles/normal = SubResource("StyleBoxFlat_uugtr")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5kaa8")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1xxj1")
+icon = ExtResource("3_81mfs")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Label" type="Label" parent="VBoxContainer/PanelBar/MarginContainer/HBoxContainer" unique_id=1993838183]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Teams"
+
+[node name="Create" type="Button" parent="VBoxContainer/PanelBar/MarginContainer/HBoxContainer" unique_id=258726747]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 10
+theme = ExtResource("2_e7xxj")
+theme_override_styles/normal = SubResource("StyleBoxFlat_uugtr")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5kaa8")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1xxj1")
+icon = ExtResource("4_j5sd5")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Content" type="MarginContainer" parent="VBoxContainer" unique_id=571121686]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Content" unique_id=2114029259]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TeamsPanel" type="PanelContainer" parent="VBoxContainer/Content/HBoxContainer" unique_id=491670822]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_16gl3")
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/Content/HBoxContainer/TeamsPanel" unique_id=1811917134]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/HBoxContainer/TeamsPanel/MarginContainer" unique_id=883599103]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/Content/HBoxContainer/TeamsPanel/MarginContainer/VBoxContainer" unique_id=1501672805]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Content/HBoxContainer/TeamsPanel/MarginContainer/VBoxContainer/ScrollContainer" unique_id=1353310830]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="TeamSelectorCard" parent="VBoxContainer/Content/HBoxContainer/TeamsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=87320314 instance=ExtResource("5_j5sd5")]
+layout_mode = 2
+
+[node name="TeamInfoSection" parent="VBoxContainer/Content/HBoxContainer" unique_id=697255352 instance=ExtResource("5_gk1p0")]
+layout_mode = 2
+
+[node name="CreateTeamWindow" parent="." unique_id=759358866 instance=ExtResource("7_uugtr")]
+
+[connection signal="pressed" from="VBoxContainer/PanelBar/MarginContainer/HBoxContainer/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="VBoxContainer/PanelBar/MarginContainer/HBoxContainer/Create" to="CreateTeamWindow" method="popup_centered"]
+[connection signal="team_created" from="CreateTeamWindow" to="." method="_on_create_team_window_team_created"]

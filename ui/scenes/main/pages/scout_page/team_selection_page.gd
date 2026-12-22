@@ -17,6 +17,7 @@ func populate_list(match_obj: StarlingMatch) -> void:
 		var team: StarlingTeam = StarlingSessionStorage.teams.get(team_num)
 		var team_card: StarlingUITeamSelectorCard = team_selector_card_scene.instantiate()
 		team_card.set_data(team)
+		team_card.pressed.connect(_on_team_selected.bind(team))
 		team_list.add_child(team_card)
 	
 	for team_num: int in match_obj.blue_alliance.teams:
@@ -25,8 +26,10 @@ func populate_list(match_obj: StarlingMatch) -> void:
 		var team: StarlingTeam = StarlingSessionStorage.teams.get(team_num)
 		var team_card: StarlingUITeamSelectorCard = team_selector_card_scene.instantiate()
 		team_card.set_data(team)
+		team_card.pressed.connect(_on_team_selected.bind(team))
 		team_list.add_child(team_card)
 
 
 func _on_team_selected(team: StarlingTeam) -> void:
+	print("team ", team.team_number, " selected")
 	team_selected.emit(team)
