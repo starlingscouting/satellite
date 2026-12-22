@@ -9,7 +9,7 @@
 
 [node name="RebuiltScoutingDataViewerWindow" type="Window" unique_id=1189127114 node_paths=PackedStringArray("page_label", "previous_button", "next_button", "start_page", "auto_page", "teleop_page_1", "teleop_page_2", "teleop_page_3", "teleop_page_4", "teleop_page_5", "teleop_page_6", "end_page", "notes_page")]
 oversampling_override = 1.0
-title = "Scouting record viewer (REBUILT) - Starling Station"
+title = "Scouting record viewer (REBUILT) - Starling Satellite"
 initial_position = 1
 size = Vector2i(800, 450)
 visible = false
