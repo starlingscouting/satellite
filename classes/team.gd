@@ -1,13 +1,13 @@
 class_name StarlingTeam
 extends RefCounted
 
-const VERSION: int = 2
+const VERSION: int = 3
 
 var team_number: int = 0
 var team_name: String = ""
 var location: String = ""
 var avatar_image: Image
-var notes: Array[StarlingTeamNote] = []
+var notes: Dictionary[String, StarlingTeamNote] = {}
 
 
 static func from_tba_dict(simple_data: Dictionary) -> StarlingTeam:
@@ -41,30 +41,28 @@ static func from_transfer_dict(data: Dictionary) -> StarlingTeam:
 	if avatar_image_data:
 		team.avatar_image = Image.new()
 		team.avatar_image.load_webp_from_buffer(avatar_image_data)
-
-
+	
 	for note_data in data.get("notes", []):
 		var note: StarlingTeamNote = StarlingTeamNote.from_transfer_dict(note_data)
 		if note != null:
-			team.notes.append(note)
-
-
+			team.notes.set(note.uuid, note)
+	
 	return team
 
 func to_transfer_dict() -> Dictionary:
 	var note_data_array: Array = []
-
-	for note in notes:
+	
+	for note: StarlingTeamNote in notes.values():
 		note_data_array.append(note.to_transfer_dict())
 	
 	var avatar_image_data: PackedByteArray
-
+	
 	if avatar_image:
 		var image: Image = avatar_image.duplicate()
 		if image.get_width() > 256 or image.get_height() > 256:
 			image.resize(256, 256, Image.INTERPOLATE_LANCZOS)
 		avatar_image_data = avatar_image.save_webp_to_buffer(false, 0.85)
-
+	
 	return {
 		"version": VERSION,
 		"team_number": team_number,
@@ -87,14 +85,15 @@ func validate_team() -> bool:
 	if team_name.is_empty():
 		push_warning("team number " + str(team_number) + " does not have a name. a default has been set.")
 		team_name = "Team " + str(team_number)	
-
-	notes = notes.filter(func(note: StarlingTeamNote) -> bool:
-		return (
-			note != null
-			and not note.author.is_empty()
-			and StarlingSessionStorage.scouters.has(note.author)
-			and note.team_number == team_number
-		)
-	)
-
+	
+	for note_uuid: String in notes.keys():
+		var note: StarlingTeamNote = notes[note_uuid]
+		if (
+			note == null
+			or note.author.is_empty()
+			or not StarlingSessionStorage.scouters_has(note.author)
+			or note.team_number != team_number
+		):
+			notes.erase(note_uuid)
+	
 	return true
