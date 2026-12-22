@@ -86,3 +86,4 @@ layout_mode = 2
 [connection signal="going_to_scout" from="MarginContainer/HomePage" to="." method="_on_home_going_to_scout"]
 [connection signal="going_to_teams" from="MarginContainer/HomePage" to="." method="_on_home_going_to_teams"]
 [connection signal="going_to_transfer" from="MarginContainer/HomePage" to="." method="_on_home_going_to_transfer"]
+[connection signal="going_back" from="MarginContainer/ScoutPage" to="." method="_on_scout_going_back"]

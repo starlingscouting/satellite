@@ -31,13 +31,8 @@ var teleop_data: StarlingScoutingDataRebuilt.StarlingScoutingDataRebuiltTeleop
 func start_scouting(scouting_data: StarlingScoutingDataRebuilt, shift: int) -> void:
 	teleop_data = scouting_data.teleop_data[shift]
 	
-	match teleop_data.active_hub:
-		StarlingEnums.AllianceColor.RED:
-			active_hub_red_button.button_pressed = true
-			active_hub_blue_button.button_pressed = false
-		StarlingEnums.AllianceColor.BLUE:
-			active_hub_red_button.button_pressed = false
-			active_hub_blue_button.button_pressed = true
+	active_hub_red_button.button_pressed = teleop_data.red_hub_active
+	active_hub_blue_button.button_pressed = teleop_data.blue_hub_active
 	
 	entered_from_bump_button.button_pressed = teleop_data.entered_center_through_bump
 	entered_from_trench_button.button_pressed = teleop_data.entered_center_through_trench

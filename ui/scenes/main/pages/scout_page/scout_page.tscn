@@ -89,12 +89,14 @@ bg_color = Color(0.2734375, 0.2734375, 0.2734375, 1)
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[node name="ScoutPage" type="PanelContainer" unique_id=613655193 node_paths=PackedStringArray("page_match_selection", "page_team_selection")]
+[node name="ScoutPage" type="PanelContainer" unique_id=613655193 node_paths=PackedStringArray("back_button", "page_match_selection", "page_team_selection", "page_scouting")]
 custom_minimum_size = Vector2(1120, 577)
 theme_override_styles/panel = SubResource("StyleBoxFlat_mdgmr")
 script = ExtResource("1_5lbun")
+back_button = NodePath("VBoxContainer/PanelBar/MarginContainer/HBoxContainer/Back")
 page_match_selection = NodePath("VBoxContainer/Content/MatchSelection")
 page_team_selection = NodePath("VBoxContainer/Content/TeamSelection")
+page_scouting = NodePath("VBoxContainer/Content/Scouting")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=380389261]
 layout_mode = 2
@@ -228,7 +230,7 @@ size_flags_horizontal = 3
 [node name="TeamSelectorCard" parent="VBoxContainer/Content/TeamSelection/VBoxContainer/ScrollContainer/TeamList" unique_id=87320314 instance=ExtResource("8_dp18b")]
 layout_mode = 2
 
-[node name="Scouting" type="Control" parent="VBoxContainer/Content" unique_id=1016560432 node_paths=PackedStringArray("page_start", "page_auton", "page_teleop_root", "page_end")]
+[node name="Scouting" type="Control" parent="VBoxContainer/Content" unique_id=1016560432 node_paths=PackedStringArray("tab_container", "page_start", "page_auton", "page_teleop_root", "page_end")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -236,6 +238,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("10_igebw")
+tab_container = NodePath("TabContainer")
 page_start = NodePath("TabContainer/Start")
 page_auton = NodePath("TabContainer/Auton")
 page_teleop_root = NodePath("TabContainer/Teleop")

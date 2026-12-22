@@ -70,6 +70,10 @@ func _on_home_going_to_transfer() -> void:
 	page_transfer.start_transfer()
 
 
+func _on_scout_going_back() -> void:
+	_switch_to_page(Page.HOME)
+
+
 func _on_teams_going_back() -> void:
 	_switch_to_page(Page.HOME)
 
