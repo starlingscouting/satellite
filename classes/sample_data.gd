@@ -29,7 +29,7 @@ static func load_sample_data() -> void:
 			team_note.author = scouter_uuid
 			team_note.team_number = sample_team_numbers[i]
 			team_note.note_content = "This is a sample note."
-			team.notes.append(team_note)
+			team.notes.set(team_note.uuid, team_note)
 
 	for i: int in 30:
 		var match_obj: StarlingMatch = StarlingMatch.new()

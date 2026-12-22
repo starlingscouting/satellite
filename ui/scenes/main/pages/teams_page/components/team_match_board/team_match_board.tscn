@@ -11,10 +11,12 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[node name="TeamMatchBoard" type="PanelContainer" unique_id=608722798 node_paths=PackedStringArray("rebuilt_scouting_data_viewer_window")]
+[node name="TeamMatchBoard" type="PanelContainer" unique_id=608722798 node_paths=PackedStringArray("match_list", "rebuilt_scouting_data_viewer_window")]
 custom_minimum_size = Vector2(300, 381)
 theme_override_styles/panel = SubResource("StyleBoxFlat_gms50")
 script = ExtResource("1_yjxnf")
+match_list = NodePath("MarginContainer/ScrollContainer/VBoxContainer")
+match_selector_card_scene = ExtResource("2_hx8up")
 rebuilt_scouting_data_viewer_window = NodePath("RebuiltScoutingDataViewerWindow")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1291434890]

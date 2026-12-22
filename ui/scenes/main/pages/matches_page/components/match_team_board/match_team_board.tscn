@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://c66pg55c2sx35"]
+
+[ext_resource type="Script" uid="uid://ci0gtg3h0tk0g" path="res://ui/scenes/main/pages/matches_page/components/match_team_board/match_team_board.gd" id="1_1bal1"]
+[ext_resource type="PackedScene" uid="uid://q2nh6n30e7be" path="res://ui/scenes/main/pages/matches_page/components/match_team_card/match_team_card.tscn" id="2_oq14j"]
+[ext_resource type="PackedScene" uid="uid://dsojt2salvfrd" path="res://ui/common/components/rebuilt_scouting_data_viewer/rebuilt_scouting_data_viewer_window.tscn" id="3_epah0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gms50"]
+bg_color = Color(0.14117648, 0.14117648, 0.14117648, 0.78431374)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="MatchTeamBoard" type="PanelContainer" unique_id=608722798 node_paths=PackedStringArray("match_team_card_list", "rebuilt_scouting_data_viewer_window")]
+custom_minimum_size = Vector2(300, 381)
+theme_override_styles/panel = SubResource("StyleBoxFlat_gms50")
+script = ExtResource("1_1bal1")
+match_team_card_list = NodePath("MarginContainer/ScrollContainer/VBoxContainer")
+match_team_card_scene = ExtResource("2_oq14j")
+rebuilt_scouting_data_viewer_window = NodePath("RebuiltScoutingDataViewerWindow")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1291434890]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer" unique_id=1405499012]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/ScrollContainer" unique_id=2047460668]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="MatchTeamCard" parent="MarginContainer/ScrollContainer/VBoxContainer" unique_id=87320314 instance=ExtResource("2_oq14j")]
+layout_mode = 2
+
+[node name="RebuiltScoutingDataViewerWindow" parent="." unique_id=1189127114 instance=ExtResource("3_epah0")]

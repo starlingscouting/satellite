@@ -224,10 +224,6 @@ layout_mode = 1
 [node name="Teleop6" parent="MarginContainer/VBoxContainer/Content" unique_id=1559629716 instance=ExtResource("4_mlh07")]
 visible = false
 layout_mode = 1
-offset_left = -212.5
-offset_top = -136.0
-offset_right = 212.5
-offset_bottom = 136.0
 
 [node name="End" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Content" unique_id=211620850 node_paths=PackedStringArray("final_climb_level_spinbox", "fouls_spinbox")]
 visible = false

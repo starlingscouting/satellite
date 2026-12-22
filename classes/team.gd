@@ -91,7 +91,7 @@ func validate_team() -> bool:
 		if (
 			note == null
 			or note.author.is_empty()
-			or not StarlingSessionStorage.scouters_has(note.author)
+			or not StarlingSessionStorage.scouters.has(note.author)
 			or note.team_number != team_number
 		):
 			notes.erase(note_uuid)

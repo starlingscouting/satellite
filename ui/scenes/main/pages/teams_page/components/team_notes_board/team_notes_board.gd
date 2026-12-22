@@ -65,6 +65,6 @@ func _on_new_note_pressed() -> void:
 	note.author = StarlingSessionConfig.active_scouter.uuid
 	note.team_number = team.team_number
 	
-	team.notes.append(note)
+	team.notes.set(note.uuid, note)
 	
 	_on_note_pressed(note, true)
