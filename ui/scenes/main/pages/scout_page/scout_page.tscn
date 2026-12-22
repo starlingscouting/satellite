@@ -258,7 +258,7 @@ theme_override_styles/tab_unselected = SubResource("StyleBoxFlat_gsn4j")
 theme_override_styles/tab_hovered = SubResource("StyleBoxFlat_b5im7")
 theme_override_styles/tab_selected = SubResource("StyleBoxFlat_tdgui")
 tab_sizing = 3
-current_tab = 3
+current_tab = 2
 
 [node name="Start" type="Control" parent="VBoxContainer/Content/Scouting/TabContainer" unique_id=844880209 node_paths=PackedStringArray("driver_station_spinbox")]
 visible = false
@@ -362,7 +362,7 @@ text = "Scored"
 [node name="ScoreValue" type="SpinBox" parent="VBoxContainer/Content/Scouting/TabContainer/Auton/CenterContainer/VBoxContainer/Scored" unique_id=844012786]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
-size_flags_horizontal = 8
+size_flags_horizontal = 10
 size_flags_vertical = 4
 rounded = true
 suffix = "points"
@@ -370,6 +370,7 @@ suffix = "points"
 [node name="ClimbLevel" type="HBoxContainer" parent="VBoxContainer/Content/Scouting/TabContainer/Auton/CenterContainer/VBoxContainer" unique_id=128215891]
 custom_minimum_size = Vector2(300, 36)
 layout_mode = 2
+theme_override_constants/separation = 8
 
 [node name="Key" type="Label" parent="VBoxContainer/Content/Scouting/TabContainer/Auton/CenterContainer/VBoxContainer/ClimbLevel" unique_id=512368223]
 layout_mode = 2
@@ -390,7 +391,6 @@ layout_mode = 2
 text = "Level #"
 
 [node name="Teleop" type="Control" parent="VBoxContainer/Content/Scouting/TabContainer" unique_id=736192400 node_paths=PackedStringArray("tab_container", "teleop_page_1", "teleop_page_2", "teleop_page_3", "teleop_page_4", "teleop_page_5", "teleop_page_6")]
-visible = false
 layout_mode = 2
 script = ExtResource("12_gsn4j")
 tab_container = NodePath("TabContainer")
@@ -445,12 +445,14 @@ visible = false
 layout_mode = 2
 metadata/_tab_index = 5
 
-[node name="End" type="Control" parent="VBoxContainer/Content/Scouting/TabContainer" unique_id=977310179 node_paths=PackedStringArray("fouls_spinbox", "climb_level_slider", "climb_level_label")]
+[node name="End" type="Control" parent="VBoxContainer/Content/Scouting/TabContainer" unique_id=977310179 node_paths=PackedStringArray("fouls_spinbox", "climb_level_slider", "climb_level_label", "notes_edit")]
+visible = false
 layout_mode = 2
 script = ExtResource("15_oy8lf")
 fouls_spinbox = NodePath("CenterContainer/VBoxContainer/Fouls/Value")
 climb_level_slider = NodePath("CenterContainer/VBoxContainer/ClimbLevel/Value")
 climb_level_label = NodePath("CenterContainer/VBoxContainer/ClimbLevel/ValueDisplay")
+notes_edit = NodePath("CenterContainer/VBoxContainer/Notes")
 metadata/_tab_index = 3
 
 [node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/Content/Scouting/TabContainer/End" unique_id=982980198]
@@ -483,6 +485,7 @@ allow_greater = true
 [node name="ClimbLevel" type="HBoxContainer" parent="VBoxContainer/Content/Scouting/TabContainer/End/CenterContainer/VBoxContainer" unique_id=1303952210]
 custom_minimum_size = Vector2(300, 36)
 layout_mode = 2
+theme_override_constants/separation = 8
 
 [node name="Key" type="Label" parent="VBoxContainer/Content/Scouting/TabContainer/End/CenterContainer/VBoxContainer/ClimbLevel" unique_id=1001860938]
 layout_mode = 2
@@ -501,6 +504,15 @@ ticks_on_borders = true
 [node name="ValueDisplay" type="Label" parent="VBoxContainer/Content/Scouting/TabContainer/End/CenterContainer/VBoxContainer/ClimbLevel" unique_id=2017665427]
 layout_mode = 2
 text = "Level #"
+
+[node name="Label" type="Label" parent="VBoxContainer/Content/Scouting/TabContainer/End/CenterContainer/VBoxContainer" unique_id=1952092565]
+layout_mode = 2
+text = "Notes"
+
+[node name="Notes" type="TextEdit" parent="VBoxContainer/Content/Scouting/TabContainer/End/CenterContainer/VBoxContainer" unique_id=1268290669]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+placeholder_text = "Enter notes here"
 
 [node name="HSeparator" type="HSeparator" parent="VBoxContainer/Content/Scouting/TabContainer/End/CenterContainer/VBoxContainer" unique_id=237747238]
 layout_mode = 2
@@ -526,4 +538,5 @@ text = "Finish scouting"
 [connection signal="finish_scouting" from="VBoxContainer/Content/Scouting/TabContainer/End" to="." method="_on_finish_scouting"]
 [connection signal="value_changed" from="VBoxContainer/Content/Scouting/TabContainer/End/CenterContainer/VBoxContainer/Fouls/Value" to="VBoxContainer/Content/Scouting/TabContainer/End" method="_on_fouls_changed"]
 [connection signal="drag_ended" from="VBoxContainer/Content/Scouting/TabContainer/End/CenterContainer/VBoxContainer/ClimbLevel/Value" to="VBoxContainer/Content/Scouting/TabContainer/End" method="_on_climb_level_changed"]
+[connection signal="text_changed" from="VBoxContainer/Content/Scouting/TabContainer/End/CenterContainer/VBoxContainer/Notes" to="VBoxContainer/Content/Scouting" method="_on_notes_text_changed"]
 [connection signal="pressed" from="VBoxContainer/Content/Scouting/TabContainer/End/CenterContainer/VBoxContainer/Finish" to="VBoxContainer/Content/Scouting/TabContainer/End" method="_on_finish_pressed"]

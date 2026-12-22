@@ -29,3 +29,7 @@ func start_scouting(scouting_match: StarlingMatch, scouting_team: StarlingTeam) 
 	page_end.start_scouting(rebuilt_scouting_data)
 	
 	tab_container.current_tab = 0
+
+
+func _on_notes_text_changed() -> void:
+	scouting_record.notes = page_end.notes_content

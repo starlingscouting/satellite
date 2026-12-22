@@ -6,8 +6,13 @@ signal finish_scouting
 @export var fouls_spinbox: SpinBox
 @export var climb_level_slider: HSlider
 @export var climb_level_label: Label
+@export var notes_edit: TextEdit
 
 var scouting_data: StarlingScoutingDataRebuilt
+
+var notes_content: String:
+	get:
+		return notes_edit.text
 
 
 func start_scouting(new_scouting_data: StarlingScoutingDataRebuilt) -> void:
