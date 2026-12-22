@@ -15,6 +15,8 @@ var updated_timestamp: float
 
 
 func _init() -> void:
+	uuid = StarlingUUID.v4()
+	
 	var now: float = Time.get_unix_time_from_system()
 	
 	created_timestamp = now
