@@ -1,7 +1,7 @@
 class_name StarlingScoutingDataRebuilt
 extends StarlingScoutingData
 
-const VERSION: int = 1
+const VERSION: int = 2
 
 var auton_data: StarlingScoutingDataRebuiltAuto = StarlingScoutingDataRebuiltAuto.new()
 var teleop_data: Dictionary[int, StarlingScoutingDataRebuiltTeleop] = {
@@ -10,6 +10,7 @@ var teleop_data: Dictionary[int, StarlingScoutingDataRebuiltTeleop] = {
 	3: StarlingScoutingDataRebuiltTeleop.new(),
 	4: StarlingScoutingDataRebuiltTeleop.new(),
 	5: StarlingScoutingDataRebuiltTeleop.new(),
+	6: StarlingScoutingDataRebuiltTeleop.new(),
 }
 
 var driver_station: int = 1

@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://cxvolesrobrdl" path="res://ui/common/components/rebuilt_scouting_data_viewer/pages/end_page.gd" id="5_mlh07"]
 [ext_resource type="Script" uid="uid://dqkhsxsnllmhk" path="res://ui/common/components/rebuilt_scouting_data_viewer/pages/notes_page.gd" id="6_gkgfv"]
 
-[node name="RebuiltScoutingDataViewerWindow" type="Window" unique_id=1189127114 node_paths=PackedStringArray("page_label", "previous_button", "next_button", "start_page", "auto_page", "teleop_page_1", "teleop_page_2", "teleop_page_3", "teleop_page_4", "teleop_page_5", "end_page", "notes_page")]
+[node name="RebuiltScoutingDataViewerWindow" type="Window" unique_id=1189127114 node_paths=PackedStringArray("page_label", "previous_button", "next_button", "start_page", "auto_page", "teleop_page_1", "teleop_page_2", "teleop_page_3", "teleop_page_4", "teleop_page_5", "teleop_page_6", "end_page", "notes_page")]
 oversampling_override = 1.0
 title = "Scouting record viewer (REBUILT) - Starling Station"
 initial_position = 1
@@ -27,6 +27,7 @@ teleop_page_2 = NodePath("MarginContainer/VBoxContainer/Content/Teleop2")
 teleop_page_3 = NodePath("MarginContainer/VBoxContainer/Content/Teleop3")
 teleop_page_4 = NodePath("MarginContainer/VBoxContainer/Content/Teleop4")
 teleop_page_5 = NodePath("MarginContainer/VBoxContainer/Content/Teleop5")
+teleop_page_6 = NodePath("MarginContainer/VBoxContainer/Content/Teleop6")
 end_page = NodePath("MarginContainer/VBoxContainer/Content/End")
 notes_page = NodePath("MarginContainer/VBoxContainer/Content/Notes")
 
@@ -219,6 +220,14 @@ layout_mode = 1
 [node name="Teleop5" parent="MarginContainer/VBoxContainer/Content" unique_id=1195835343 instance=ExtResource("4_mlh07")]
 visible = false
 layout_mode = 1
+
+[node name="Teleop6" parent="MarginContainer/VBoxContainer/Content" unique_id=1559629716 instance=ExtResource("4_mlh07")]
+visible = false
+layout_mode = 1
+offset_left = -212.5
+offset_top = -136.0
+offset_right = 212.5
+offset_bottom = 136.0
 
 [node name="End" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Content" unique_id=211620850 node_paths=PackedStringArray("final_climb_level_spinbox", "fouls_spinbox")]
 visible = false

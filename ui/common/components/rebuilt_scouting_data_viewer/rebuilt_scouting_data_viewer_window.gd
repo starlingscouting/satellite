@@ -9,6 +9,7 @@ enum Page {
 	TELEOP_3,
 	TELEOP_4,
 	TELEOP_5,
+	TELEOP_6,
 	END,
 	NOTES,
 }
@@ -24,6 +25,7 @@ enum Page {
 @export var teleop_page_3: StarlingRebuiltScoutingDataViewerTeleopPage
 @export var teleop_page_4: StarlingRebuiltScoutingDataViewerTeleopPage
 @export var teleop_page_5: StarlingRebuiltScoutingDataViewerTeleopPage
+@export var teleop_page_6: StarlingRebuiltScoutingDataViewerTeleopPage
 @export var end_page: StarlingRebuiltScoutingDataViewerEndPage
 @export var notes_page: StarlingRebuiltScoutingDataViewerNotesPage
 
@@ -37,6 +39,7 @@ var current_page: Page = Page.START
 	Page.TELEOP_3: teleop_page_3,
 	Page.TELEOP_4: teleop_page_4,
 	Page.TELEOP_5: teleop_page_5,
+	Page.TELEOP_6: teleop_page_6,
 	Page.END: end_page,
 	Page.NOTES: notes_page,
 }
@@ -59,6 +62,7 @@ func set_data(scouting_record: StarlingScoutingRecord) -> void:
 	teleop_page_3.set_data(scouting_record.scouting_data, 3)
 	teleop_page_4.set_data(scouting_record.scouting_data, 4)
 	teleop_page_5.set_data(scouting_record.scouting_data, 5)
+	teleop_page_6.set_data(scouting_record.scouting_data, 6)
 	end_page.set_data(scouting_record.scouting_data)
 	notes_page.set_data(scouting_record)
 	_switch_to_page(Page.START)
