@@ -31,7 +31,7 @@ func populate_list(new_team: StarlingTeam) -> void:
 	for child: Node in scouter_selector_list.get_children():
 		child.queue_free()
 	
-	for note: StarlingTeamNote in team.notes:
+	for note: StarlingTeamNote in team.notes.values():
 		var card_instance: StarlingUITeamNoteScouterCard = scouter_selector_card.instantiate()
 		card_instance.set_data(note)
 		card_instance.pressed.connect(_on_note_pressed.bind(
