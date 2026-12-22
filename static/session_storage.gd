@@ -51,9 +51,9 @@ func from_transfer_dict(data: Dictionary, conflict_resolution_mode: ConflictReso
 						conflicting_teams.set(existing_team, team)
 						continue
 				
-				for note: StarlingTeamNote in team.notes:
+				for note: StarlingTeamNote in team.notes.values():
 					var matching_note: StarlingTeamNote
-					for existing_note: StarlingTeamNote in existing_team.notes:
+					for existing_note: StarlingTeamNote in existing_team.notes.values():
 						if (
 							note.author == existing_note.author
 							and note.team_number == existing_note.team_number
@@ -63,7 +63,7 @@ func from_transfer_dict(data: Dictionary, conflict_resolution_mode: ConflictReso
 							break
 					if matching_note:
 						continue
-					existing_team.notes.append(note)
+					existing_team.notes.set(note.uuid, note)
 			else:
 				teams.set(team.team_number, team)
 	
