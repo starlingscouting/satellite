@@ -5,11 +5,12 @@
 [ext_resource type="PackedScene" uid="uid://dkqy2pmye4wgu" path="res://ui/scenes/main/pages/scout_page/scout_page.tscn" id="3_wubji"]
 [ext_resource type="PackedScene" uid="uid://dq4yflmcld6oj" path="res://ui/scenes/teams_page.tscn" id="4_vboh2"]
 [ext_resource type="PackedScene" uid="uid://s1u7novhxt4s" path="res://ui/scenes/main/pages/matches_page/matches_page.tscn" id="5_ty66i"]
+[ext_resource type="PackedScene" uid="uid://ce371fw7iuxkv" path="res://ui/scenes/main/pages/transfer_page/transfer_page.tscn" id="6_gfryl"]
 
 [sub_resource type="FontVariation" id="FontVariation_y6le8"]
 variation_embolden = 0.5
 
-[node name="Main" type="Control" unique_id=476894284 node_paths=PackedStringArray("scouter_name_label", "page_home", "page_scout", "page_teams", "page_matches")]
+[node name="Main" type="Control" unique_id=476894284 node_paths=PackedStringArray("scouter_name_label", "page_home", "page_scout", "page_teams", "page_matches", "page_transfer")]
 custom_minimum_size = Vector2(1152, 648)
 layout_mode = 3
 anchors_preset = 15
@@ -23,6 +24,7 @@ page_home = NodePath("MarginContainer/HomePage")
 page_scout = NodePath("MarginContainer/ScoutPage")
 page_teams = NodePath("MarginContainer/TeamsPage")
 page_matches = NodePath("MarginContainer/MatchesPage")
+page_transfer = NodePath("MarginContainer/TransferPage")
 
 [node name="BG" type="ColorRect" parent="." unique_id=1469123541]
 layout_mode = 1
@@ -92,6 +94,9 @@ layout_mode = 2
 [node name="MatchesPage" parent="MarginContainer" unique_id=1080720162 instance=ExtResource("5_ty66i")]
 layout_mode = 2
 
+[node name="TransferPage" parent="MarginContainer" unique_id=681526923 instance=ExtResource("6_gfryl")]
+layout_mode = 2
+
 [connection signal="going_to_matches" from="MarginContainer/HomePage" to="." method="_on_home_going_to_matches"]
 [connection signal="going_to_scout" from="MarginContainer/HomePage" to="." method="_on_home_going_to_scout"]
 [connection signal="going_to_teams" from="MarginContainer/HomePage" to="." method="_on_home_going_to_teams"]
@@ -99,3 +104,4 @@ layout_mode = 2
 [connection signal="going_back" from="MarginContainer/ScoutPage" to="." method="_on_scout_going_back"]
 [connection signal="going_back" from="MarginContainer/TeamsPage" to="." method="_on_teams_going_back"]
 [connection signal="going_back" from="MarginContainer/MatchesPage" to="." method="_on_matches_going_back"]
+[connection signal="going_back" from="MarginContainer/TransferPage" to="." method="_on_transfer_going_back"]
