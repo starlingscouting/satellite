@@ -1,26 +1,19 @@
 [gd_scene format=3 uid="uid://bb2l8y0hoj3lb"]
 
-[ext_resource type="Script" uid="uid://de38qae8gvpc" path="res://ui/scenes/main/pages/matches_page/components/match_selector_card/match_selector_card.gd" id="1_foenu"]
+[ext_resource type="Script" uid="uid://de38qae8gvpc" path="res://ui/common/components/match_selector_card/match_selector_card.gd" id="1_foenu"]
 [ext_resource type="PackedScene" uid="uid://d0ivri2y1n6mj" path="res://ui/common/components/team_slot/team_slot.tscn" id="2_bv150"]
 [ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="3_h1ovf"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rxa4u"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j2r10"]
-bg_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
 [node name="MatchSelectorCard" type="PanelContainer" unique_id=1151075178 node_paths=PackedStringArray("team_slot_container", "match_name_label", "match_scouting_status_label")]
-custom_minimum_size = Vector2(0, 60)
+custom_minimum_size = Vector2(240, 72)
 theme_override_styles/panel = SubResource("StyleBoxEmpty_rxa4u")
 script = ExtResource("1_foenu")
 team_slot_container = NodePath("MarginContainer/VBoxContainer/TeamSlotContainer")
 team_slot_scene = ExtResource("2_bv150")
 match_name_label = NodePath("MarginContainer/VBoxContainer/MatchInfo/MatchName")
-match_scouting_status_label = NodePath("MarginContainer/VBoxContainer/MatchInfo/ScoutingStatus/Label")
+match_scouting_status_label = NodePath("MarginContainer/VBoxContainer/MatchInfo/Label")
 
 [node name="Button" type="Button" parent="." unique_id=591400569]
 layout_mode = 2
@@ -46,23 +39,18 @@ mouse_filter = 2
 layout_mode = 2
 text = "Match Name"
 
-[node name="ScoutingStatus" type="PanelContainer" parent="MarginContainer/VBoxContainer/MatchInfo" unique_id=868041420]
-custom_minimum_size = Vector2(64, 0)
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MatchInfo" unique_id=1720632341]
 layout_mode = 2
 size_flags_horizontal = 10
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_j2r10")
-
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MatchInfo/ScoutingStatus" unique_id=1720632341]
-layout_mode = 2
 size_flags_vertical = 1
-theme_override_font_sizes/font_size = 8
+theme_override_font_sizes/font_size = 12
 text = "Not scouted"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="TeamSlotContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=157993969]
 layout_mode = 2
+size_flags_vertical = 3
 mouse_filter = 2
 theme_override_constants/separation = 0
 

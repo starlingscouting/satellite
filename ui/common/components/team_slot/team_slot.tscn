@@ -8,6 +8,7 @@ skew = Vector2(0.22, 0)
 
 [node name="TeamSlot" type="PanelContainer" unique_id=782332578 node_paths=PackedStringArray("team_number_label")]
 size_flags_horizontal = 3
+size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_dc7e2")
 script = ExtResource("1_wpy0d")
 team_number_label = NodePath("Number")
