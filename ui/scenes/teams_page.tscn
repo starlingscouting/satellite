@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://7upsyduy0f5t" path="res://ui/common/assets/icons/back.svg" id="3_81mfs"]
 [ext_resource type="Texture2D" uid="uid://ccafkyiybqydp" path="res://ui/common/assets/icons/add.svg" id="4_j5sd5"]
 [ext_resource type="PackedScene" uid="uid://buo3mouf4jau7" path="res://ui/scenes/main/pages/teams_page/components/team_info_section/team_info_section.tscn" id="5_gk1p0"]
-[ext_resource type="PackedScene" uid="uid://djpaoaa002j15" path="res://ui/common/components/team_selector_card/team_selector_card.tscn" id="5_j5sd5"]
+[ext_resource type="PackedScene" uid="uid://6n5iniky65oe" path="res://ui/common/components/team_selector_card/team_selector_card.tscn" id="5_j5sd5"]
 [ext_resource type="PackedScene" uid="uid://dg0qpvlfby7ev" path="res://ui/common/components/create_team_window/create_team_window.tscn" id="7_uugtr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fxl4m"]

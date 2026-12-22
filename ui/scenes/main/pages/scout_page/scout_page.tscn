@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bb2l8y0hoj3lb" path="res://ui/common/components/match_selector_card/match_selector_card.tscn" id="4_hbuub"]
 [ext_resource type="Texture2D" uid="uid://ccafkyiybqydp" path="res://ui/common/assets/icons/add.svg" id="4_lgn1u"]
 [ext_resource type="PackedScene" uid="uid://bdo3iii7l4xp3" path="res://ui/common/components/create_match_window/create_match_window.tscn" id="6_c45s3"]
-[ext_resource type="PackedScene" uid="uid://djpaoaa002j15" path="res://ui/common/components/team_selector_card/team_selector_card.tscn" id="8_dp18b"]
+[ext_resource type="PackedScene" uid="uid://6n5iniky65oe" path="res://ui/common/components/team_selector_card/team_selector_card.tscn" id="8_dp18b"]
 [ext_resource type="Script" uid="uid://di45gaj6qcui2" path="res://ui/scenes/main/pages/scout_page/team_selection_page.gd" id="8_llgc5"]
 [ext_resource type="Script" uid="uid://bdh1yvkceqre7" path="res://ui/scenes/main/pages/scout_page/scouting_page.gd" id="10_igebw"]
 [ext_resource type="Script" uid="uid://dldxrpmfm3ia7" path="res://ui/scenes/main/pages/scout_page/scouting_pages/start_page.gd" id="11_8o82t"]

@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://djpaoaa002j15"]
+[gd_scene format=3 uid="uid://6n5iniky65oe"]
 
 [ext_resource type="Script" uid="uid://dbblt7ssrs7jd" path="res://ui/common/components/team_selector_card/team_selector_card.gd" id="1_nlfwn"]
 [ext_resource type="Theme" uid="uid://biv1tijaimkt7" path="res://ui/common/assets/theme.tres" id="1_rwpbw"]
